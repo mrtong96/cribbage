@@ -1,0 +1,9 @@
+one-deck window built: 322,110,613 leaf cells, 0.24% no deal; 777,927,787 kernel weights over 657,589 leaves   434s
+              r16 as saved in the one-deck game: epsilon pone 0.09237 dealer 0.06391 total 0.15628 value -1.30303   442s
+one-deck solve, step 60   839s
+one-deck solve, step 120   1236s
+one-deck solve, step 180   1645s
+one-deck solve, step 240   2065s
+pair values: 1.15% of root pairs no deal, range -19.82 to +17.48   2068s
+ one-deck solve, 240 steps in the one-deck game: epsilon pone 0.02756 dealer 0.01589 total 0.04346 value -1.30271   2074s
+done   2075s

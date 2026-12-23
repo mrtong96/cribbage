@@ -1,0 +1,34 @@
+standard-removal-r08 (A) against standard-r16 (B), 4,000 deals, driven by each on alternate deals
+
+discard (both serve their best-priced throw)
+    pone: same throw 97.1% +/- 0.3% of 4,000 deals; where they differ, B's throw costs 0.065 under A's prices, A's costs 0.062 under B's; per deal 0.0019 / 0.0018
+  dealer: same throw 97.7% +/- 0.2% of 4,000 deals; where they differ, B's throw costs 0.039 under A's prices, A's costs 0.044 under B's; per deal 0.0009 / 0.0010
+
+play, decisions with a real choice (overlap = 1 - total variation, by rank)
+   inside the window (plies 1-5): overlap 0.898, two draws coincide 0.810, mixed at 100% of 18,661 decisions; overlap under 0.5 at 5.3%
+     past the window (plies 6-8): overlap 1.000, two draws coincide 0.906, mixed at 0% of 3,573 decisions; overlap under 0.5 at 0.0%
+                  every decision: overlap 0.914, two draws coincide 0.825, mixed at 84% of 22,234 decisions; overlap under 0.5 at 4.5%
+    ply 1: overlap 0.886 over 4,000
+    ply 2: overlap 0.882 over 4,000
+    ply 3: overlap 0.904 over 4,000
+    ply 4: overlap 0.906 over 3,516
+    ply 5: overlap 0.917 over 3,145
+    ply 6: overlap 1.000 over 3,116
+    ply 7: overlap 1.000 over 457
+standard-r08 (A) against standard-r16 (B), 4,000 deals, driven by each on alternate deals
+
+discard (both serve their best-priced throw)
+    pone: same throw 99.1% +/- 0.2% of 4,000 deals; where they differ, B's throw costs 0.009 under A's prices, A's costs 0.010 under B's; per deal 0.0001 / 0.0001
+  dealer: same throw 99.7% +/- 0.1% of 4,000 deals; where they differ, B's throw costs 0.005 under A's prices, A's costs 0.004 under B's; per deal 0.0000 / 0.0000
+
+play, decisions with a real choice (overlap = 1 - total variation, by rank)
+   inside the window (plies 1-5): overlap 0.985, two draws coincide 0.844, mixed at 100% of 18,702 decisions; overlap under 0.5 at 0.0%
+     past the window (plies 6-8): overlap 1.000, two draws coincide 0.905, mixed at 0% of 3,565 decisions; overlap under 0.5 at 0.0%
+                  every decision: overlap 0.987, two draws coincide 0.853, mixed at 84% of 22,267 decisions; overlap under 0.5 at 0.0%
+    ply 1: overlap 0.987 over 4,000
+    ply 2: overlap 0.987 over 4,000
+    ply 3: overlap 0.983 over 4,000
+    ply 4: overlap 0.984 over 3,522
+    ply 5: overlap 0.983 over 3,180
+    ply 6: overlap 1.000 over 3,112
+    ply 7: overlap 1.000 over 453

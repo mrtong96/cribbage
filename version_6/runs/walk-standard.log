@@ -1,0 +1,12 @@
+standard: shells 0 to 240 at most, until no seat takes 0.005, 1 round(s) of 2000 steps, opening from 'standard-r08' after 8 round(s), surface 384,000 hands
+  window built, 331s
+
+shell 0: 1 board(s) at total 240
+  120,120 round 1: value +0.3711, moved 0.8349, settled 0.8349, epsilon 0.00026 / 0.00034, 11462.9s -> version_6/runs/boards/standard-b120-120-r01.npz
+  duel: 1 board(s), 5,600 pairs each, three games a deck, 10 worker(s), field covers 1 board(s)
+  120,120 pone +0.0722 +/- 0.0039   dealer +0.0109 +/- 0.0039   3,977 decisive of 11,200   epsilon 0.00026 / 0.00034  <-
+  shell 0 read in 12.2 min
+  a seat in shell 0 takes 0.005 or more: the next shell is worth walking
+
+shell 1: 2 board(s) at total 239
+  119,120 round 1: value +0.2912, moved 0.8244, settled 0.8244, epsilon 0.00071 / 0.00035, 11969.6s -> version_6/runs/boards/standard-b119-120-r01.npz

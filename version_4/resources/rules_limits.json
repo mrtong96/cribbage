@@ -1,0 +1,8 @@
+{
+  "rules_build": "669f322ec836596d",
+  "max_peg": {
+    "pone": 24,
+    "dealer": 29
+  },
+  "note": "exhaustive over every legal deal and play, per seat; see compute_max_peg"
+}

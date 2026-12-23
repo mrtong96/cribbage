@@ -1,0 +1,9 @@
+2000 pairs, unselected, of 20,000, 17,897 hands compared; swing is standard-removal-r08's net over both arms, uncapped; standard-removal-r08 won 131 and lost 87 of these pairs
+                  hands  share       swing a hand  swing total  toward pair winner
+        discard     819   4.6%   +0.410+/-0.172         +336                +212
+  play, genuine   2,217  12.4%   +0.025+/-0.063          +55                +393
+  play, partial   2,504  14.0%   +0.129+/-0.054         +324                +136
+     play, draw   2,054  11.5%   +0.115+/-0.061         +236                 +42
+           same  10,303  57.6%   +0.000+/-0.000           +0                  +0
+
+"toward pair winner" sums each hand's swing toward whichever model won that pair

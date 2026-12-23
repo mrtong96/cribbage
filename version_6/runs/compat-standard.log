@@ -1,0 +1,11 @@
+window built   324s
+pair weight built: Z 0.7207, 322,110,613 leaf cells, 0.24% impossible, max 1.388   359s
+                r16 as saved in the plain game: epsilon pone 0.03862 dealer 0.01815 total 0.05677 value -1.42978   365s
+                r16 as saved in the joint game: epsilon pone 0.09327 dealer 0.06419 total 0.15746 value -1.30083   369s
+weighted solve, step 60   572s
+weighted solve, step 120   765s
+weighted solve, step 180   961s
+weighted solve, step 240   1151s
+   weighted solve, 240 steps in the plain game: epsilon pone 0.14146 dealer 0.08525 total 0.22671 value -1.42840   1156s
+   weighted solve, 240 steps in the joint game: epsilon pone 0.02873 dealer 0.01606 total 0.04479 value -1.30185   1160s
+done   1160s

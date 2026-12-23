@@ -1,0 +1,9 @@
+300 decisive pairs of 20,000, 2,796 hands compared; swing is standard-removal-r08's net over both arms, uncapped; standard-removal-r08 won 170 and lost 130 of these pairs
+                  hands  share       swing a hand  swing total  toward pair winner
+        discard     165   5.9%   +0.818+/-0.459         +135                +537
+  play, genuine     381  13.6%   -0.060+/-0.178          -23                +569
+  play, partial     391  14.0%   +0.309+/-0.144         +121                +471
+     play, draw     315  11.3%   +0.092+/-0.175          +29                +325
+           same   1,544  55.2%   +0.000+/-0.000           +0                  +0
+
+"toward pair winner" sums each hand's swing toward whichever model won that pair

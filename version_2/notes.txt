@@ -1,0 +1,98 @@
+Cribbage solver:
+
+There are thre main phases of the game:
+
+* Discard phase
+    * We are given 6 cards.
+    * They are given 6 cards.
+    * Both discard 2 and we go into the second phase
+* Reveal 5th card phase
+    * pretty simple, only one side could get points
+    * Resolve flushes
+* Play phase
+    * Both players have 4 cards
+    * Play in a sequence until you have a winner
+    * Based on what some people play we could probably do inferred probability odds
+
+* Solver notes:
+    * positions are too hard, just learn the basic EV solver
+    * For your 4 cards, should be pretty easy. Just random EV of things
+    * For your/their crib, we could do assumptions:
+        * (too stupid) Basic assumption, the cards are random
+        * (too hard for now) figure out inverse probabilities with all possible suit combinations
+            * Given each suit rotation, there are ~10M possible opponent card combos
+        * (probably feasible) build a 13x13 matrix for discard to crib EV matrix.
+            * Would have to update it once per solver iteration because different odds of populating table
+    * For 6 cards.
+        * ~20.4M unique card combinations
+        * ~1M (962988) unique suit rotations
+    * For 4 cards.
+        * 270725 unique card combinations
+        * only 20410 unique suit rotations
+        * This is cachable... our solver can be fast
+    * For 5 cards
+        * 2598960 card combinations
+        * 204087 suit rotations
+    * For the play phase...
+        * (possible) try to figure out which of the ~20k suit rotations the opponent is in
+        * Your decision would be to play optimally based on that...
+        * There's definitely differences between which cards you pick for scoring potential...
+        * Trying to model it directly without RL is hard... and I don't know how to code RL
+        * The point is you want to come up with a simple estimator in the end.
+
+* Solver strategy
+    * There should be two related solvers, the dealer and non-dealer
+    * For now we are going to ignore pegging scores
+    * Each solver should have one node per 6-card suit rotation
+    * For computing the expected crib score
+        * We get a 13x13 range of the opponent discards
+        * We will generate a (13x13)^2 table that computes given these pairs, what's the EV of the crib
+        * For each player, we will also be able to generate a block matrix that we can use to adjust the probabilities of the subsequent 13x13 table
+    * For each suit rotation:
+        * We compute the blocker ranges of possible opponent discards.
+        * For each nCr(6, 2) of possible cards to discard
+            * We figure out the EV of the crib
+            * We figure out the EV of keeping the other 4 cards
+            * If dealer then we maximize the sum else we maximize 4 cards - crib EV
+            * We update discard weights
+    * For now, screw vectorization
+
+* Third phase
+    * The hard part...
+    * Each player has 1820 possible groups of ranks
+    * We're not accounting for suits... maybe in the next version
+    * Goal is to maximize the score diff between you and the opponent
+    * For each 1820^2 combination, there are <= 5760 possible ways this could go
+        * (4 * 4 * 3 * 5 * 4!) = 5760
+        * There's probably smarter ways to do this... but this is a nice upper bound
+    * Need to figure out if there's a clever way of compressing the state space or if it makes sense to do RL
+    * For each state:
+        * There are 1820 possible combinations
+        * There are ~13^4 = 28561 states the opponent can play
+        * You need to decide on 4! = 24 possible orderings of playing your cards
+        * ~ 1.25B possible states
+
+    * After some recalculations, there should be only ~40M or so decision nodes to make for the game.
+        * Decision nodes are basically:
+            * If you have a certain combo (1820 rank index)
+            * And you know both yours and the opponent's sequence of ranks
+            * And you have at least 2 meaningful decisions (different ranks) you can play
+            * Then you have a decision node to make
+        * The main problem is figuring out how to join everything up to work smoothly.
+            * Each node should have a prior probability. In other words, what's the probability of being at a node.
+            * There should be a probability summing to 1 at the start and the end nodes.
+            * Can represent each node with an adjacency matrix.
+                * Degree of each node should be <= 4 * 1820
+                * <= 4 possible decisions, <= 1820 opponent combinations
+                * All of the decision weights should be a function of the opponent priors.
+                * As such, we need to keep track of the priors by combo under the hood.
+                * probably just need a sparse matrix. In the middle of the tree most combos will be impossible.
+                * For the non_dealer, since there's at least one rank constraint, it should be a degree of <= 4 * 455
+            * If we can build an adjacency matrix with priors... then it would work
+            * We'd have to do a lot of math with sparse matrices, but I think it could work
+            * We have a hashing function to where we can map node -> index.
+            * This is too hard for now... table it over a week
+            * num_combos/num_pairs/dealer_decision_nodes/non_dealer_decision_nodes
+            * 1819 3274375 542148659 489801 75923342
+
+

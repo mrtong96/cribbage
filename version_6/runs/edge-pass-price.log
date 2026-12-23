@@ -1,0 +1,68 @@
+standard-r08: edge pass priced at 6 board(s), 40 steps each, 8 round(s) of provenance
+  surface               30.47s  (20,000 hands a seating, greedy)
+  window               318.68s  672,421 leaves, 1,131 lines
+
+affine at 0,0
+  needs              (121, 121)
+  restate               15.32s
+  bases                   127   keyed lines 1 MiB
+  first iterate          2.00s
+  per step              3.509s   -> 2,000 steps 1.95 core-h
+  exploitability         6.22s
+  at 40 steps      epsilon pone  0.11205   dealer  0.09042   value -1.42789
+
+W at 0,0
+  needs              (121, 121)
+  restate               15.36s
+  bases                   127   keyed lines 1 MiB
+  first iterate          1.18s
+  per step              3.514s   -> 2,000 steps 1.95 core-h
+  exploitability         6.12s
+  at 40 steps      epsilon pone  0.00208   dealer  0.00167   value +0.52348
+
+W at 60,60
+  needs              (61, 61)
+  restate               15.33s
+  bases                   127   keyed lines 1 MiB
+  first iterate          1.16s
+  per step              4.086s   -> 2,000 steps 2.27 core-h
+  exploitability         8.86s
+  at 40 steps      epsilon pone  0.00312   dealer  0.00235   value +0.51562
+
+W at 112,112
+  needs              (9, 9)
+  restate               15.62s
+  bases                   100   keyed lines 1 MiB
+  first iterate          1.56s
+  per step              4.433s   -> 2,000 steps 2.46 core-h
+  exploitability         6.55s
+  at 40 steps      epsilon pone  0.00786   dealer  0.00632   value +0.25268
+
+W at 118,118
+  needs              (3, 3)
+  restate               11.23s
+  bases                    33   keyed lines 0 MiB
+  first iterate          1.44s
+  per step              3.851s   -> 2,000 steps 2.14 core-h
+  exploitability         6.37s
+  at 40 steps      epsilon pone  0.01497   dealer  0.01525   value +0.41689
+
+W at 120,115
+  needs              (1, 6)
+  restate                9.19s
+  bases                    39   keyed lines 0 MiB
+  first iterate          1.29s
+  per step              3.944s   -> 2,000 steps 2.19 core-h
+  exploitability         6.40s
+  at 40 steps      epsilon pone  0.00780   dealer  0.00442   value +0.92286
+
+W at 120,120
+  needs              (1, 1)
+  restate                5.05s
+  bases                    11   keyed lines 0 MiB
+  first iterate          1.28s
+  per step              3.061s   -> 2,000 steps 1.70 core-h
+  exploitability         5.55s
+  at 40 steps      epsilon pone  0.01079   dealer  0.01552   value +0.37603
+
+done in 25.5 min
