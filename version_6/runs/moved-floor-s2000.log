@@ -1,0 +1,5 @@
+standard at 10 rounds of 2000 steps, 200,000 deals a seat, 6 worker(s)
+  continuing 'standard-r08' after 8 round(s), solved at 240 rather than 2000
+  round 9: value -1.4328, moved nan, settled 0.0018, 14209.2s -> version_6/runs/standard-s2000-r09.npz
+  round 10: value -1.4324, moved 0.0088, settled 0.0014, 27150.5s -> version_6/runs/standard-s2000-r10.npz
+done in 7.54 h

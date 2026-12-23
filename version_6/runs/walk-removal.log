@@ -1,0 +1,34 @@
+standard: shells 0 to 240 at most, while a seat takes 0.005, as many round(s) a board of 2000 steps, opening from 'standard-removal-r16' after 16 round(s), surface 384,000 hands
+  window built, one deck, 364s
+
+shell 0: 1 board(s) at total 240
+  120,120 r01 vs ev   pone +0.0736 +/- 0.0039   dealer +0.0034 +/- 0.0039   3,896 decisive of 11,200   epsilon 0.00028 / 0.00031  <-
+  120,120 r02 vs r01  pone +0.0094 +/- 0.0033   dealer -0.0554 +/- 0.0037   3,135 decisive of 11,200   epsilon 0.00038 / 0.00041  <-
+  120,120 r03 vs r02  pone +0.0015 +/- 0.0025   dealer +0.1468 +/- 0.0036   2,923 decisive of 11,200   epsilon 0.00034 / 0.00039  <-
+  120,120 r04 vs r03  pone -0.0027 +/- 0.0023   dealer +0.0103 +/- 0.0021   1,229 decisive of 11,200   epsilon 0.00034 / 0.00041  <-
+  120,120 r05 vs r04  pone -0.0019 +/- 0.0020   dealer +0.0026 +/- 0.0018   922 decisive of 11,200   epsilon 0.00032 / 0.00042
+  120,120 r05 vs ev   pone +0.0767 +/- 0.0037   dealer +0.0722 +/- 0.0034   3,478 decisive of 11,200   epsilon 0.00032 / 0.00042  <-
+  shell 0 settled in 0.00 h
+  a seat in shell 0 takes 0.005 or more over the EV model: the next shell is worth walking
+
+shell 1: 2 board(s) at total 239
+  119,120 round 1: value +0.2977, moved 0.8209, settled 0.8209, epsilon 0.00078 / 0.00033, 12488.5s -> version_6/runs/boards-removal/standard-removal-b119-120-r01.npz
+    duel 5,600 pairs on 10 worker(s), field covers 2 board(s), 10.8 min
+  119,120 r01 vs ev   pone +0.0788 +/- 0.0040   dealer -0.0076 +/- 0.0037   3,808 decisive of 11,200   epsilon 0.00078 / 0.00033  <-
+  119,120 round 2: value +0.3661, moved nan, settled 0.4607, epsilon 0.00111 / 0.00042, 11450.3s -> version_6/runs/boards-removal/standard-removal-b119-120-r02.npz
+    duel 5,600 pairs on 10 worker(s), field covers 2 board(s), 11.8 min
+  119,120 r02 vs r01  pone +0.0124 +/- 0.0033   dealer -0.0462 +/- 0.0038   3,296 decisive of 11,200   epsilon 0.00111 / 0.00042  <-
+  119,120 round 3: value +0.3738, moved nan, settled 0.2129, epsilon 0.00096 / 0.00042, 11943.8s -> version_6/runs/boards-removal/standard-removal-b119-120-r03.npz
+    duel 5,600 pairs on 10 worker(s), field covers 2 board(s), 14.0 min
+  119,120 r03 vs r02  pone +0.0062 +/- 0.0029   dealer +0.1167 +/- 0.0037   3,098 decisive of 11,200   epsilon 0.00096 / 0.00042  <-
+  119,120 round 4: value +0.3586, moved nan, settled 0.1159, epsilon 0.00092 / 0.00042, 12438.9s -> version_6/runs/boards-removal/standard-removal-b119-120-r04.npz
+    duel 5,600 pairs on 10 worker(s), field covers 2 board(s), 15.9 min
+  119,120 r04 vs r03  pone +0.0029 +/- 0.0021   dealer +0.0070 +/- 0.0020   1,085 decisive of 11,200   epsilon 0.00092 / 0.00042  <-
+  119,120 round 5: value +0.3506, moved nan, settled 0.0719, epsilon 0.00098 / 0.00043, 12602.5s -> version_6/runs/boards-removal/standard-removal-b119-120-r05.npz
+    duel 5,600 pairs on 10 worker(s), field covers 2 board(s), 15.9 min
+  119,120 r05 vs r04  pone +0.0023 +/- 0.0018   dealer -0.0004 +/- 0.0016   740 decisive of 11,200   epsilon 0.00098 / 0.00043
+    duel 5,600 pairs on 10 worker(s), field covers 2 board(s), 12.7 min
+  119,120 r05 vs ev   pone +0.0781 +/- 0.0038   dealer +0.0435 +/- 0.0033   3,334 decisive of 11,200   epsilon 0.00098 / 0.00043  <-
+  120,119 round 1: value +0.4648, moved 0.8320, settled 0.8320, epsilon 0.00041 / 0.00046, 12369.2s -> version_6/runs/boards-removal/standard-removal-b120-119-r01.npz
+    duel 5,600 pairs on 10 worker(s), field covers 3 board(s), 12.8 min
+  120,119 r01 vs ev   pone +0.0618 +/- 0.0039   dealer +0.0021 +/- 0.0040   3,968 decisive of 11,200   epsilon 0.00041 / 0.00046  <-

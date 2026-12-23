@@ -1,0 +1,17 @@
+# 2026-12-20 17:12:21 pid 99025: /Users/mtong/miniconda3/bin/python version_6/runs/grade-removal.py version_6/runs/standard-r16.npz version_6/runs/standard-removal-r08.npz version_6/runs/standard-removal-r16.npz
+# floor 4.0 GiB available, swap limit none over 9.87 GiB at start
+elapsed_s  procs  tree_gib  largest_gib  avail_gib  swap_gib
+        0      1      0.01         0.01      15.01      9.87
+       30      1      4.23         4.23      12.55      9.86
+       60      1      4.23         4.23      12.33      9.86
+       90      1      4.23         4.23      12.34      9.86
+      120      1      4.23         4.23      12.36      9.86
+      150      1      4.23         4.23      12.75      9.86
+      180      1      4.32         4.32      12.60      9.86
+      210      1      4.51         4.51      12.43      9.86
+      240      1      4.69         4.69      12.32      9.86
+      270      1      4.87         4.87      12.24      9.86
+      300      1      5.06         5.06      12.14      9.86
+      330      1      6.40         6.40      11.42      9.86
+      360      1      6.05         6.05      12.78      9.86
+# exit 0 after 390s; peak tree 6.40 GiB, largest single process 6.40 GiB

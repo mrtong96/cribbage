@@ -1,0 +1,243 @@
+standard: shells 0 to 240 at most, while a seat takes 0.005, as many round(s) a board of 2000 steps, opening from 'standard-r08' after 8 round(s), surface 384,000 hands
+  window built, 329s
+
+shell 0: 1 board(s) at total 240
+    duel 5,600 pairs on 10 worker(s), field covers 1 board(s), 14.1 min
+  120,120 r01 vs ev   pone +0.0722 +/- 0.0039   dealer +0.0109 +/- 0.0039   3,977 decisive of 11,200   epsilon 0.00026 / 0.00034  <-
+  120,120 round 2: value +0.4094, moved nan, settled 0.4597, epsilon 0.00034 / 0.00043, 10609.6s -> version_6/runs/boards/standard-b120-120-r02.npz
+    duel 5,600 pairs on 10 worker(s), field covers 1 board(s), 13.3 min
+  120,120 r02 vs r01  pone +0.0112 +/- 0.0033   dealer -0.0500 +/- 0.0037   3,213 decisive of 11,200   epsilon 0.00034 / 0.00043  <-
+  120,120 round 3: value +0.4137, moved nan, settled 0.2157, epsilon 0.00031 / 0.00041, 10672.5s -> version_6/runs/boards/standard-b120-120-r03.npz
+    duel 5,600 pairs on 10 worker(s), field covers 1 board(s), 12.0 min
+  120,120 r03 vs r02  pone +0.0054 +/- 0.0027   dealer +0.1456 +/- 0.0036   3,036 decisive of 11,200   epsilon 0.00031 / 0.00041  <-
+  120,120 round 4: value +0.3920, moved nan, settled 0.1225, epsilon 0.00032 / 0.00042, 10930.7s -> version_6/runs/boards/standard-b120-120-r04.npz
+    duel 5,600 pairs on 10 worker(s), field covers 1 board(s), 18.0 min
+  120,120 r04 vs r03  pone -0.0046 +/- 0.0023   dealer +0.0076 +/- 0.0022   1,278 decisive of 11,200   epsilon 0.00032 / 0.00042  <-
+  120,120 round 5: value +0.3809, moved nan, settled 0.0761, epsilon 0.00031 / 0.00044, 11950.9s -> version_6/runs/boards/standard-b120-120-r05.npz
+    duel 5,600 pairs on 10 worker(s), field covers 1 board(s), 14.2 min
+  120,120 r05 vs r04  pone +0.0024 +/- 0.0021   dealer +0.0033 +/- 0.0019   1,004 decisive of 11,200   epsilon 0.00031 / 0.00044
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/Users/mtong/miniconda3/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/Users/mtong/src/cribbage/version_6/tools/board.py", line 184, in _fought
+    for board, at, pone, dealer in sorted(done):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/src/cribbage/version_6/src/ladder/pairs.py", line 231, in seated
+    dealing = _arm(hero, mine, size, deck, board).winner is Player.FIRST
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/src/cribbage/version_6/src/ladder/pairs.py", line 157, in _arm
+    return driver.play_game(dealing, waiting, size, seed=seed, board=board)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/src/cribbage/version_6/src/game/driver.py", line 119, in play_game
+    dealing, hands, winner = Player.FIRST, [], None
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/src/cribbage/version_6/src/game/driver.py", line 87, in play_hand
+    hand.lay(lays[-1])
+  File "/Users/mtong/src/cribbage/version_6/src/rules/hand.py", line 165, in lay
+    got = self.play.settle() + self.play.lay(card)
+          ^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/src/cribbage/version_6/src/rules/play.py", line 115, in settle
+    n = kernel.settle(self.hands, self.state, self.rules, self._block)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 442, in _compile_for_args
+    raise e
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 375, in _compile_for_args
+    return_val = self.compile(tuple(argtypes))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 905, in compile
+    cres = self._compiler.compile(args, return_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 80, in compile
+    status, retval = self._compile_cached(args, return_type)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 94, in _compile_cached
+    retval = self._compile_core(args, return_type)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 107, in _compile_core
+    cres = compiler.compile_extra(self.targetdescr.typing_context,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler.py", line 744, in compile_extra
+    return pipeline.compile_extra(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler.py", line 438, in compile_extra
+    return self._compile_bytecode()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler.py", line 506, in _compile_bytecode
+    return self._compile_core()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler.py", line 481, in _compile_core
+    raise e
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler.py", line 472, in _compile_core
+    pm.run(self.state)
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler_machinery.py", line 364, in run
+    raise e
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler_machinery.py", line 356, in run
+    self._runPass(idx, pass_inst, state)
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler_lock.py", line 35, in _acquire_compile_lock
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler_machinery.py", line 311, in _runPass
+    mutated |= check(pss.run_pass, internal_state)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler_machinery.py", line 273, in check
+    mangled = func(compiler_state)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typed_passes.py", line 112, in run_pass
+    typemap, return_type, calltypes, errs = type_inference_stage(
+                                            ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typed_passes.py", line 93, in type_inference_stage
+    errs = infer.propagate(raise_errors=raise_errors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typeinfer.py", line 1083, in propagate
+    errors = self.constraints.propagate(self)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typeinfer.py", line 182, in propagate
+    raise e
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typeinfer.py", line 160, in propagate
+    constraint(typeinfer)
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typeinfer.py", line 583, in __call__
+    self.resolve(typeinfer, typevars, fnty)
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typeinfer.py", line 606, in resolve
+    sig = typeinfer.resolve_call(fnty, pos_args, kw_args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typeinfer.py", line 1577, in resolve_call
+    return self.context.resolve_function_type(fnty, pos_args, kw_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typing/context.py", line 196, in resolve_function_type
+    res = self._resolve_user_function_type(func, args, kws)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typing/context.py", line 248, in _resolve_user_function_type
+    return func.get_call_type(self, args, kws)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/types/functions.py", line 541, in get_call_type
+    self.dispatcher.get_call_template(args, kws)
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 318, in get_call_template
+    self.compile(tuple(args))
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 905, in compile
+    cres = self._compiler.compile(args, return_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 80, in compile
+    status, retval = self._compile_cached(args, return_type)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 94, in _compile_cached
+    retval = self._compile_core(args, return_type)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 107, in _compile_core
+    cres = compiler.compile_extra(self.targetdescr.typing_context,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler.py", line 744, in compile_extra
+    return pipeline.compile_extra(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler.py", line 438, in compile_extra
+    return self._compile_bytecode()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler.py", line 506, in _compile_bytecode
+    return self._compile_core()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler.py", line 481, in _compile_core
+    raise e
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler.py", line 472, in _compile_core
+    pm.run(self.state)
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler_machinery.py", line 364, in run
+    raise e
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler_machinery.py", line 356, in run
+    self._runPass(idx, pass_inst, state)
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler_lock.py", line 35, in _acquire_compile_lock
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler_machinery.py", line 311, in _runPass
+    mutated |= check(pss.run_pass, internal_state)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler_machinery.py", line 273, in check
+    mangled = func(compiler_state)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typed_passes.py", line 112, in run_pass
+    typemap, return_type, calltypes, errs = type_inference_stage(
+                                            ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typed_passes.py", line 93, in type_inference_stage
+    errs = infer.propagate(raise_errors=raise_errors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typeinfer.py", line 1083, in propagate
+    errors = self.constraints.propagate(self)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typeinfer.py", line 182, in propagate
+    raise e
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typeinfer.py", line 160, in propagate
+    constraint(typeinfer)
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typeinfer.py", line 583, in __call__
+    self.resolve(typeinfer, typevars, fnty)
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typeinfer.py", line 606, in resolve
+    sig = typeinfer.resolve_call(fnty, pos_args, kw_args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typeinfer.py", line 1577, in resolve_call
+    return self.context.resolve_function_type(fnty, pos_args, kw_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typing/context.py", line 196, in resolve_function_type
+    res = self._resolve_user_function_type(func, args, kws)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/typing/context.py", line 248, in _resolve_user_function_type
+    return func.get_call_type(self, args, kws)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/types/functions.py", line 541, in get_call_type
+    self.dispatcher.get_call_template(args, kws)
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 318, in get_call_template
+    self.compile(tuple(args))
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/dispatcher.py", line 886, in compile
+    cres = self._cache.load_overload(sig, self.targetctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/caching.py", line 635, in load_overload
+    return self._load_overload(sig, target_context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/caching.py", line 644, in _load_overload
+    data = self._impl.rebuild(target_context, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/caching.py", line 395, in rebuild
+    return compiler.CompileResult._rebuild(target_context, *payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/compiler.py", line 235, in _rebuild
+    library = target_context.codegen().unserialize_library(libdata)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/codegen.py", line 1158, in unserialize_library
+    return self._library_class._unserialize(self, serialized)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/numba/core/codegen.py", line 939, in _unserialize
+    self._shared_module = ll.parse_bitcode(shared_bitcode)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/site-packages/llvmlite/binding/module.py", line 42, in parse_bitcode
+    raise RuntimeError(
+RuntimeError: LLVM bitcode parsing error
+Opaque pointers are only supported in -opaque-pointers mode (Producer: 'LLVM22.1.0' Reader: 'LLVM 14.0.6')
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/mtong/src/cribbage/version_6/tools/board.py", line 467, in <module>
+  File "/Users/mtong/src/cribbage/version_6/tools/board.py", line 439, in main
+    if not np.array_equal(fitted.load_objective(path, size), absolute):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/src/cribbage/version_6/tools/board.py", line 439, in <dictcomp>
+    if not np.array_equal(fitted.load_objective(path, size), absolute):
+                       ^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/src/cribbage/version_6/tools/board.py", line 370, in settle
+    help='train and read boards already written, rather than read them back')
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/src/cribbage/version_6/tools/board.py", line 322, in read
+    self.train(board, played)
+      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/src/cribbage/version_6/tools/board.py", line 210, in duel
+    #: `{board: Solved}` for every board whose rounds are settled, which is the field
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mtong/miniconda3/lib/python3.11/multiprocessing/pool.py", line 774, in get
+    raise self._value
+RuntimeError: LLVM bitcode parsing error
+Opaque pointers are only supported in -opaque-pointers mode (Producer: 'LLVM22.1.0' Reader: 'LLVM 14.0.6')

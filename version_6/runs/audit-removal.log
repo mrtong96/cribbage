@@ -1,0 +1,72 @@
+version_6/runs/standard-removal-r08.npz at standard, 20,000 hands on 3 worker(s)
+20,000 hands at 52-card deck
+                said     paid      gap     +/-
+  pone
+    pegging    -1.3396  -1.2917  +0.0478  0.0183
+    own_show    8.0844   8.0797  -0.0047  0.0181
+    their_show   8.0062   8.0258  +0.0196  0.0269
+    crib        4.6867   4.6653  -0.0215  0.0220
+    heels       0.0000  -0.1604  -0.1604  0.0038
+    total      -5.9480  -6.0634  -0.1154  0.0422
+  dealer
+    pegging     1.3414   1.2917  -0.0496  0.0183
+    own_show    8.0208   8.0258  +0.0049  0.0184
+    their_show   8.0843   8.0797  -0.0046  0.0264
+    crib        4.6636   4.6653  +0.0016  0.0209
+    heels       0.0000   0.1604  +0.1604  0.0038
+    total       5.9415   6.0634  +0.1219  0.0411
+2657.1s, 132.9 ms a hand
+version_6/runs/standard-r16.npz at standard, 20,000 hands on 3 worker(s)
+20,000 hands at 52-card deck
+                said     paid      gap     +/-
+  pone
+    pegging    -1.3334  -1.3032  +0.0302  0.0182
+    own_show    8.0832   8.0751  -0.0081  0.0181
+    their_show   8.0114   8.0252  +0.0137  0.0269
+    crib        4.6855   4.6513  -0.0342  0.0220
+    heels       0.0000  -0.1604  -0.1604  0.0038
+    total      -5.9470  -6.0649  -0.1179  0.0422
+  dealer
+    pegging     1.3378   1.3032  -0.0346  0.0181
+    own_show    8.0197   8.0252  +0.0054  0.0183
+    their_show   8.0863   8.0751  -0.0112  0.0263
+    crib        4.6647   4.6513  -0.0134  0.0208
+    heels       0.0000   0.1604  +0.1604  0.0038
+    total       5.9360   6.0649  +0.1290  0.0409
+2653.2s, 132.7 ms a hand
+version_6/runs/standard-removal-r08.npz at standard (pone) against version_6/runs/standard-r16.npz (dealer), 15,000 hands on 3 worker(s)
+15,000 hands at 52-card deck
+                said     paid      gap     +/-
+  pone
+    pegging    -1.3405  -1.3032  +0.0373  0.0210
+    own_show    8.1062   8.1195  +0.0132  0.0210
+    their_show   8.0063   8.0149  +0.0086  0.0311
+    crib        4.6831   4.6608  -0.0223  0.0254
+    heels       0.0000  -0.1627  -0.1627  0.0045
+    total      -5.9236  -6.0221  -0.0985  0.0486
+  dealer
+    pegging     1.3360   1.3032  -0.0328  0.0210
+    own_show    8.0238   8.0149  -0.0088  0.0211
+    their_show   8.0856   8.1195  +0.0339  0.0306
+    crib        4.6672   4.6608  -0.0064  0.0239
+    heels       0.0000   0.1627  +0.1627  0.0045
+    total       5.9414   6.0221  +0.0807  0.0472
+1994.1s, 132.9 ms a hand
+version_6/runs/standard-r16.npz at standard (pone) against version_6/runs/standard-removal-r08.npz (dealer), 15,000 hands on 3 worker(s)
+15,000 hands at 52-card deck
+                said     paid      gap     +/-
+  pone
+    pegging    -1.3345  -1.3127  +0.0218  0.0213
+    own_show    8.1049   8.1166  +0.0117  0.0209
+    their_show   8.0115   8.0140  +0.0025  0.0311
+    crib        4.6816   4.6557  -0.0259  0.0254
+    heels       0.0000  -0.1627  -0.1627  0.0045
+    total      -5.9227  -6.0285  -0.1057  0.0488
+  dealer
+    pegging     1.3404   1.3127  -0.0277  0.0213
+    own_show    8.0243   8.0140  -0.0103  0.0211
+    their_show   8.0836   8.1166  +0.0330  0.0305
+    crib        4.6662   4.6557  -0.0106  0.0239
+    heels       0.0000   0.1627  +0.1627  0.0045
+    total       5.9474   6.0285  +0.0811  0.0472
+1992.0s, 132.8 ms a hand

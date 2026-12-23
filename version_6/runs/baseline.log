@@ -1,0 +1,32 @@
+game 0: 9 hands, seat rates +0.007 -0.014 pts a hand, W +0.0000 +0.0000
+game 1: 9 hands, seat rates +0.058 +0.005 pts a hand, W +0.0000 +0.0000
+game 2: 10 hands, seat rates -0.084 +0.357 pts a hand, W +0.0000 +0.0000
+game 3: 9 hands, seat rates +0.088 +0.000 pts a hand, W +0.0000 +0.0000
+game 4: 8 hands, seat rates +0.121 +0.000 pts a hand, W +0.0000 +0.0000
+game 5: 11 hands, seat rates +0.159 -0.024 pts a hand, W +0.0000 +0.0000
+game 6: 9 hands, seat rates -0.026 +0.034 pts a hand, W +0.0000 +0.0000
+game 7: 9 hands, seat rates +0.000 -0.019 pts a hand, W +0.0000 +0.0000
+game 8: 9 hands, seat rates +0.064 -0.024 pts a hand, W +0.0000 +0.0000
+game 9: 9 hands, seat rates -0.110 +0.067 pts a hand, W +0.0000 +0.0000
+game 10: 8 hands, seat rates +0.033 -0.138 pts a hand, W +0.0000 +0.0000
+game 11: 10 hands, seat rates +0.000 +0.154 pts a hand, W +0.0000 +0.0000
+game 12: 8 hands, seat rates -0.012 +0.000 pts a hand, W +0.0000 +0.0000
+game 13: 8 hands, seat rates -0.006 +0.016 pts a hand, W +0.0000 +0.0000
+game 14: 11 hands, seat rates +0.581 +0.015 pts a hand, W +0.0000 +0.0000
+game 15: 9 hands, seat rates +0.046 +0.039 pts a hand, W +0.0000 +0.0000
+game 16: 9 hands, seat rates +0.029 +0.019 pts a hand, W +0.0000 +0.0000
+game 17: 9 hands, seat rates +0.039 -0.086 pts a hand, W +0.0000 +0.0000
+game 18: 9 hands, seat rates +0.135 -0.018 pts a hand, W +0.0000 +0.0000
+game 19: 9 hands, seat rates +0.206 +0.017 pts a hand, W +0.0000 +0.0000
+{
+ "model": "standard-r16+2",
+ "points_a_hand": 0.0431511994949495,
+ "error": 0.01948039940088746,
+ "win_a_game": 0.0,
+ "win_error": 0.0,
+ "seat_games": 40,
+ "worlds": 200,
+ "seed": 900,
+ "measured_at": "2026-12-18 18:13:00"
+}
+written to /Users/mtong/src/cribbage/version_6/runs/profiles/baseline.json

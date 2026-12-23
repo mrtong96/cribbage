@@ -1,0 +1,15 @@
+standard-r08 at board 120,120: 2 surface(s), 2,000 steps each
+  version_6/runs/wblind-standard-r08.npz                192,000 hands   W 0.38661
+  version_6/runs/wblind-standard-r08-b.npz              192,000 hands   W 0.38751
+  window built, 342s
+  version_6/runs/wblind-standard-r08.npz               epsilon pone  0.00026  dealer  0.00034  max  0.00034  value +0.37111  177 min
+  version_6/runs/wblind-standard-r08-b.npz             epsilon pone  0.00026  dealer  0.00034  max  0.00034  value +0.37111  177 min
+
+surface                                                 hands        W  eps pone  eps dealer      max
+version_6/runs/wblind-standard-r08.npz                192,000  0.38661   0.00026     0.00034  0.00034
+version_6/runs/wblind-standard-r08-b.npz              192,000  0.38751   0.00026     0.00034  0.00034
+           W spread 0.00090   range 0.38661 to 0.38751
+    eps pone spread 0.00000   range 0.00026 to 0.00026
+  eps dealer spread 0.00000   range 0.00034 to 0.00034
+
+done in 359.6 min

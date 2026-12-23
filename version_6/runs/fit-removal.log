@@ -1,0 +1,18 @@
+standard at 16 rounds of 240 steps, 200,000 deals a seat, 10 worker(s), one deck
+  round 1: value -1.3822, moved 0.2606, settled 0.2606,  5162.8s -> version_6/runs/standard-removal-r01.npz
+  round 2: value -1.2785, moved 0.1233, settled 0.0616, 10145.0s -> version_6/runs/standard-removal-r02.npz
+  round 3: value -1.3043, moved 0.0363, settled 0.0203, 15501.7s -> version_6/runs/standard-removal-r03.npz
+  round 4: value -1.3085, moved 0.0151, settled 0.0091, 20657.8s -> version_6/runs/standard-removal-r04.npz
+  round 5: value -1.3087, moved 0.0122, settled 0.0050, 25532.3s -> version_6/runs/standard-removal-r05.npz
+  round 6: value -1.3080, moved 0.0090, settled 0.0034, 30477.2s -> version_6/runs/standard-removal-r06.npz
+  round 7: value -1.3072, moved 0.0071, settled 0.0025, 35358.8s -> version_6/runs/standard-removal-r07.npz
+  round 8: value -1.3065, moved 0.0080, settled 0.0019, 40272.2s -> version_6/runs/standard-removal-r08.npz
+  round 9: value -1.3059, moved 0.0080, settled 0.0016, 46021.8s -> version_6/runs/standard-removal-r09.npz
+  round 10: value -1.3053, moved 0.0065, settled 0.0013, 51567.6s -> version_6/runs/standard-removal-r10.npz
+  round 11: value -1.3048, moved 0.0066, settled 0.0011, 57280.9s -> version_6/runs/standard-removal-r11.npz
+  round 12: value -1.3044, moved 0.0074, settled 0.0010, 63250.2s -> version_6/runs/standard-removal-r12.npz
+  round 13: value -1.3040, moved 0.0073, settled 0.0009, 68838.8s -> version_6/runs/standard-removal-r13.npz
+  round 14: value -1.3038, moved 0.0060, settled 0.0007, 74185.2s -> version_6/runs/standard-removal-r14.npz
+  round 15: value -1.3035, moved 0.0068, settled 0.0007, 79387.4s -> version_6/runs/standard-removal-r15.npz
+  round 16: value -1.3033, moved 0.0069, settled 0.0006, 84391.3s -> version_6/runs/standard-removal-r16.npz
+done in 23.44 h

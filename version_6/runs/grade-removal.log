@@ -1,0 +1,8 @@
+one-deck window built   348s
+          standard-r16 under   own discards: epsilon pone 0.09237 dealer 0.06391 total 0.15628 value -1.30303   355s
+          standard-r16 under r16's discards: epsilon pone 0.09237 dealer 0.06391 total 0.15628 value -1.30303   360s
+  standard-removal-r08 under   own discards: epsilon pone 0.02795 dealer 0.01591 total 0.04386 value -1.30588   365s
+  standard-removal-r08 under r16's discards: epsilon pone 0.02991 dealer 0.01758 total 0.04749 value -1.30326   370s
+  standard-removal-r16 under   own discards: epsilon pone 0.02792 dealer 0.01590 total 0.04382 value -1.30309   375s
+  standard-removal-r16 under r16's discards: epsilon pone 0.03070 dealer 0.01758 total 0.04828 value -1.30326   380s
+done   380s

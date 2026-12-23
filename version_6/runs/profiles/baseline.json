@@ -1,0 +1,13 @@
+{
+ "standard-r16+2": {
+  "error": 0.018616100331783937,
+  "measured_at": "2026-12-19 01:16:40",
+  "model": "standard-r16+2",
+  "points_a_hand": 0.07635671296296295,
+  "seat_games": 40,
+  "seed": 900,
+  "win_a_game": 0.0,
+  "win_error": 0.0,
+  "worlds": 200
+ }
+}

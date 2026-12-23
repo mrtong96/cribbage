@@ -1,0 +1,532 @@
+[
+ {
+  "game": 0,
+  "seat": "PONE",
+  "ply": 0,
+  "window": true,
+  "weights": {
+   "4": 0.41,
+   "6": 0.008,
+   "9": 0.581
+  },
+  "reference": "9C",
+  "chosen": "4D",
+  "review_cost": -0.37166666666666665,
+  "review_error": 0.05314243337102078,
+  "uniform_cost": -0.282,
+  "uniform_error": 0.0535219871745352,
+  "posterior_cost": -0.28200000000000003,
+  "posterior_error": 0.053521987174535206,
+  "ess": 3000.0,
+  "situation": "you were pone, you 96 - them 90 at the deal; cut 8D; holding 9C 4D 6H 9S; play so far: nothing yet, you lead (count 0)",
+  "reach_own": 1.0,
+  "reach_theirs": 1.0,
+  "reach": 1.0,
+  "own_moves": [],
+  "their_moves": []
+ },
+ {
+  "game": 1,
+  "seat": "DEALER",
+  "ply": 1,
+  "window": true,
+  "weights": {
+   "4": 0.939,
+   "5": 0.025,
+   "6": 0.036
+  },
+  "reference": "4H",
+  "chosen": "6C",
+  "review_cost": -1.0193333333333334,
+  "review_error": 0.19689342287039324,
+  "uniform_cost": -0.562,
+  "uniform_error": 0.1971982837428133,
+  "posterior_cost": -1.7806317296947998,
+  "posterior_error": 0.20569927541587407,
+  "ess": 2737.3781367987053,
+  "situation": "you were dealer, you 100 - them 109 at the deal; cut 9S; holding 5D 4H 6C 5S; play so far: them 4D (count 4)",
+  "reach_own": 1.0,
+  "reach_theirs": 0.7950775830819059,
+  "reach": 0.7950775830819059,
+  "own_moves": [],
+  "their_moves": [
+   [
+    "4D",
+    0.7951
+   ]
+  ]
+ },
+ {
+  "game": 2,
+  "seat": "DEALER",
+  "ply": 3,
+  "window": true,
+  "weights": {
+   "2": 0.433,
+   "3": 0.567
+  },
+  "reference": "3H",
+  "chosen": "2H",
+  "review_cost": -1.3493333333333333,
+  "review_error": 0.0671874997856736,
+  "uniform_cost": -1.3873333333333333,
+  "uniform_error": 0.06770517678112187,
+  "posterior_cost": -2.057825703183947,
+  "posterior_error": 0.05682780620249181,
+  "ess": 570.1093633827802,
+  "situation": "you were dealer, you 19 - them 33 at the deal; cut JD; holding 3H 2D 2H; play so far: them 9C you 3S them 4D (count 16)",
+  "reach_own": 0.9790184613792504,
+  "reach_theirs": 0.08521770035258179,
+  "reach": 0.08342970188146263,
+  "own_moves": [
+   [
+    "3S",
+    0.979
+   ]
+  ],
+  "their_moves": [
+   [
+    "9C",
+    0.2129
+   ],
+   [
+    "4D",
+    0.5202
+   ]
+  ]
+ },
+ {
+  "game": 2,
+  "seat": "PONE",
+  "ply": 0,
+  "window": true,
+  "weights": {
+   "5": 0.003,
+   "8": 0.929,
+   "11": 0.068
+  },
+  "reference": "8C",
+  "chosen": "JC",
+  "review_cost": -0.284,
+  "review_error": 0.05763486341948494,
+  "uniform_cost": -0.204,
+  "uniform_error": 0.05777653502936984,
+  "posterior_cost": -0.20400000000000001,
+  "posterior_error": 0.05777653502936984,
+  "ess": 3000.0,
+  "situation": "you were pone, you 45 - them 39 at the deal; cut KS; holding 8C 8H 5D JC; play so far: nothing yet, you lead (count 0)",
+  "reach_own": 1.0,
+  "reach_theirs": 1.0,
+  "reach": 1.0,
+  "own_moves": [],
+  "their_moves": []
+ },
+ {
+  "game": 2,
+  "seat": "PONE",
+  "ply": 4,
+  "window": true,
+  "weights": {
+   "2": 0.743,
+   "3": 0.257
+  },
+  "reference": "2H",
+  "chosen": "3C",
+  "review_cost": -0.25066666666666665,
+  "review_error": 0.012560838571898127,
+  "uniform_cost": -0.26466666666666666,
+  "uniform_error": 0.013240739601139553,
+  "posterior_cost": -0.30239643221677115,
+  "posterior_error": 0.014553908610713743,
+  "ess": 2677.3436294816706,
+  "situation": "you were pone, you 57 - them 52 at the deal; cut 7H; holding 3C 2H; play so far: you JH them 9H you 4S them 7C (count 0)",
+  "reach_own": 0.1620736662404476,
+  "reach_theirs": 0.6882310525557466,
+  "reach": 0.11154412990823202,
+  "own_moves": [
+   [
+    "JH",
+    0.1834
+   ],
+   [
+    "4S",
+    0.8838
+   ]
+  ],
+  "their_moves": [
+   [
+    "9H",
+    0.6895
+   ],
+   [
+    "7C",
+    0.9892
+   ]
+  ]
+ },
+ {
+  "game": 6,
+  "seat": "PONE",
+  "ply": 2,
+  "window": true,
+  "weights": {
+   "5": 0.885,
+   "8": 0.002,
+   "9": 0.113
+  },
+  "reference": "5H",
+  "chosen": "9S",
+  "review_cost": -0.14366666666666666,
+  "review_error": 0.050590686362112176,
+  "uniform_cost": -0.112,
+  "uniform_error": 0.05071310152876341,
+  "posterior_cost": -0.098706910745829,
+  "posterior_error": 0.05530818289048236,
+  "ess": 2797.1263560159705,
+  "situation": "you were pone, you 43 - them 45 at the deal; cut 5S; holding 5H 8C 9S; play so far: you TH them 3D (count 13)",
+  "reach_own": 0.3325479696521361,
+  "reach_theirs": 0.8267009251205856,
+  "reach": 0.27491771415839333,
+  "own_moves": [
+   [
+    "TH",
+    0.3325
+   ]
+  ],
+  "their_moves": [
+   [
+    "3D",
+    0.8267
+   ]
+  ]
+ },
+ {
+  "game": 8,
+  "seat": "DEALER",
+  "ply": 3,
+  "window": true,
+  "weights": {
+   "1": 0.344,
+   "2": 0.002,
+   "11": 0.654
+  },
+  "reference": "JC",
+  "chosen": "AD",
+  "review_cost": -0.2753333333333333,
+  "review_error": 0.04808962986406858,
+  "uniform_cost": -0.22866666666666666,
+  "uniform_error": 0.04749167724356981,
+  "posterior_cost": -0.2973567634812454,
+  "posterior_error": 0.07758609388224923,
+  "ess": 1943.0223617671977,
+  "situation": "you were dealer, you 52 - them 41 at the deal; cut 9H; holding JC 2H AD; play so far: them AS you 3H them QC (count 14)",
+  "reach_own": 0.40238834790380595,
+  "reach_theirs": 0.2921365390266118,
+  "reach": 0.11755233930125406,
+  "own_moves": [
+   [
+    "3H",
+    0.4024
+   ]
+  ],
+  "their_moves": [
+   [
+    "AS",
+    0.3667
+   ],
+   [
+    "QC",
+    0.796
+   ]
+  ]
+ },
+ {
+  "game": 8,
+  "seat": "PONE",
+  "ply": 2,
+  "window": true,
+  "weights": {
+   "8": 0.001,
+   "9": 0.718,
+   "10": 0.281
+  },
+  "reference": "9D",
+  "chosen": "TS",
+  "review_cost": -0.4846666666666667,
+  "review_error": 0.04374043939318701,
+  "uniform_cost": -0.43133333333333335,
+  "uniform_error": 0.04350971113398666,
+  "posterior_cost": -0.6171786154385741,
+  "posterior_error": 0.040372181306297716,
+  "ess": 2493.0160435650205,
+  "situation": "you were pone, you 82 - them 47 at the deal; cut 2D; holding TS 8C 9D; play so far: you 8D them TC (count 18)",
+  "reach_own": 0.9899978291843937,
+  "reach_theirs": 0.6806468857403292,
+  "reach": 0.6738389393240439,
+  "own_moves": [
+   [
+    "8D",
+    0.99
+   ]
+  ],
+  "their_moves": [
+   [
+    "TC",
+    0.6806
+   ]
+  ]
+ },
+ {
+  "game": 8,
+  "seat": "PONE",
+  "ply": 0,
+  "window": true,
+  "weights": {
+   "5": 0.003,
+   "6": 0.375,
+   "7": 0.622
+  },
+  "reference": "7D",
+  "chosen": "6D",
+  "review_cost": -0.316,
+  "review_error": 0.06233965270720908,
+  "uniform_cost": -0.252,
+  "uniform_error": 0.06037612478823433,
+  "posterior_cost": -0.252,
+  "posterior_error": 0.060376124788234335,
+  "ess": 3000.0,
+  "situation": "you were pone, you 101 - them 65 at the deal; cut JS; holding 6D 7S 5H 7D; play so far: nothing yet, you lead (count 0)",
+  "reach_own": 1.0,
+  "reach_theirs": 1.0,
+  "reach": 1.0,
+  "own_moves": [],
+  "their_moves": []
+ },
+ {
+  "game": 9,
+  "seat": "PONE",
+  "ply": 2,
+  "window": true,
+  "weights": {
+   "1": 0.575,
+   "11": 0.425
+  },
+  "reference": "AC",
+  "chosen": "JD",
+  "review_cost": -0.356,
+  "review_error": 0.04085856399656908,
+  "uniform_cost": -0.31266666666666665,
+  "uniform_error": 0.041029418533354636,
+  "posterior_cost": -0.06668333394071946,
+  "posterior_error": 0.06087653637753179,
+  "ess": 2040.4402534578096,
+  "situation": "you were pone, you 64 - them 56 at the deal; cut JC; holding AD JD AC; play so far: you 4S them 6S (count 10)",
+  "reach_own": 0.7206322184092316,
+  "reach_theirs": 0.5092679608622107,
+  "reach": 0.3669949004008807,
+  "own_moves": [
+   [
+    "4S",
+    0.7206
+   ]
+  ],
+  "their_moves": [
+   [
+    "6S",
+    0.5093
+   ]
+  ]
+ },
+ {
+  "game": 9,
+  "seat": "DEALER",
+  "ply": 1,
+  "window": true,
+  "weights": {
+   "5": 0.003,
+   "6": 0.425,
+   "7": 0.572
+  },
+  "reference": "7C",
+  "chosen": "6S",
+  "review_cost": -0.5493333333333333,
+  "review_error": 0.052625518738360834,
+  "uniform_cost": -0.591,
+  "uniform_error": 0.05428234519620537,
+  "posterior_cost": -0.8731574265089154,
+  "posterior_error": 0.056173948415355175,
+  "ess": 2747.625163482562,
+  "situation": "you were dealer, you 56 - them 64 at the deal; cut JC; holding 6D 5C 6S 7C; play so far: them 4S (count 4)",
+  "reach_own": 1.0,
+  "reach_theirs": 0.788583618245821,
+  "reach": 0.788583618245821,
+  "own_moves": [],
+  "their_moves": [
+   [
+    "4S",
+    0.7886
+   ]
+  ]
+ },
+ {
+  "game": 10,
+  "seat": "PONE",
+  "ply": 4,
+  "window": true,
+  "weights": {
+   "5": 0.38,
+   "11": 0.62
+  },
+  "reference": "JH",
+  "chosen": "5C",
+  "review_cost": -0.30333333333333334,
+  "review_error": 0.03080911530235421,
+  "uniform_cost": -0.3426666666666667,
+  "uniform_error": 0.03129028721622852,
+  "posterior_cost": -0.3542346266756857,
+  "posterior_error": 0.03186543326861778,
+  "ess": 2878.294200642618,
+  "situation": "you were pone, you 0 - them 0 at the deal; cut JD; holding 5C JH; play so far: you QD them 6H you QC them 3D (count 0)",
+  "reach_own": 0.0012197598096575072,
+  "reach_theirs": 0.9140296807940456,
+  "reach": 0.001114896669466657,
+  "own_moves": [
+   [
+    "QD",
+    0.702
+   ],
+   [
+    "QC",
+    0.0017
+   ]
+  ],
+  "their_moves": [
+   [
+    "6H",
+    0.9145
+   ],
+   [
+    "3D",
+    0.9995
+   ]
+  ]
+ },
+ {
+  "game": 10,
+  "seat": "DEALER",
+  "ply": 1,
+  "window": true,
+  "weights": {
+   "1": 0.54,
+   "9": 0.46
+  },
+  "reference": "AD",
+  "chosen": "9D",
+  "review_cost": -0.4106666666666667,
+  "review_error": 0.054708355729090524,
+  "uniform_cost": -0.46166666666666667,
+  "uniform_error": 0.05665253908859853,
+  "posterior_cost": -0.19464403510639589,
+  "posterior_error": 0.055468888517580986,
+  "ess": 2373.6427341469052,
+  "situation": "you were dealer, you 68 - them 72 at the deal; cut 5D; holding AH AD 9H 9D; play so far: them 6H (count 6)",
+  "reach_own": 1.0,
+  "reach_theirs": 0.6207883689853634,
+  "reach": 0.6207883689853634,
+  "own_moves": [],
+  "their_moves": [
+   [
+    "6H",
+    0.6208
+   ]
+  ]
+ },
+ {
+  "game": 15,
+  "seat": "DEALER",
+  "ply": 1,
+  "window": true,
+  "weights": {
+   "2": 0.002,
+   "4": 0.002,
+   "10": 0.366,
+   "13": 0.63
+  },
+  "reference": "KC",
+  "chosen": "TH",
+  "review_cost": -0.075,
+  "review_error": 0.02845377118392366,
+  "uniform_cost": -0.12166666666666667,
+  "uniform_error": 0.02957211837500292,
+  "posterior_cost": -0.1256792028969549,
+  "posterior_error": 0.031437363040174436,
+  "ess": 2803.233907343978,
+  "situation": "you were dealer, you 14 - them 13 at the deal; cut 4H; holding KC 2D TH 4S; play so far: them 3S (count 3)",
+  "reach_own": 1.0,
+  "reach_theirs": 0.8345045663162881,
+  "reach": 0.8345045663162881,
+  "own_moves": [],
+  "their_moves": [
+   [
+    "3S",
+    0.8345
+   ]
+  ]
+ },
+ {
+  "game": 17,
+  "seat": "PONE",
+  "ply": 0,
+  "window": true,
+  "weights": {
+   "3": 0.472,
+   "5": 0.003,
+   "12": 0.526
+  },
+  "reference": "QH",
+  "chosen": "3S",
+  "review_cost": -0.2683333333333333,
+  "review_error": 0.053436939144359694,
+  "uniform_cost": -0.27466666666666667,
+  "uniform_error": 0.053405861795069585,
+  "posterior_cost": -0.27466666666666667,
+  "posterior_error": 0.05340586179506959,
+  "ess": 3000.0,
+  "situation": "you were pone, you 23 - them 28 at the deal; cut AD; holding QH 5C QS 3S; play so far: nothing yet, you lead (count 0)",
+  "reach_own": 1.0,
+  "reach_theirs": 1.0,
+  "reach": 1.0,
+  "own_moves": [],
+  "their_moves": []
+ },
+ {
+  "game": 17,
+  "seat": "DEALER",
+  "ply": 1,
+  "window": true,
+  "weights": {
+   "5": 0.32,
+   "10": 0.68
+  },
+  "reference": "TH",
+  "chosen": "5S",
+  "review_cost": -0.32066666666666666,
+  "review_error": 0.06282016465535095,
+  "uniform_cost": -0.12666666666666668,
+  "uniform_error": 0.06258493488112035,
+  "posterior_cost": -0.1348583690279122,
+  "posterior_error": 0.06656165687858216,
+  "ess": 2631.8819344287235,
+  "situation": "you were dealer, you 94 - them 91 at the deal; cut JC; holding TS 5C TH 5S; play so far: them 2C (count 2)",
+  "reach_own": 1.0,
+  "reach_theirs": 0.7164202993318907,
+  "reach": 0.7164202993318907,
+  "own_moves": [],
+  "their_moves": [
+   [
+    "2C",
+    0.7164
+   ]
+  ]
+ }
+]

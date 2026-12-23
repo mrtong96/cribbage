@@ -1,0 +1,91 @@
+standard-removal-r08 against standard-r16: 20,000 pairs on 4 worker(s), seed 0
+    shard        0: 500/5,000 pairs, standard-removal-r08 at 0.5100
+    shard     5000: 500/5,000 pairs, standard-removal-r08 at 0.5130
+    shard    15000: 500/5,000 pairs, standard-removal-r08 at 0.5160
+    shard    10000: 500/5,000 pairs, standard-removal-r08 at 0.4900
+    shard        0: 1,000/5,000 pairs, standard-removal-r08 at 0.5125
+    shard    15000: 1,000/5,000 pairs, standard-removal-r08 at 0.5100
+    shard    10000: 1,000/5,000 pairs, standard-removal-r08 at 0.4955
+    shard     5000: 1,000/5,000 pairs, standard-removal-r08 at 0.5080
+    shard        0: 1,500/5,000 pairs, standard-removal-r08 at 0.5090
+    shard    15000: 1,500/5,000 pairs, standard-removal-r08 at 0.5043
+    shard    10000: 1,500/5,000 pairs, standard-removal-r08 at 0.4993
+    shard     5000: 1,500/5,000 pairs, standard-removal-r08 at 0.5060
+    shard        0: 2,000/5,000 pairs, standard-removal-r08 at 0.5110
+    shard    10000: 2,000/5,000 pairs, standard-removal-r08 at 0.4955
+    shard    15000: 2,000/5,000 pairs, standard-removal-r08 at 0.5035
+    shard     5000: 2,000/5,000 pairs, standard-removal-r08 at 0.5075
+    shard        0: 2,500/5,000 pairs, standard-removal-r08 at 0.5072
+    shard    15000: 2,500/5,000 pairs, standard-removal-r08 at 0.5034
+    shard    10000: 2,500/5,000 pairs, standard-removal-r08 at 0.4984
+    shard     5000: 2,500/5,000 pairs, standard-removal-r08 at 0.5076
+    shard        0: 3,000/5,000 pairs, standard-removal-r08 at 0.5082
+    shard    15000: 3,000/5,000 pairs, standard-removal-r08 at 0.5013
+    shard    10000: 3,000/5,000 pairs, standard-removal-r08 at 0.5015
+    shard     5000: 3,000/5,000 pairs, standard-removal-r08 at 0.5058
+    shard        0: 3,500/5,000 pairs, standard-removal-r08 at 0.5056
+    shard    15000: 3,500/5,000 pairs, standard-removal-r08 at 0.5019
+    shard     5000: 3,500/5,000 pairs, standard-removal-r08 at 0.5066
+    shard    10000: 3,500/5,000 pairs, standard-removal-r08 at 0.5001
+    shard        0: 4,000/5,000 pairs, standard-removal-r08 at 0.5056
+    shard    15000: 4,000/5,000 pairs, standard-removal-r08 at 0.5018
+    shard     5000: 4,000/5,000 pairs, standard-removal-r08 at 0.5050
+    shard    10000: 4,000/5,000 pairs, standard-removal-r08 at 0.5009
+    shard        0: 4,500/5,000 pairs, standard-removal-r08 at 0.5046
+    shard    15000: 4,500/5,000 pairs, standard-removal-r08 at 0.5037
+    shard     5000: 4,500/5,000 pairs, standard-removal-r08 at 0.5060
+    shard    10000: 4,500/5,000 pairs, standard-removal-r08 at 0.5024
+    shard        0: 5,000/5,000 pairs, standard-removal-r08 at 0.5053
+    shard    20000: 5/50 pairs, standard-removal-r08 at 0.5000
+    shard    15000: 5,000/5,000 pairs, standard-removal-r08 at 0.5036
+    shard    10000: 5,000/5,000 pairs, standard-removal-r08 at 0.5022
+    shard    20000: 10/50 pairs, standard-removal-r08 at 0.5000
+    shard    20050: 5/50 pairs, standard-removal-r08 at 0.5000
+    shard    20100: 5/50 pairs, standard-removal-r08 at 0.5000
+    shard    20000: 15/50 pairs, standard-removal-r08 at 0.5000
+    shard     5000: 5,000/5,000 pairs, standard-removal-r08 at 0.5065
+    shard    20050: 10/50 pairs, standard-removal-r08 at 0.5000
+    shard    20100: 10/50 pairs, standard-removal-r08 at 0.5000
+    shard    20000: 20/50 pairs, standard-removal-r08 at 0.5000
+    shard    20150: 5/50 pairs, standard-removal-r08 at 0.5000
+    shard    20050: 15/50 pairs, standard-removal-r08 at 0.5000
+    shard    20100: 15/50 pairs, standard-removal-r08 at 0.5000
+    shard    20000: 25/50 pairs, standard-removal-r08 at 0.5000
+    shard    20150: 10/50 pairs, standard-removal-r08 at 0.5000
+    shard    20050: 20/50 pairs, standard-removal-r08 at 0.5000
+    shard    20100: 20/50 pairs, standard-removal-r08 at 0.5000
+    shard    20000: 30/50 pairs, standard-removal-r08 at 0.5000
+    shard    20150: 15/50 pairs, standard-removal-r08 at 0.5000
+    shard    20050: 25/50 pairs, standard-removal-r08 at 0.5000
+    shard    20100: 25/50 pairs, standard-removal-r08 at 0.5000
+    shard    20000: 35/50 pairs, standard-removal-r08 at 0.5000
+    shard    20050: 30/50 pairs, standard-removal-r08 at 0.5000
+    shard    20150: 20/50 pairs, standard-removal-r08 at 0.5000
+    shard    20100: 30/50 pairs, standard-removal-r08 at 0.5000
+    shard    20000: 40/50 pairs, standard-removal-r08 at 0.5000
+    shard    20050: 35/50 pairs, standard-removal-r08 at 0.5000
+    shard    20150: 25/50 pairs, standard-removal-r08 at 0.5000
+    shard    20100: 35/50 pairs, standard-removal-r08 at 0.5000
+    shard    20000: 45/50 pairs, standard-removal-r08 at 0.5000
+    shard    20050: 40/50 pairs, standard-removal-r08 at 0.5000
+    shard    20150: 30/50 pairs, standard-removal-r08 at 0.5000
+    shard    20100: 40/50 pairs, standard-removal-r08 at 0.5000
+    shard    20050: 45/50 pairs, standard-removal-r08 at 0.5000
+    shard    20000: 50/50 pairs, standard-removal-r08 at 0.5000
+    shard    20150: 35/50 pairs, standard-removal-r08 at 0.5000
+    shard    20100: 45/50 pairs, standard-removal-r08 at 0.5000
+    shard    20050: 50/50 pairs, standard-removal-r08 at 0.5000
+    shard    20150: 40/50 pairs, standard-removal-r08 at 0.5000
+    shard    20100: 50/50 pairs, standard-removal-r08 at 0.5000
+    shard    20150: 45/50 pairs, standard-removal-r08 at 0.5000
+    shard    20150: 50/50 pairs, standard-removal-r08 at 0.5000
+
+standard-removal-r08 scores 0.5044 +/- 0.0012 over 20,000 pairs
+  record   1,208-1,032 in decisive pairs, 17,760 split of 20,000   (+3.72 sigma on the record alone)
+  implied  +3.06 Elo, from this edge alone and nothing else
+  split    88.8% of pairs said nothing
+
+control  standard-removal-r08 against itself scores 0.5000 over 200 pairs, and must be exactly 0.5000
+
+365.1 min
+observations -> version_6/runs/duel-removal-r08-r16.npz

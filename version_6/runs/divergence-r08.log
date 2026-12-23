@@ -1,0 +1,60 @@
+300 decisive pairs of 20,000 (1.5% of the duel), 2,796 hands compared; swing is standard-removal-r08's net over both arms
+                  hands  share  swing a hand  swing total  toward pair winner
+        discard     165   5.9%        +1.364         +225                +707
+  play, genuine     381  13.6%        +0.005           +2                +982
+  play, partial     391  14.0%        +0.302         +118                +988
+     play, draw     315  11.3%        +0.587         +185                +667
+           same   1,544  55.2%        +0.204         +315               +1469
+
+"toward pair winner" sums each hand's swing toward whichever model won that pair
+
+pair 0: standard-removal-r08 lost both
+  hand  1 play, genuine, swing   -4: pone lay 3, overlap 0.04: standard-r16 plays 9 [9:0.98 7:0.02], standard-removal-r08 plays 7 [7:0.97 9:0.02]
+  hand  2 play, genuine, swing   +2: dealer lay 2, overlap 0.04: standard-r16 plays 8 [8:0.96 J:0.03], standard-removal-r08 plays J [J:0.99]
+  hand  3    play, draw, swing   +0: pone lay 1, overlap 0.85: standard-r16 plays 2 [2:0.56 J:0.43 8:0.01], standard-removal-r08 plays J [J:0.58 2:0.42]
+  hand  8 play, partial, swing  -14: pone lay 1, overlap 0.79: standard-removal-r08 plays T [T:0.61 9:0.39], standard-r16 plays 9 [9:0.60 T:0.40]
+
+pair 1: standard-removal-r08 won both
+  hand  5    play, draw, swing   +3: pone lay 1, overlap 0.81: standard-r16 plays 8 [2:0.46 3:0.39 8:0.14 4:0.01], standard-removal-r08 plays 3 [2:0.65 3:0.32 8:0.03]
+  hand  7 play, genuine, swing   -5: pone lay 3, overlap 0.33: standard-r16 plays J [J:0.91 T:0.07 9:0.02], standard-removal-r08 plays 9 [9:0.69 J:0.28 T:0.03]
+  hand  8 play, genuine, swing   +2: pone lay 1, overlap 0.38: standard-removal-r08 plays 6 [8:0.51 6:0.49], standard-r16 plays 4 [4:0.62 8:0.23 6:0.15]
+  hand  9       discard, swing  +13: pone holding AH 9C TD QS KC KS: standard-r16 throws 9C QS, standard-removal-r08 throws AH QS
+
+pair 2: standard-removal-r08 won both
+  hand  1 play, partial, swing   +0: pone lay 5, overlap 0.64: standard-r16 plays 7 [7:0.85 8:0.15], standard-removal-r08 plays 8 [8:0.51 7:0.49]
+  hand  2    play, draw, swing   +5: pone lay 1, overlap 0.86: standard-removal-r08 plays 7 [7:0.50 A:0.45 J:0.05], standard-r16 plays A [A:0.59 7:0.35 J:0.06]
+  hand  6 play, genuine, swing   -4: dealer lay 4, overlap 0.20: standard-r16 plays A [A:0.80 6:0.19], standard-removal-r08 plays 6 [6:1.00]
+  hand  9 play, genuine, swing   +2: pone lay 3, overlap 0.28: standard-r16 plays 6 [6:0.73 9:0.27], standard-removal-r08 plays 9 [9:1.00]
+  hand 10    play, draw, swing   +7: pone lay 3, overlap 0.93: standard-removal-r08 plays 7 [8:0.59 7:0.41], standard-r16 plays 8 [8:0.66 7:0.34]
+
+pair 17: standard-removal-r08 lost both
+  hand  5 play, partial, swing   -1: pone lay 3, overlap 0.75: standard-r16 plays 7 [6:0.74 7:0.26], standard-removal-r08 plays 6 [6:1.00]
+  hand  8    play, draw, swing   -2: pone lay 1, overlap 0.89: standard-removal-r08 plays J [2:0.72 J:0.13 7:0.11 K:0.04], standard-r16 plays K [2:0.66 7:0.15 K:0.12 J:0.07]
+  hand  9 play, partial, swing  -10: dealer lay 2, overlap 0.63: standard-removal-r08 plays A [A:0.98 K:0.01 J:0.01], standard-r16 plays J [A:0.61 J:0.36 K:0.03]
+
+pair 25: standard-removal-r08 lost both
+  hand  8 play, partial, swing   -1: pone lay 1, overlap 0.65: standard-removal-r08 plays 3 [3:0.62 A:0.20 J:0.18], standard-r16 plays J [J:0.52 3:0.28 A:0.19]
+
+pair 30: standard-removal-r08 won both
+  hand  2 play, partial, swing   +0: pone lay 1, overlap 0.74: standard-removal-r08 plays K [T:0.70 K:0.29 5:0.01], standard-r16 plays T [T:0.96 K:0.03]
+  hand  3       discard, swing   +9: dealer holding AC 3C 7C 8D 9S JC: standard-removal-r08 throws AC 3C, standard-r16 throws 8D 9S
+  hand  4 play, partial, swing   -2: pone lay 5, overlap 0.65: standard-removal-r08 plays 5 [5:0.54 6:0.46], standard-r16 plays 6 [6:0.81 5:0.19]
+  hand  6    play, draw, swing   +0: pone lay 3, overlap 0.95: standard-removal-r08 plays 9 [5:0.94 9:0.06], standard-r16 plays 5 [5:1.00]
+  hand  8 play, partial, swing   +1: dealer lay 2, overlap 0.77: standard-r16 plays 6 [T:0.72 6:0.15 5:0.13], standard-removal-r08 plays 5 [T:0.49 5:0.36 6:0.15]
+  hand  9    play, draw, swing   +7: pone lay 5, overlap 0.83: standard-r16 plays 7 [7:0.96 6:0.04], standard-removal-r08 plays 6 [7:0.79 6:0.21]
+
+pair 33: standard-removal-r08 won both
+  hand  1 play, genuine, swing   +4: pone lay 5, overlap 0.15: standard-r16 plays 4 [4:0.93 6:0.07], standard-removal-r08 plays 6 [6:0.92 4:0.08]
+  hand  2 play, partial, swing   +2: pone lay 3, overlap 0.73: standard-removal-r08 plays 5 [5:0.85 6:0.15], standard-r16 plays 6 [5:0.58 6:0.42]
+  hand  3 play, partial, swing   +0: pone lay 3, overlap 0.79: standard-r16 plays K [K:0.99 T:0.01], standard-removal-r08 plays T [K:0.77 T:0.23]
+  hand  6 play, partial, swing   +0: pone lay 1, overlap 0.71: standard-removal-r08 plays Q [Q:0.99 J:0.01], standard-r16 plays J [Q:0.70 J:0.30]
+  hand  7 play, partial, swing   +4: pone lay 1, overlap 0.79: standard-r16 plays 6 [7:0.76 6:0.18 J:0.06], standard-removal-r08 plays 7 [7:0.97 6:0.03]
+  hand  8    play, draw, swing   +4: pone lay 3, overlap 0.85: standard-removal-r08 plays 4 [4:0.99 K:0.01], standard-r16 plays K [4:0.84 K:0.16]
+  hand  9 play, genuine, swing   -1: pone lay 3, overlap 0.37: standard-r16 plays J [J:0.85 T:0.13 9:0.02], standard-removal-r08 plays T [9:0.58 J:0.22 T:0.21]
+  hand 10    play, draw, swing   -2: pone lay 5, overlap 0.83: standard-removal-r08 plays 8 [7:0.77 8:0.23], standard-r16 plays 7 [7:0.94 8:0.06]
+
+pair 37: standard-removal-r08 won both
+  hand  3 play, genuine, swing   +2: dealer lay 2, overlap 0.46: standard-removal-r08 plays 3 [3:0.98 6:0.01], standard-r16 plays 6 [6:0.56 3:0.44]
+  hand  5 play, genuine, swing   +2: pone lay 1, overlap 0.46: standard-r16 plays 8 [K:0.50 8:0.49 A:0.01], standard-removal-r08 plays A [A:0.55 K:0.44 8:0.01]
+  hand  7 play, genuine, swing   +4: pone lay 1, overlap 0.30: standard-r16 plays 3 [3:0.83 7:0.16], standard-removal-r08 plays 7 [7:0.86 3:0.14]
+  hand  8 play, partial, swing  +23: pone lay 1, overlap 0.66: standard-removal-r08 plays 9 [9:0.98 8:0.02], standard-r16 plays 8 [9:0.64 8:0.35]

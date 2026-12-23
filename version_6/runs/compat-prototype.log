@@ -1,0 +1,8 @@
+window 1s
+prior from 3 rounds; pair weight: Z 0.3105, range 0.000-3.221, 21.3% of leaf cells impossible
+  240 steps  plain-trained: in its own game eps 0.1117/0.0437 value -1.8864;  in the joint game eps 0.5823/0.5006 (sum 1.0829) value -1.1484
+  240 steps  joint-trained: in its own game eps 0.1023/0.0365 value -1.1516;  in the joint game eps 0.1023/0.0365 (sum 0.1387) value -1.1516
+       260s
+ 1000 steps  plain-trained: in its own game eps 0.1092/0.0168 value -1.8853;  in the joint game eps 0.5610/0.5113 (sum 1.0724) value -1.1326
+ 1000 steps  joint-trained: in its own game eps 0.0765/0.0143 value -1.1546;  in the joint game eps 0.0765/0.0143 (sum 0.0908) value -1.1546
+       285s

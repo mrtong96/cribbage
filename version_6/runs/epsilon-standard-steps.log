@@ -1,0 +1,18 @@
+standard-r01: epsilon at 240, 720, 2,000 steps, 1 round(s) of provenance
+  window built, 337s
+     240 steps   epsilon pone  0.03729   dealer  0.01790   total  0.05519   value -1.41037   restored yes   2849s
+     720 steps   epsilon pone  0.02692   dealer  0.00754   total  0.03446   value -1.41081   restored yes   7690s
+   2,000 steps   epsilon pone  0.02257   dealer  0.00440   total  0.02697   value -1.41089   restored yes   20210s
+done in 336.8 min
+standard-r08: epsilon at 240, 720, 2,000 steps, 8 round(s) of provenance
+  window built, 337s
+     240 steps   epsilon pone  0.03731   dealer  0.01796   total  0.05527   value -1.43213   restored yes   2849s
+     720 steps   epsilon pone  0.02640   dealer  0.00772   total  0.03412   value -1.43265   restored yes   7690s
+   2,000 steps   epsilon pone  0.02321   dealer  0.00417   total  0.02738   value -1.43276   restored yes   20210s
+done in 336.8 min
+standard-r16: epsilon at 240, 720, 2,000 steps, 16 round(s) of provenance
+  window built, 337s
+     240 steps   epsilon pone  0.03798   dealer  0.01792   total  0.05590   value -1.42979   restored yes   2850s
+     720 steps   epsilon pone  0.02685   dealer  0.00776   total  0.03461   value -1.43032   restored yes   7690s
+   2,000 steps   epsilon pone  0.02272   dealer  0.00437   total  0.02709   value -1.43041   restored yes   20210s
+done in 336.8 min

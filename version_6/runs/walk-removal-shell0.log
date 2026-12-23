@@ -1,0 +1,25 @@
+standard: shells 0 to 240 at most, while a seat takes 0.005, as many round(s) a board of 2000 steps, opening from 'standard-removal-r16' after 16 round(s), surface 384,000 hands
+  window built, one deck, 356s
+
+shell 0: 1 board(s) at total 240
+  120,120 round 1: value +0.4055, moved 0.8339, settled 0.8339, epsilon 0.00028 / 0.00031, 11549.9s -> version_6/runs/boards-removal/standard-removal-b120-120-r01.npz
+    duel 5,600 pairs on 10 worker(s), field covers 1 board(s), 13.4 min
+  120,120 r01 vs ev   pone +0.0736 +/- 0.0039   dealer +0.0034 +/- 0.0039   3,896 decisive of 11,200   epsilon 0.00028 / 0.00031  <-
+  120,120 round 2: value +0.4295, moved nan, settled 0.4628, epsilon 0.00038 / 0.00041, 11172.9s -> version_6/runs/boards-removal/standard-removal-b120-120-r02.npz
+    duel 5,600 pairs on 10 worker(s), field covers 1 board(s), 16.5 min
+  120,120 r02 vs r01  pone +0.0094 +/- 0.0033   dealer -0.0554 +/- 0.0037   3,135 decisive of 11,200   epsilon 0.00038 / 0.00041  <-
+  120,120 round 3: value +0.4348, moved nan, settled 0.2159, epsilon 0.00034 / 0.00039, 11710.2s -> version_6/runs/boards-removal/standard-removal-b120-120-r03.npz
+    duel 5,600 pairs on 10 worker(s), field covers 1 board(s), 17.0 min
+  120,120 r03 vs r02  pone +0.0015 +/- 0.0025   dealer +0.1468 +/- 0.0036   2,923 decisive of 11,200   epsilon 0.00034 / 0.00039  <-
+  120,120 round 4: value +0.4133, moved nan, settled 0.1194, epsilon 0.00034 / 0.00041, 12325.7s -> version_6/runs/boards-removal/standard-removal-b120-120-r04.npz
+    duel 5,600 pairs on 10 worker(s), field covers 1 board(s), 16.0 min
+  120,120 r04 vs r03  pone -0.0027 +/- 0.0023   dealer +0.0103 +/- 0.0021   1,229 decisive of 11,200   epsilon 0.00034 / 0.00041  <-
+  120,120 round 5: value +0.4026, moved nan, settled 0.0777, epsilon 0.00032 / 0.00042, 12749.7s -> version_6/runs/boards-removal/standard-removal-b120-120-r05.npz
+    duel 5,600 pairs on 10 worker(s), field covers 1 board(s), 26.3 min
+  120,120 r05 vs r04  pone -0.0019 +/- 0.0020   dealer +0.0026 +/- 0.0018   922 decisive of 11,200   epsilon 0.00032 / 0.00042
+    duel 5,600 pairs on 10 worker(s), field covers 1 board(s), 14.9 min
+  120,120 r05 vs ev   pone +0.0767 +/- 0.0037   dealer +0.0722 +/- 0.0034   3,478 decisive of 11,200   epsilon 0.00032 / 0.00042  <-
+  shell 0 settled in 18.27 h
+  a seat in shell 0 takes 0.005 or more over the EV model: the next shell is worth walking
+
+shell 1: 2 board(s) at total 239

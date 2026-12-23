@@ -1,0 +1,54 @@
+standard-r08: spread sized at 8 board(s), 24 steps each, surface 384,000 hands
+  window built, 327s   3,312,400 deal pairs, indptr floor 25 MiB
+
+W at 120,120   needs (1, 1)   bases 11
+  solve 72s   spread 21s   peak 8.4 GiB
+  entries 10,484,276   boards a deal mean 3.17 median 4 max 13 min 0
+  packed 85 MiB  = 25 indptr + 60 entries
+
+W at 117,117   needs (4, 4)   bases 47
+  solve 86s   spread 23s   peak 8.5 GiB
+  entries 28,010,508   boards a deal mean 8.46 median 9 max 41 min 0
+  packed 186 MiB  = 25 indptr + 160 entries
+
+W at 116,116   needs (5, 5)   bases 60
+  solve 86s   spread 24s   peak 8.5 GiB
+  entries 32,201,111   boards a deal mean 9.72 median 9 max 52 min 0
+  packed 210 MiB  = 25 indptr + 184 entries
+
+W at 120,112   needs (1, 9)   bases 47
+  solve 76s   spread 23s   peak 8.5 GiB
+  entries 24,241,563   boards a deal mean 7.32 median 7 max 48 min 0
+  packed 164 MiB  = 25 indptr + 139 entries
+
+W at 115,115   needs (6, 6)   bases 75
+  solve 85s   spread 24s   peak 9.0 GiB
+  entries 34,576,194   boards a deal mean 10.44 median 10 max 68 min 0
+  packed 223 MiB  = 25 indptr + 198 entries
+
+W at 114,114   needs (7, 7)   bases 88
+  solve 86s   spread 24s   peak 9.0 GiB
+  entries 35,921,402   boards a deal mean 10.84 median 10 max 76 min 0
+  packed 231 MiB  = 25 indptr + 206 entries
+
+W at 113,113   needs (8, 8)   bases 93
+  solve 86s   spread 24s   peak 9.0 GiB
+  entries 36,396,501   boards a deal mean 10.99 median 10 max 90 min 0
+  packed 234 MiB  = 25 indptr + 208 entries
+
+W at 112,112   needs (9, 9)   bases 100
+  solve 85s   spread 24s   peak 9.0 GiB
+  entries 36,822,812   boards a deal mean 11.12 median 10 max 95 min 0
+  packed 236 MiB  = 25 indptr + 211 entries
+
+     board       needs  bases       entries   a deal  median   max     MiB   vs 0,0
+  120,120       (1, 1)     11    10,484,276     3.17       4    13      85    1.000
+  117,117       (4, 4)     47    28,010,508     8.46       9    41     186    2.672
+  116,116       (5, 5)     60    32,201,111     9.72       9    52     210    3.071
+  120,112       (1, 9)     47    24,241,563     7.32       7    48     164    2.312
+  115,115       (6, 6)     75    34,576,194    10.44      10    68     223    3.298
+  114,114       (7, 7)     88    35,921,402    10.84      10    76     231    3.426
+  113,113       (8, 8)     93    36,396,501    10.99      10    90     234    3.472
+  112,112       (9, 9)    100    36,822,812    11.12      10    95     236    3.512
+
+done in 19.7 min

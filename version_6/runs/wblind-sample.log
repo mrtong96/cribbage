@@ -1,0 +1,26 @@
+W_blind from version_6/runs/standard-r08.npz: 24 block(s) of 8,000, 192,000 hands on 8 worker(s)
+  sampled                81.2 min wall, 10.74 core-h
+  per hand             201.38 ms   4.97 hands/s a core
+     50,000 hands      2.80 core-h     0.35 h on 8
+    200,000 hands     11.19 core-h     1.40 h on 8
+  1,000,000 hands     55.94 core-h     6.99 h on 8
+
+  <Outcomes over 192,000 hands, pone 10.16 dealer 16.23>
+
+       board   pooled  block SD  pooled SD  hands for 0.001
+         0,0   0.4382   0.00093    0.00019            6,983
+       60,60   0.4540   0.00153    0.00031           18,606
+     100,100   0.2247   0.00321    0.00065           82,250
+     110,110   0.4372   0.00517    0.00106          214,211
+     115,115   0.7608   0.00500    0.00102          200,352
+     118,118   0.5042   0.00497    0.00102          197,940
+     120,120   0.3866   0.00546    0.00111          238,547
+     120,115   0.9513   0.00219    0.00045           38,535
+     115,120   0.0071   0.00093    0.00019            6,945
+      90,120   0.0000   0.00000    0.00000                0
+
+worst block SD 0.00546 at 8,000 hands -> pooled 0.00111 over 192,000
+0.001 everywhere wants 238,547 hands, 13.3 core-h
+
+surface -> version_6/runs/wblind-standard-r08.npz
+done in 82.2 min
