@@ -2975,6 +2975,7 @@ round while each round beats the one before it by `EDGE` in either seat**, round
 being the EV model, and `--rounds` is a cap whose default is none. The model fielded from a board is
 its last round, the one that fell short included: the rule decides whether the next round is worth
 buying, and a round that gained under `EDGE` is still one more round of the averaged alternation.
+The rule is not read before round three (`--min-rounds`, §4.6b: rounds one to three swing).
 
 **A seat that regresses does not stop a round that the other seat paid for, and the EV model does
 not pick the round fielded.** The target is the converged board policy, not the one that takes the
@@ -4577,6 +4578,123 @@ corner, where the walk starts, is exactly where the rebuilt surface counts.
 0.0039**, dealer +0.0034 +/- 0.0039, `epsilon` 0.00028 / 0.00031 -- the two-deck walk's first round
 read +0.0722 / +0.0109. Rounds two and three alternate the seats as the two-deck board did (r03 over
 r02: dealer +0.147 here, +0.117 there), about 3.2 h a round and 15 min a duel, peak near 9 GiB.
+
+**Shells 0 and 1 settled in five rounds a board, and the walk now trains at least three.** Final
+round against the EV model, pone / dealer: `(120, 120)` +0.0767 / +0.0722 (two-deck +0.0744 /
++0.0803), `(119, 120)` +0.0781 / +0.0435 (two-deck +0.0804 / +0.0460), `(120, 119)` +0.0523 /
++0.0790 (no two-deck reading: that walk stopped before it). The seat on 120 against one on 119
+gains least, +0.044 and +0.052, while the seat on 119 gains +0.078 and +0.079 in either chair --
+the same as the corner -- so shell 1 averages +0.063 against the corner's +0.074, 15% down.
+
+**In a whole game the three boards are worth +0.42 +/- 0.01 Elo** (`runs/shell-value.py`). Reach is
+exact given the removal surface's award distribution -- 9.08 hands a game, each of the three
+boards one game in about 670, against §4.3q's sampled one in 500 at the corner -- and a seat's
+reading is half the win it measures, so a board is worth `reach * (g_pone + g_dealer)`: +0.155,
++0.125 and +0.138 Elo. Near the target every board is reached about equally often, so a shell is
+worth about 0.13 Elo a board times its decay, at about 18 h a board.
+
+**The first rounds are not monotone, which is why the floor is three.**
+at all three boards the dealer lost 0.046 to 0.060 to round two and won 0.117 to 0.153 back in
+round three, so a board whose round one or two happened to read under `EDGE` would have stopped
+on the swing rather than on convergence. `--min-rounds` (`MINIMUM`, three) is the floor below
+which the edge is not read; every board so far ran past it, so the shells already written replay
+unchanged. `runs/walk-removal-restart.sh` restarts the walk once shell 1 settles, since the
+running process loaded `board.py` before the floor existed.
+
+**The walk is stopped at shell 2, for the pegging.** At about 0.13 Elo a board the walk is the
+cheapest gain left only if the play has none bigger, so the compute went to two questions about
+the play: what the tail's deck prior costs, and what the head's blindness to the starter costs.
+No shell-2 file was written; rerunning `runs/walk-removal.sh` resumes there with the floor.
+
+**`runs/cut-tail-value.py` priced both, on 10,000 self-play hands of removal r16 at nil-nil.**
+Every lay with two ranks to choose from was priced by paired rollouts (`trainer/rollout.py`, 200
+worlds), scored twice: against worlds from the posterior (the "belief" lines) and against the
+opponent's real cards, 16 continuations a card (the "truth" lines). Inside the window the best
+card at the real cut, and the best card averaged over 20 cuts drawn from the unseen, are both
+measured against the head's own mixture; past it, the best card against the tail's. Per hand,
+summed over both seats' decisions, so **one player's gain is half of each figure**, about 50 Elo
+a point a hand rather than §4.3k's 101 a player:
+
+| | belief | truth |
+|---|---|---|
+| window, best at the real cut over the head | +0.0722 +/- 0.0023 | +0.0919 +/- 0.0201 |
+| window, best over cuts over the head | +0.0583 +/- 0.0024 | +0.0566 +/- 0.0199 |
+| window, the cut itself (difference) | +0.0139 +/- 0.0022 | +0.0352 +/- 0.0232 |
+| tail, best under the posterior over the tail | +0.0875 +/- 0.0037 | +0.0814 +/- 0.0068 |
+
+**The tail's loss is the deck prior, and it lives at one decision.** Every gain is at five cards
+gone, the mover holding two against one. At six gone nothing unknown is left, the tail is exact,
+and the rollouts agree with it to the last decision (45 of 45 in the first 500 hands). About
+0.04 points a player-hand, roughly 4 Elo -- thirty walk boards' worth.
+
+**So the tail can read the posterior** (`Solved(prior=REACH)`, served as `<name>+reach`). The prior
+over the opponent's four is `discard.keep_belief` from its seat's tables, the same the discard is
+priced against; a keep survives if it holds the ranks laid and its rest clears the floor and the
+pool; and it is weighted by the head's chance of each lay it made, read by `Mounted.by_rank`,
+which is `weights` without a seat's state around it. That is `rollout.Worlds`'s posterior read
+exactly, and on 43 tail decisions of real play the two agree class for class to 0.0, at 5 ms a
+decision; it moves the tail's card at 16 of them. Play the model gives no weight to falls back to
+the deck, because a human can make it. **It wins: 0.5086 +/- 0.0006 over 20,000 pairs, +5.96 Elo**
+(`runs/duel-reach-r16.log`, `tools/duel.py ...r16.npz+reach ...r16.npz`), 451-108 in decisive
+pairs, the control exactly 0.5000 -- above the audit's halved 4 Elo, as a tail that answers better
+at five gone also leaves its own sixth and seventh lays better placed.
+
+**`REACH` is now the default, and no retrain follows from it.** The solve's own tail already
+chooses against the posterior -- `jit/sweep.resolve_21` reads the one-card seat's reach, card
+removal folded in through `kw` -- so the pair values r16's discard was priced against assumed this
+tail all along, and the deck prior was a gap between the served bot and its own training. The
+shipped player keeps the artifact's name; the old one is `<name>+deck` (`tools/duel.py ...+deck`).
+**Every rating, duel and walk reading dated before this switch played the deck tail**, both seats
+alike, so the edges stand as measured but are not this player's. The review's rollouts replay the
+bot (`rollout.values`'s runner copies the prior), which cost 8x at first; with the keep filter
+vectorized over `removal.counts` and the keep prior cached per hand seen, a 200-world review
+reads 0.94 s a decision against the deck tail's 0.63.
+
+**Whether the alternation needs the cut** is `runs/cut-pairs.py`: the discard is before the cut,
+so it prices a pair against `sum_s P(s | p, d) V_s[p, d]`. If that matches the blind head's
+`V[p, d]` -- in the game's value, per pair, and in r16's throws -- the rounds can solve blind and
+only the shipped round needs per-cut heads.
+
+**Knowing the cut is worth +0.0025 a player-hand, +0.26 Elo** (`runs/cut-heads-eval.log`). Every
+rank gains in both seats, from +0.0009 / +0.0009 at the king to +0.0053 / +0.0058 at the five,
+weighted pone +0.0026 and dealer +0.0025; against r16 the same to the fourth place, and the blind
+control against r16 reads +0.0000 -- so r16's head is the control's equal and the gain is the cut,
+not a fresher prior. The rollout audit's 0.018 +/- 0.012 a player-hand was a best response to a
+fixed continuation, 1.3 sigma above this; an equilibrium head that sees the cut takes a seventh of
+it. About two walk boards, for 13 solves of 14 minutes and thirteen heads to serve.
+
+**And it does not move the equilibrium the discard prices against** (`runs/cut-pairs.log`). The
+game's value cut-mixed is -1.30323 against blind -1.30310, a difference of -0.00012; the
+conditioned masses sum to exactly 44 times the blind one. Per pair the two differ by 0.10 mean
+absolute (rms 0.19), most of it two 0.04-epsilon solves disagreeing on individual cells, but
+priced through r16's discard on 4,000 deals a seat the throw changes on 0.73% of pone and 0.38%
+of dealer deals, at 0.00005 and 0.00002 a deal by the cut-mixed price. **So the alternation solves
+blind**, and per-cut heads, if shipped, are solved once against the final round's keeps --
+about +13% on an EV run (13 x 14 min against 16 rounds of 88 min).
+
+**Per-cut heads are not shipped.** +0.26 Elo does not pay for thirteen more heads in memory (2.7
+GiB at `float32`) and a serving path keyed on the starter. The head stays blind to the cut by
+decision rather than by omission; `removal.pair(starter=)` and `Tabulated.condition` stay as the
+instrument that measured it, and `runs/cut-heads/` holds the thirteen solves.
+
+**The window has a gap of its own, and the cut is a small part of it.** Blind to the cut, the
+best card beats the head's mixture by 0.057 +/- 0.020 on real hands -- about 0.03 a player-hand,
+2.8 sigma -- and the cut adds 0.035 +/- 0.023 more, which is 1.5 sigma. The rollout's best card is
+a best response to a fixed continuation rather than an equilibrium move, so the first figure is a
+ceiling on what a better head could take, not a defect the head would show to a balanced opponent.
+
+**The cut is measured exactly, by thirteen heads** (`runs/cut-heads.py`). `removal.pair` takes a
+starter rank: given both keeps the cut is uniform over the other 44 cards, so the weight gains the
+factor `S - p_s - d_s`, which summed over the ranks is the constant `N - 8`, and the thirteen games
+together weight the deals as the blind one does (`tests/model/test_removal.py`).
+`Tabulated.condition` rewrites the leaf weights and the two-against-one belief on a window already
+built, so one window serves every rank. Each head is solved 240 steps against r16's keep prior, the
+discard being before the cut; beside them a blind head from the same prior and steps is the
+control, since r16's own head was solved against round fifteen's keeps. In each rank's game every
+cross -- one head on the pone's nodes, another on the dealer's -- is valued as `exploitability`
+values a profile, settled, the boundary re-solved against its reach, and settled again, so the
+cut's value per seat and rank comes with no sampling error. The 240-step heads are themselves about
+0.04 from equilibrium, which bounds how small a gain the comparison can call real.
 
 **What the round-one comparison showed, and did not.** Against two-deck round one, 3.0% of pone
 and 1.7% of dealer deals changed throw. Most were round one's own transient: round one prices

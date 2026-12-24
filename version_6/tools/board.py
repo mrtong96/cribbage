@@ -14,7 +14,8 @@ thing to pay for, and pays while it gains: §4.3r priced the walk at one round a
 corner's first round gained so much from the pone seat that a second one is worth reading rather
 than assuming. `--rounds` caps it and is unbounded by default; the model fielded from a board is
 its **last** round, since a round that gained under `EDGE` is still one more round of the averaged
-alternation, and the rule only decides whether the next one is bought.
+alternation, and the rule only decides whether the next one is bought. **The rule is not read
+before `--min-rounds`** (`MINIMUM`, three), because rounds one to three swing too far to stop on.
 
 **Boards are trained serially and the sweep takes the cores.** A board peaks near 11.6 GiB in
 the parent before its workers take a copy of the spread apiece, so what binds here is memory and
@@ -93,6 +94,12 @@ WORKERS = 10
 #: a seat's score over a half that keeps the walk going: `2p - 1 = 0.01`, 3.5 rating points,
 #: the grain the questions this design still carries are asked at (§4.3r)
 EDGE = 0.005
+
+#: rounds every board trains before a gain under `EDGE` may stop it. The first rounds are not
+#: monotone: at all three boards of shells 0 and 1 the dealer lost 0.046 to 0.060 in round two
+#: and won 0.117 to 0.153 back in round three, so a stop read off round one or two is a stop read
+#: off the oscillation rather than off convergence
+MINIMUM = 3
 
 #: pairs a board. §4.3r's error bar asks 1,300 at a 3.4% decisive rate and 5,600 at 14.3%, and
 #: the rate from a near-target board is not known until it is played, so the larger
@@ -316,7 +323,7 @@ class Walk:
         whether another round is worth paying for, and a round that gained under `EDGE` is still
         one more round of the averaged alternation.
         """
-        cap, played, reading = self.got.rounds, 0, None
+        cap, floor, played, reading = self.got.rounds, self.got.min_rounds, 0, None
         while True:
             played += 1
             self.train(board, played)
@@ -327,7 +334,11 @@ class Walk:
             reading = self.read(board, played, played - 1)
             self.show(board, played, played - 1, reading)
             if not takes(reading):
-                break
+                if played >= floor:
+                    break
+                print(f'  {board[0]:>3},{board[1]:<3} under the edge at round {played}, trained '
+                      f'on to the floor of {floor}', flush=True)
+                continue
             if cap and played >= cap:
                 print(f'  {board[0]:>3},{board[1]:<3} still gaining at the cap of {cap} '
                       'round(s)', flush=True)
@@ -355,6 +366,8 @@ def main() -> None:
     ask.add_argument('--rounds', type=int, default=0,
                      help='the most alternation rounds a board, or 0 for as many as each gains '
                           f'{EDGE} over the last; with --pairs 0, the rounds to train')
+    ask.add_argument('--min-rounds', dest='min_rounds', type=int, default=MINIMUM,
+                     help='the rounds every board trains before the edge may stop it')
     ask.add_argument('--steps', type=int, default=2000)
     ask.add_argument('--deals', type=int, default=0,
                      help='deals a seat a round, or 0 for every deal (reduced sizes only)')
@@ -372,6 +385,9 @@ def main() -> None:
     ask.add_argument('--redo', action='store_true',
                      help='train and read boards already written, rather than read them back')
     got = ask.parse_args()
+    if got.min_rounds < 1 or (got.rounds and got.rounds < got.min_rounds):
+        ask.error(f'--min-rounds {got.min_rounds} must be at least one and no more than '
+                  f'--rounds {got.rounds}')
 
     size = SIZES[got.size]
     into = pathlib.Path(got.into)
@@ -391,6 +407,8 @@ def main() -> None:
     most = 2 * (size.target - 1) + 1
     last = most if got.shells <= 0 else min(most, got.start + got.shells)
     rounds = (f'up to {got.rounds}' if got.rounds else 'as many') + ' round(s) a board'
+    if got.pairs > 0:
+        rounds += f' and at least {got.min_rounds}'
     print(f'{got.size}: shells {got.start} to {last - 1} at most, '
           f'{"while a seat takes " + format(EDGE, ".3f") if got.pairs > 0 else "no duel"}, '
           f'{rounds} of {got.steps} steps, opening from {was.name!r} after '

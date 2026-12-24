@@ -233,9 +233,10 @@ class Tabulated:
                  'store21', 'swap21', 'base12', 'flag12', 'store30', 'alts', 'room', 'scratch',
                  'speaks', 'paids', 'slots', 'lines', 'needs', 'line', 'base',
                  'rows_deal', 'cols_deal', 'reach_at',
-                 'show12', 'show30', 'removal', 'pair', 'kw', 'k_at')
+                 'show12', 'show30', 'removal', 'pair', 'kw', 'k_at', 'starter', 'leaves')
 
-    def __init__(self, layout, objective=None, needs=None, removal: bool = False):
+    def __init__(self, layout, objective=None, needs=None, removal: bool = False,
+                 starter=None):
         size = self.size = layout.size
         self.plies = layout.plies
         tables, five, below = room_for(size)
@@ -392,12 +393,14 @@ class Tabulated:
                                  'the line sweep missed a cell the tabulate writes')
 
         self.removal = bool(removal)
+        self.leaves = leaves
+        if starter is not None and not self.removal:
+            raise ValueError('a starter conditions the one-deck weight, and this window is two '
+                             'decks: build it with `removal=True`')
         if self.removal:
-            self.pair = removal_of.leaf_pairs(size, layout.nodes, leaves,
-                                              (self.rows_at, self.rows_n, self.rows_i),
-                                              (self.cols_at, self.cols_n, self.cols_i))
-            self.kw, self.k_at = removal_of.kernel_pairs(size, layout.nodes, leaves, self.told)
+            self.condition(layout, starter)
         else:
+            self.starter = None
             self.pair = np.zeros(0, dtype=np.float32)
             self.kw, self.k_at = np.zeros(0), np.full(self.count, -1, dtype=np.int64)
 
@@ -406,6 +409,27 @@ class Tabulated:
                         np.zeros((wide[1], wide[0])), np.zeros((2, wide[0])),
                         np.zeros(wide[0]), np.zeros(2 * size.kept, dtype=np.int64),
                         np.zeros(kernel.STATE_SLOTS, dtype=np.int64))
+
+    def condition(self, layout, starter=None):
+        """
+        Weight the one-deck window as a game in which both seats know the starter's rank, or as
+        the blind one where `starter` is `None` (`model/removal.py`).
+
+        **The line stores are not touched**, for `restate`'s reason: the play reads no starter, so
+        what conditioning changes is which deals the window weights and nothing a line holds --
+        which is why one window serves all thirteen per-cut solves. `layout` must be the one this
+        was built from, because the weights are per node and this holds none.
+        """
+        if not self.removal:
+            raise ValueError('only a one-deck window can be conditioned on the starter')
+        size = self.size
+        self.starter = None if starter is None else int(starter)
+        self.pair = removal_of.leaf_pairs(size, layout.nodes, self.leaves,
+                                          (self.rows_at, self.rows_n, self.rows_i),
+                                          (self.cols_at, self.cols_n, self.cols_i),
+                                          starter=self.starter)
+        self.kw, self.k_at = removal_of.kernel_pairs(size, layout.nodes, self.leaves, self.told,
+                                                     starter=self.starter)
 
     def restate(self, objective, needs=None):
         """

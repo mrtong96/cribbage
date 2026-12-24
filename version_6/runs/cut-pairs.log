@@ -1,0 +1,39 @@
+window built: 322,110,613 leaf cells; r16 holds 51,158,655 actions   347s
+  blind: conditioned in 27s, deals weighted 0.72080   375s
+blind: value -1.30310   381s
+  A: conditioned in 30s, deals weighted 2.45521   411s
+  A: value -1.31651, share 2.45521   417s
+  2: conditioned in 30s, deals weighted 2.43718   447s
+  2: value -1.32216, share 2.43718   453s
+  3: conditioned in 30s, deals weighted 2.40968   483s
+  3: value -1.32328, share 2.40968   488s
+  4: conditioned in 29s, deals weighted 2.38646   518s
+  4: value -1.31150, share 2.38646   523s
+  5: conditioned in 30s, deals weighted 2.32057   554s
+  5: value -1.26373, share 2.32057   559s
+  6: conditioned in 29s, deals weighted 2.40587   589s
+  6: value -1.25657, share 2.40587   594s
+  7: conditioned in 29s, deals weighted 2.45936   624s
+  7: value -1.26909, share 2.45936   629s
+  8: conditioned in 30s, deals weighted 2.46798   659s
+  8: value -1.28204, share 2.46798   665s
+  9: conditioned in 30s, deals weighted 2.45063   695s
+  9: value -1.29358, share 2.45063   700s
+  T: conditioned in 30s, deals weighted 2.46128   730s
+  T: value -1.32311, share 2.46128   736s
+  J: conditioned in 30s, deals weighted 2.42375   766s
+  J: value -1.32712, share 2.42375   772s
+  Q: conditioned in 30s, deals weighted 2.49726   802s
+  Q: value -1.32904, share 2.49726   807s
+  K: conditioned in 30s, deals weighted 2.53981   837s
+  K: value -1.32119, share 2.53981   843s
+
+game value: cut-mixed -1.30323 against blind -1.30310, difference -0.00012
+  check: the conditioned masses sum to 44.0000 times the blind one (N - 8 = 44)
+per pair, weighted by deal: mean -0.00012, mean |diff| 0.10196, rms 0.19468, largest dealt 10.5923
+  deal mass with |diff| over 0.05: 48.62%
+  deal mass with |diff| over 0.1: 31.00%
+  deal mass with |diff| over 0.25: 10.55%
+discard, pone: throw changes on 0.73% of 4,000 deals, costing 0.00005 a deal by the cut-mixed price (largest 0.017)
+discard, dealer: throw changes on 0.38% of 4,000 deals, costing 0.00002 a deal by the cut-mixed price (largest 0.016)
+done   2349s

@@ -49,7 +49,7 @@ import numpy as np  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 
 from version_6.src.bot.simple import Greedy, Uniform  # noqa: E402
-from version_6.src.bot.solved import Solved  # noqa: E402
+from version_6.src.bot.solved import DECK, REACH, Solved  # noqa: E402
 from version_6.src.ladder import lattice, pairs  # noqa: E402
 from version_6.src.model import fitted, solver, window  # noqa: E402
 from version_6.src.rules.size import STANDARD  # noqa: E402
@@ -69,11 +69,11 @@ def _install(paths: dict) -> None:
     global _RUNNING
     layout = solver.Layout(STANDARD, window.PLIES)
     held = {name: make() for name, make in FIXED.items()}
-    for name, path in paths.items():
+    for name, (path, prior) in paths.items():
         got = fitted.load(path, STANDARD)
-        if got.name != name:
+        if got.name != name.removesuffix(f'+{DECK}'):
             raise ValueError(f'{path} calls itself {got.name!r} and is fielded as {name!r}')
-        held[name] = Solved(got, layout=layout, name=name)
+        held[name] = Solved(got, layout=layout, prior=prior)
     _RUNNING = held
 
 
@@ -122,7 +122,8 @@ def _record(scores) -> str:
 
 def main() -> None:
     ask = argparse.ArgumentParser(description=__doc__.splitlines()[1])
-    ask.add_argument('hero', help='a round artifact, or one of uniform/greedy')
+    ask.add_argument('hero', help=f'a round artifact, or one of uniform/greedy; an artifact '
+                     f'ending +{DECK} plays its tail on the deck prior (bot/solved.py)')
     ask.add_argument('villain', help='the same')
     ask.add_argument('--pairs', type=int, default=20_000, help='paired games, all on this edge')
     ask.add_argument('--hands', type=int, default=0,
@@ -139,8 +140,11 @@ def main() -> None:
         if one in FIXED:
             named.append(one)
             continue
-        paths[pathlib.Path(one).stem] = str(one)
-        named.append(pathlib.Path(one).stem)
+        prior = DECK if one.endswith(f'+{DECK}') else REACH
+        path = pathlib.Path(one.removesuffix(f'+{DECK}'))
+        name = path.stem if prior == REACH else f'{path.stem}+{DECK}'
+        paths[name] = (str(path), prior)
+        named.append(name)
     hero, villain = named
     if hero == villain:
         raise SystemExit('a duel needs two rungs; the hero against itself is --control')

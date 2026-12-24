@@ -191,3 +191,19 @@ def over_classes(state, holds: int, weights=None, name=None) -> Belief:
     if name is None:
         name = ('classes', tuple(state.laid), state.total, state.seat, floor, holds)
     return Belief(out, name)
+
+
+def of_ranks(state, mass: dict, name) -> Belief:
+    """
+    A belief over the opponent's rank classes, given as `{ranks: weight}` with ranks a tuple.
+
+    `over_classes` for a caller that already holds its classes as ranks rather than as one number
+    per `PEGGING` index -- a posterior assembled class by class, as `bot/solved.py`'s tail does.
+    Each class stands in as cards the mover is not holding, for the reason `_standing_for` gives.
+    """
+    out = {}
+    for ranks, weight in mass.items():
+        cards = _standing_for(ranks, state.held, state.size) if weight > 0.0 else None
+        if cards is not None:
+            out[cards] = out.get(cards, 0.0) + float(weight)
+    return Belief(out, name)

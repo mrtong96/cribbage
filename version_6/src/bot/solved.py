@@ -19,13 +19,13 @@ either, because two bots drawing from one mixture diverge on the first lay they 
 cache that cannot hit is an unbounded dict, so the tail prices directly and `Policy` stays what it
 is for -- a solver whose belief is stated over classes and whose name is therefore coarse.
 
-**The two halves that are not the model's, and are named rather than hidden.** The belief past the
-window is `belief.deck` -- uniform over what this seat cannot account for, narrowed by what a go
-has proved -- because the reach the head carries inside the window has no continuation past it and
-nothing stored reconstructs one. §2.3 is the measurement that says this is the term worth
-suspecting: an exactly evaluated tail lost 5.4 rating points to a sampled one for no other reason
-than the prior it was read against. A policy-informed tail belief is therefore the first variant
-the ladder should rate, and the ladder is how it should be judged rather than by argument.
+**The belief past the window is the model's own posterior** (`REACH`, `Solved.reach`): the keep
+the opponent's discard was priced to make, then Bayes on its lays through the head. It is what the
+solve's own tail chooses against -- `jit/sweep.resolve_21` reads the one-card seat's reach -- so
+the served bot now plays the tail its discard was priced for. The deck prior it replaced, uniform
+over the unseen and narrowed by a go, lost **5.96 Elo** to it head to head over 20,000 pairs
+(DESIGN.md §4.6b), the gap §2.3 had measured at 5.4 in version_5. `DECK` keeps it, as `+deck`,
+for the measurements that need the old player.
 
 **Both readings, chosen by what the artifact carries.** A model solved under an objective prices
 its splits with `discard.value_under` and reads its tail under the same table; one solved without
@@ -39,30 +39,47 @@ both index `W` at the scores themselves -- which means **one table serves every 
 is per-board is the model rather than the objective. The window-relative table §4.3b describes is
 the boundary's, and the two coincide only at nil-nil.
 """
+import numpy as np
+
 from version_6.src.bot.serving import SHARP, Bot, Mixture, pone_side
-from version_6.src.model import belief, decision, discard, fitted, ply6
+from version_6.src.jit.cards import rank_of
+from version_6.src.model import belief, decision, discard, fitted, ply6, removal
 from version_6.src.rules.seats import slot_of
 
 #: how many cards may remain for the ply-6 model to answer. Past three the opponent has choices of
 #: its own and `below` refuses, which is the window's business and not the tail's
 TAIL = 3
 
+#: what the tail believes the opponent holds: `DECK` is §4.2's uniform prior and `REACH` is the
+#: posterior the model's own discard and head imply (`reach`, §4.6b)
+DECK, REACH = 'deck', 'reach'
+#: keep priors a seat holds before starting again: one a hand seen, and a review sees many
+_PRIORS = 512
+
 
 class Solved(Bot):
     """One fitted model, playing: a priced discard and the head's own mixture inside the window."""
 
-    __slots__ = ('got', 'head', 'room', 'tail')
+    __slots__ = ('got', 'head', 'room', 'tail', 'prior', 'kept')
 
     def __init__(self, got: fitted.Fitted, layout=None, name: str = None, seed: int = 0,
-                 temperature: float = SHARP):
+                 temperature: float = SHARP, prior: str = REACH):
         """
         `layout` is shared rather than built where a caller fields two bots over one enumeration.
 
         **The name comes from the artifact** unless a caller overrides it, so a rung carries the
-        name of the run that made it rather than the name of whoever loaded it (§9.7).
+        name of the run that made it rather than the name of whoever loaded it (§9.7). A `DECK`
+        tail is a different player of the same artifact and says so in its name, `+deck`, so a
+        duel cache cannot serve one's games as the shipped player's.
         """
-        super().__init__(got.name if name is None else name, seed=seed, temperature=temperature)
+        if prior not in (DECK, REACH):
+            raise ValueError(f'{prior!r} is not a tail prior: {DECK!r} or {REACH!r}')
+        if name is None:
+            name = got.name if prior == REACH else f'{got.name}+{prior}'
+        super().__init__(name, seed=seed, temperature=temperature)
         self.got = got
+        self.prior = prior
+        self.kept = {}
         self.head = fitted.Mounted(got, layout)
         self.room = discard.counting_room(got.size)
         #: **the tail reads the same objective the discard does**, or neither does. A board model
@@ -131,8 +148,105 @@ class Solved(Bot):
         if left > TAIL:
             raise ValueError(f'{left} cards remain and the head has no mixture here: this seat is '
                              'inside the window and no model answers for it')
+        holds = state.opponent_cards
         return decision.action_values(state, self.tail,
-                                      belief.deck(state, state.opponent_cards))
+                                      self.reach(state) if self.prior == REACH and holds
+                                      else belief.deck(state, holds))
+
+    def reach(self, state) -> belief.Belief:
+        """
+        What the opponent still holds, as the model's own play implies: §4.2's replacement.
+
+        **The keep the opponent's discard was priced to make, then Bayes on its lays.** The prior
+        over its four is `discard.keep_belief` from the opponent seat's tables with this seat's six
+        and the starter removed -- the same prior the discard was priced against. A keep survives
+        if it contains the ranks laid and its rest clears the floor its passes proved and the pool
+        can still deal; it is then weighted by the chance the head, holding what that keep held at
+        each lay, would have laid the rank it laid. `trainer/rollout.Worlds` draws its worlds from
+        the same posterior; this is it read exactly, as classes, which is all the tail needs.
+
+        **A lay the head had no say over is uninformative rather than impossible**, because past
+        the window the opponent's lay was the tail's and a posterior built on it would be circular.
+        At the one tail decision the belief matters for -- two cards against one -- every lay the
+        opponent made was inside the window, so this changes nothing there.
+
+        **And it falls back to the deck** where nothing survives, which is an opponent playing in
+        a way the model gives no weight to. A human can, and the tail should still answer.
+        """
+        size, suits = state.size, state.size.suits
+        theirs = 1 - slot_of(state.seat)
+        seen = tuple(state.kept) + tuple(state.thrown) + (state.starter,)
+        prior = self._prior(seen, theirs)
+        lays = [(at, rank, onto) for at, (slot, rank, onto) in enumerate(state.public)
+                if slot == theirs]
+        floor = state.opponent_floor
+        #: every keep at once, as rank counts: what is left once the laid ranks come out must be
+        #: whole, the right size, clear of the floor, and dealable from what this seat cannot see
+        rest = removal.counts(size, size.kept) - np.bincount(
+            [rank for _, rank, _ in lays], minlength=size.ranks)
+        left = np.bincount([int(rank_of(card, suits)) for card in state.unseen()],
+                           minlength=size.ranks)
+        low = np.array([size.value(rank) <= floor for rank in range(size.ranks)])
+        alive = ((prior > 0.0) & (rest >= 0).all(axis=1)
+                 & (rest.sum(axis=1) == state.opponent_cards)
+                 & (rest[:, low] == 0).all(axis=1) & (rest <= left).all(axis=1))
+        ranks = np.arange(size.ranks)
+        mass = {}
+        for at in np.flatnonzero(alive):
+            held = tuple(int(rank) for rank in np.repeat(ranks, rest[at]))
+            weight = float(prior[at]) * self._chance(state.public, lays, held, theirs)
+            if weight > 0.0:
+                mass[held] = mass.get(held, 0.0) + weight
+        if not mass:
+            return belief.deck(state, state.opponent_cards)
+        return belief.of_ranks(state, mass,
+                                ('reach', tuple(state.public), state.seat, floor, tuple(seen)))
+
+    def _prior(self, seen, theirs):
+        """
+        `discard.keep_belief` for the opponent seat, cached: it reads only what this seat has
+        seen, which is fixed for a hand, while the tail asks at every late decision -- and a review
+        replays the hand hundreds of times. Bounded, since a review's worlds see many hands.
+        """
+        key = (theirs, tuple(sorted(int(card) for card in seen)))
+        got = self.kept.get(key)
+        if got is None:
+            if len(self.kept) >= _PRIORS:
+                self.kept.clear()
+            got = self.kept[key] = discard.keep_belief(self.got.size, seen, self.got.size.kept,
+                                                       tables=self.got.tables[theirs])
+        return got
+
+    def _chance(self, public, lays, rest, theirs) -> float:
+        """The head's chance of each opponent lay in `lays`, from a keep ending in `rest`."""
+        size, suits = self.got.size, self.got.size.suits
+        held = list(rest) + [rank for _, rank, _ in lays]
+        chance = 1.0
+        for at, rank, onto in lays:
+            cards = _cards(held, suits)
+            mixed = self.head.by_rank(public[:at], theirs, onto, cards)
+            if mixed:
+                room = size.limit - onto
+                legal = {one: weight for one, weight in mixed.items()
+                         if one in held and size.value(one) <= room}
+                total = sum(legal.values())
+                if total <= 0.0:
+                    return 0.0
+                chance *= legal.get(rank, 0.0) / total
+                if chance <= 0.0:
+                    return 0.0
+            held.remove(rank)
+        return chance
+
+
+def _cards(ranks, suits) -> tuple:
+    """Cards of these ranks, suits taken in turn -- the head reads ranks, so any will do."""
+    out, used = [], {}
+    for rank in ranks:
+        suit = used.get(rank, 0)
+        used[rank] = suit + 1
+        out.append(rank * suits + suit)
+    return tuple(out)
 
 
 class Boarded(Bot):

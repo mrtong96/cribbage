@@ -18,16 +18,17 @@ import numpy as np
 import pytest
 
 from version_6.src.bot.serving import Mixture
-from version_6.src.bot.solved import TAIL, Solved
-from version_6.src.model import alternate, discard, fitted, solver
+from version_6.src.bot.solved import DECK, REACH, TAIL, Solved
+from version_6.src.model import alternate, belief, discard, fitted, solver
 from version_6.src.jit.cards import rank_of
 from version_6.src.ladder import pairs
 from version_6.src.rules import deck
-from version_6.src.rules.cards import deck_of
+from version_6.src.rules.cards import deck_of, ranks_in
 from version_6.src.rules.hand import Hand
 from version_6.src.rules.seats import DEALER, PONE, SEAT_SLOTS, slot_of
 from version_6.src.rules.size import CRAMPED, MINI
 from version_6.src.state.solver import SolverState
+from version_6.src.trainer import rollout
 
 STEPS = 60
 
@@ -144,6 +145,77 @@ def test_a_lay_past_the_window_is_priced_by_the_tail(bot):
         assert len(state.held) + state.opponent_cards <= TAIL
         seen += 1
     assert seen > 20
+
+
+def _tails(bot):
+    """Every tail decision in `played` where the opponent still holds a card."""
+    return [state for at, state in played(CRAMPED, bot, many=30)
+            if len(state.held) + state.opponent_cards <= TAIL and state.opponent_cards]
+
+
+def _by_class(weights: dict) -> dict:
+    total = sum(weights.values())
+    out = {}
+    for ranks, weight in weights.items():
+        out[ranks] = out.get(ranks, 0.0) + weight / total
+    return out
+
+
+def test_a_reach_tail_is_a_different_player_and_says_so(model):
+    """A duel cache keyed by name must not serve one tail's games as the other's (§4.6b)."""
+    assert Solved(model).name == 'ev-test'
+    assert Solved(model).prior == REACH, 'the posterior tail is the shipped one'
+    assert Solved(model, prior=DECK).name == 'ev-test+deck'
+    with pytest.raises(ValueError, match='not a tail prior'):
+        Solved(model, prior='uniform')
+
+
+def test_the_reach_tail_is_the_rollout_s_posterior_read_exactly(model, bot):
+    """
+    `Solved.reach` and `rollout.Worlds` are one posterior, by two routes: the keep the opponent's
+    discard was priced to make, then Bayes on its lays. Class for class, not just on average.
+
+    Where the rollout declines -- play its belief gives no weight to -- the tail is the deck's.
+    """
+    reach = Solved(model, layout=bot.head.layout, prior=REACH)
+    compared = 0
+    for state in _tails(bot):
+        try:
+            worlds = rollout.Worlds(state, reach)
+        except rollout.Inconsistent:
+            assert reach.reach(state).weights == belief.deck(state, state.opponent_cards).weights
+            continue
+        compared += 1
+        mine = _by_class({tuple(sorted(ranks_in(cards, CRAMPED))): weight
+                          for cards, weight in reach.reach(state).folded(CRAMPED).items()})
+        theirs = _by_class(dict(zip((tuple(sorted(one)) for one in worlds.classes),
+                                    worlds.mass)))
+        assert set(mine) == set(theirs)
+        for ranks in mine:
+            assert mine[ranks] == pytest.approx(theirs[ranks], abs=1e-12)
+    assert compared > 10
+
+
+def test_a_reach_tail_differs_from_the_deck_somewhere(model, bot):
+    """Otherwise the variant is the deck tail under another name and the duel measures nothing."""
+    reach = Solved(model, layout=bot.head.layout, prior=REACH)
+    states = _tails(bot)
+    assert any(reach.reach(state).folded(CRAMPED) != _uniform(state) for state in states)
+
+
+def _uniform(state):
+    return belief.deck(state, state.opponent_cards).folded(CRAMPED)
+
+
+def test_a_reach_tail_falls_back_to_the_deck_against_play_the_model_never_makes(model, bot,
+                                                                                 monkeypatch):
+    """A human can lay what the head gives no weight to, and the tail must still answer."""
+    reach = Solved(model, layout=bot.head.layout, prior=REACH)
+    monkeypatch.setattr(Solved, '_chance', lambda *_: 0.0)
+    state = _tails(bot)[0]
+    assert reach.reach(state).weights == belief.deck(state, state.opponent_cards).weights
+    deck = Solved(model, layout=bot.head.layout, prior=DECK)
+    assert reach.lays(state) == deck.lays(state)
 
 
 def test_serving_the_discard_sharp_is_the_model_s_own_choice(model, bot):

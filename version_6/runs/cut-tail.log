@@ -1,0 +1,200 @@
+  500 hands, 2,612 decisions, 13.5 min
+    2,254 window and 358 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0773 +/- 0.0120 a hand  (+7.81 +/- 1.21 Elo)
+    belief window: best over cuts over the head         +0.0591 +/- 0.0119 a hand  (+5.97 +/- 1.21 Elo)
+    belief window: the cut itself (aware - blind)       +0.0182 +/- 0.0103 a hand  (+1.84 +/- 1.04 Elo)
+    belief tail: best under the posterior over it       +0.0983 +/- 0.0215 a hand  (+9.93 +/- 2.17 Elo)
+    truth  window: best at the real cut over the head   +0.1115 +/- 0.0976 a hand  (+11.26 +/- 9.86 Elo)
+    truth  window: best over cuts over the head         +0.0260 +/- 0.0972 a hand  (+2.63 +/- 9.82 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0855 +/- 0.1183 a hand  (+8.64 +/- 11.95 Elo)
+    truth  tail: best under the posterior over it       +0.0720 +/- 0.0281 a hand  (+7.27 +/- 2.84 Elo)
+  1,000 hands, 5,230 decisions, 27.0 min
+    4,488 window and 742 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0727 +/- 0.0076 a hand  (+7.35 +/- 0.76 Elo)
+    belief window: best over cuts over the head         +0.0563 +/- 0.0077 a hand  (+5.69 +/- 0.78 Elo)
+    belief window: the cut itself (aware - blind)       +0.0164 +/- 0.0074 a hand  (+1.66 +/- 0.75 Elo)
+    belief tail: best under the posterior over it       +0.0985 +/- 0.0132 a hand  (+9.95 +/- 1.34 Elo)
+    truth  window: best at the real cut over the head   +0.0492 +/- 0.0656 a hand  (+4.97 +/- 6.63 Elo)
+    truth  window: best over cuts over the head         -0.0183 +/- 0.0663 a hand  (-1.85 +/- 6.70 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0675 +/- 0.0755 a hand  (+6.82 +/- 7.63 Elo)
+    truth  tail: best under the posterior over it       +0.0550 +/- 0.0187 a hand  (+5.55 +/- 1.89 Elo)
+  1,500 hands, 7,856 decisions, 40.1 min
+    6,744 window and 1,112 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0728 +/- 0.0061 a hand  (+7.36 +/- 0.62 Elo)
+    belief window: best over cuts over the head         +0.0621 +/- 0.0062 a hand  (+6.27 +/- 0.63 Elo)
+    belief window: the cut itself (aware - blind)       +0.0107 +/- 0.0059 a hand  (+1.08 +/- 0.60 Elo)
+    belief tail: best under the posterior over it       +0.0863 +/- 0.0097 a hand  (+8.71 +/- 0.98 Elo)
+    truth  window: best at the real cut over the head   +0.0555 +/- 0.0524 a hand  (+5.60 +/- 5.29 Elo)
+    truth  window: best over cuts over the head         +0.0169 +/- 0.0513 a hand  (+1.71 +/- 5.18 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0385 +/- 0.0593 a hand  (+3.89 +/- 5.99 Elo)
+    truth  tail: best under the posterior over it       +0.0613 +/- 0.0153 a hand  (+6.19 +/- 1.55 Elo)
+  2,000 hands, 10,470 decisions, 53.0 min
+    8,984 window and 1,486 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0696 +/- 0.0053 a hand  (+7.03 +/- 0.53 Elo)
+    belief window: best over cuts over the head         +0.0591 +/- 0.0053 a hand  (+5.97 +/- 0.54 Elo)
+    belief window: the cut itself (aware - blind)       +0.0105 +/- 0.0051 a hand  (+1.06 +/- 0.52 Elo)
+    belief tail: best under the posterior over it       +0.0826 +/- 0.0078 a hand  (+8.35 +/- 0.79 Elo)
+    truth  window: best at the real cut over the head   +0.1107 +/- 0.0463 a hand  (+11.18 +/- 4.68 Elo)
+    truth  window: best over cuts over the head         +0.0211 +/- 0.0457 a hand  (+2.13 +/- 4.61 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0896 +/- 0.0531 a hand  (+9.05 +/- 5.36 Elo)
+    truth  tail: best under the posterior over it       +0.0725 +/- 0.0138 a hand  (+7.32 +/- 1.39 Elo)
+  2,500 hands, 13,097 decisions, 65.9 min
+    11,226 window and 1,871 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0741 +/- 0.0048 a hand  (+7.48 +/- 0.48 Elo)
+    belief window: best over cuts over the head         +0.0631 +/- 0.0048 a hand  (+6.37 +/- 0.48 Elo)
+    belief window: the cut itself (aware - blind)       +0.0110 +/- 0.0045 a hand  (+1.11 +/- 0.45 Elo)
+    belief tail: best under the posterior over it       +0.0858 +/- 0.0070 a hand  (+8.67 +/- 0.71 Elo)
+    truth  window: best at the real cut over the head   +0.1406 +/- 0.0410 a hand  (+14.20 +/- 4.14 Elo)
+    truth  window: best over cuts over the head         +0.0154 +/- 0.0402 a hand  (+1.56 +/- 4.06 Elo)
+    truth  window: the cut itself (aware - blind)       +0.1252 +/- 0.0472 a hand  (+12.65 +/- 4.77 Elo)
+    truth  tail: best under the posterior over it       +0.0650 +/- 0.0119 a hand  (+6.57 +/- 1.20 Elo)
+  3,000 hands, 15,712 decisions, 79.0 min
+    13,469 window and 2,243 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0721 +/- 0.0044 a hand  (+7.28 +/- 0.45 Elo)
+    belief window: best over cuts over the head         +0.0641 +/- 0.0044 a hand  (+6.48 +/- 0.44 Elo)
+    belief window: the cut itself (aware - blind)       +0.0079 +/- 0.0042 a hand  (+0.80 +/- 0.42 Elo)
+    belief tail: best under the posterior over it       +0.0821 +/- 0.0063 a hand  (+8.29 +/- 0.63 Elo)
+    truth  window: best at the real cut over the head   +0.1326 +/- 0.0374 a hand  (+13.39 +/- 3.78 Elo)
+    truth  window: best over cuts over the head         +0.0197 +/- 0.0366 a hand  (+1.99 +/- 3.69 Elo)
+    truth  window: the cut itself (aware - blind)       +0.1129 +/- 0.0429 a hand  (+11.40 +/- 4.33 Elo)
+    truth  tail: best under the posterior over it       +0.0578 +/- 0.0112 a hand  (+5.84 +/- 1.13 Elo)
+  3,500 hands, 18,318 decisions, 91.9 min
+    15,694 window and 2,624 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0707 +/- 0.0040 a hand  (+7.14 +/- 0.41 Elo)
+    belief window: best over cuts over the head         +0.0631 +/- 0.0040 a hand  (+6.37 +/- 0.41 Elo)
+    belief window: the cut itself (aware - blind)       +0.0077 +/- 0.0039 a hand  (+0.77 +/- 0.39 Elo)
+    belief tail: best under the posterior over it       +0.0806 +/- 0.0057 a hand  (+8.14 +/- 0.57 Elo)
+    truth  window: best at the real cut over the head   +0.1321 +/- 0.0340 a hand  (+13.34 +/- 3.44 Elo)
+    truth  window: best over cuts over the head         +0.0245 +/- 0.0337 a hand  (+2.48 +/- 3.40 Elo)
+    truth  window: the cut itself (aware - blind)       +0.1076 +/- 0.0393 a hand  (+10.86 +/- 3.97 Elo)
+    truth  tail: best under the posterior over it       +0.0577 +/- 0.0103 a hand  (+5.83 +/- 1.05 Elo)
+  4,000 hands, 20,910 decisions, 105.0 min
+    17,930 window and 2,980 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0688 +/- 0.0037 a hand  (+6.95 +/- 0.38 Elo)
+    belief window: best over cuts over the head         +0.0588 +/- 0.0037 a hand  (+5.94 +/- 0.38 Elo)
+    belief window: the cut itself (aware - blind)       +0.0100 +/- 0.0036 a hand  (+1.01 +/- 0.37 Elo)
+    belief tail: best under the posterior over it       +0.0852 +/- 0.0057 a hand  (+8.61 +/- 0.58 Elo)
+    truth  window: best at the real cut over the head   +0.1300 +/- 0.0318 a hand  (+13.13 +/- 3.21 Elo)
+    truth  window: best over cuts over the head         +0.0195 +/- 0.0316 a hand  (+1.97 +/- 3.19 Elo)
+    truth  window: the cut itself (aware - blind)       +0.1105 +/- 0.0371 a hand  (+11.16 +/- 3.74 Elo)
+    truth  tail: best under the posterior over it       +0.0670 +/- 0.0101 a hand  (+6.77 +/- 1.02 Elo)
+  4,500 hands, 23,498 decisions, 117.7 min
+    20,161 window and 3,337 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0692 +/- 0.0035 a hand  (+6.99 +/- 0.35 Elo)
+    belief window: best over cuts over the head         +0.0585 +/- 0.0035 a hand  (+5.91 +/- 0.35 Elo)
+    belief window: the cut itself (aware - blind)       +0.0107 +/- 0.0034 a hand  (+1.08 +/- 0.34 Elo)
+    belief tail: best under the posterior over it       +0.0871 +/- 0.0055 a hand  (+8.80 +/- 0.55 Elo)
+    truth  window: best at the real cut over the head   +0.1109 +/- 0.0298 a hand  (+11.20 +/- 3.01 Elo)
+    truth  window: best over cuts over the head         +0.0224 +/- 0.0296 a hand  (+2.26 +/- 2.99 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0885 +/- 0.0349 a hand  (+8.94 +/- 3.53 Elo)
+    truth  tail: best under the posterior over it       +0.0701 +/- 0.0095 a hand  (+7.08 +/- 0.96 Elo)
+  5,000 hands, 26,112 decisions, 131.2 min
+    22,405 window and 3,707 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0712 +/- 0.0033 a hand  (+7.19 +/- 0.33 Elo)
+    belief window: best over cuts over the head         +0.0584 +/- 0.0034 a hand  (+5.90 +/- 0.34 Elo)
+    belief window: the cut itself (aware - blind)       +0.0128 +/- 0.0032 a hand  (+1.30 +/- 0.33 Elo)
+    belief tail: best under the posterior over it       +0.0882 +/- 0.0052 a hand  (+8.90 +/- 0.52 Elo)
+    truth  window: best at the real cut over the head   +0.1029 +/- 0.0283 a hand  (+10.39 +/- 2.86 Elo)
+    truth  window: best over cuts over the head         +0.0218 +/- 0.0282 a hand  (+2.20 +/- 2.85 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0811 +/- 0.0330 a hand  (+8.19 +/- 3.33 Elo)
+    truth  tail: best under the posterior over it       +0.0724 +/- 0.0090 a hand  (+7.31 +/- 0.91 Elo)
+  5,500 hands, 28,723 decisions, 144.5 min
+    24,658 window and 4,065 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0722 +/- 0.0032 a hand  (+7.30 +/- 0.32 Elo)
+    belief window: best over cuts over the head         +0.0582 +/- 0.0032 a hand  (+5.88 +/- 0.32 Elo)
+    belief window: the cut itself (aware - blind)       +0.0140 +/- 0.0031 a hand  (+1.42 +/- 0.31 Elo)
+    belief tail: best under the posterior over it       +0.0868 +/- 0.0049 a hand  (+8.76 +/- 0.49 Elo)
+    truth  window: best at the real cut over the head   +0.1038 +/- 0.0271 a hand  (+10.48 +/- 2.73 Elo)
+    truth  window: best over cuts over the head         +0.0415 +/- 0.0268 a hand  (+4.19 +/- 2.70 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0623 +/- 0.0315 a hand  (+6.29 +/- 3.19 Elo)
+    truth  tail: best under the posterior over it       +0.0753 +/- 0.0088 a hand  (+7.60 +/- 0.89 Elo)
+  6,000 hands, 31,322 decisions, 158.2 min
+    26,901 window and 4,421 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0720 +/- 0.0030 a hand  (+7.27 +/- 0.31 Elo)
+    belief window: best over cuts over the head         +0.0584 +/- 0.0031 a hand  (+5.90 +/- 0.31 Elo)
+    belief window: the cut itself (aware - blind)       +0.0135 +/- 0.0029 a hand  (+1.37 +/- 0.30 Elo)
+    belief tail: best under the posterior over it       +0.0857 +/- 0.0046 a hand  (+8.66 +/- 0.47 Elo)
+    truth  window: best at the real cut over the head   +0.0906 +/- 0.0259 a hand  (+9.15 +/- 2.62 Elo)
+    truth  window: best over cuts over the head         +0.0422 +/- 0.0256 a hand  (+4.26 +/- 2.58 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0484 +/- 0.0303 a hand  (+4.88 +/- 3.06 Elo)
+    truth  tail: best under the posterior over it       +0.0768 +/- 0.0086 a hand  (+7.76 +/- 0.87 Elo)
+  6,500 hands, 33,941 decisions, 171.9 min
+    29,154 window and 4,787 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0733 +/- 0.0029 a hand  (+7.41 +/- 0.29 Elo)
+    belief window: best over cuts over the head         +0.0586 +/- 0.0030 a hand  (+5.92 +/- 0.30 Elo)
+    belief window: the cut itself (aware - blind)       +0.0147 +/- 0.0028 a hand  (+1.49 +/- 0.29 Elo)
+    belief tail: best under the posterior over it       +0.0850 +/- 0.0044 a hand  (+8.58 +/- 0.44 Elo)
+    truth  window: best at the real cut over the head   +0.1011 +/- 0.0250 a hand  (+10.21 +/- 2.53 Elo)
+    truth  window: best over cuts over the head         +0.0480 +/- 0.0248 a hand  (+4.85 +/- 2.50 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0531 +/- 0.0291 a hand  (+5.36 +/- 2.94 Elo)
+    truth  tail: best under the posterior over it       +0.0786 +/- 0.0083 a hand  (+7.94 +/- 0.84 Elo)
+  7,000 hands, 36,557 decisions, 186.2 min
+    31,422 window and 5,135 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0730 +/- 0.0028 a hand  (+7.38 +/- 0.28 Elo)
+    belief window: best over cuts over the head         +0.0585 +/- 0.0028 a hand  (+5.91 +/- 0.29 Elo)
+    belief window: the cut itself (aware - blind)       +0.0146 +/- 0.0027 a hand  (+1.47 +/- 0.27 Elo)
+    belief tail: best under the posterior over it       +0.0852 +/- 0.0043 a hand  (+8.60 +/- 0.43 Elo)
+    truth  window: best at the real cut over the head   +0.0969 +/- 0.0242 a hand  (+9.78 +/- 2.44 Elo)
+    truth  window: best over cuts over the head         +0.0532 +/- 0.0238 a hand  (+5.37 +/- 2.41 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0437 +/- 0.0280 a hand  (+4.41 +/- 2.83 Elo)
+    truth  tail: best under the posterior over it       +0.0839 +/- 0.0080 a hand  (+8.47 +/- 0.81 Elo)
+  7,500 hands, 39,182 decisions, 200.4 min
+    33,665 window and 5,517 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0734 +/- 0.0027 a hand  (+7.41 +/- 0.27 Elo)
+    belief window: best over cuts over the head         +0.0590 +/- 0.0027 a hand  (+5.96 +/- 0.28 Elo)
+    belief window: the cut itself (aware - blind)       +0.0144 +/- 0.0026 a hand  (+1.45 +/- 0.26 Elo)
+    belief tail: best under the posterior over it       +0.0859 +/- 0.0042 a hand  (+8.68 +/- 0.42 Elo)
+    truth  window: best at the real cut over the head   +0.0959 +/- 0.0234 a hand  (+9.68 +/- 2.37 Elo)
+    truth  window: best over cuts over the head         +0.0604 +/- 0.0232 a hand  (+6.10 +/- 2.34 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0355 +/- 0.0270 a hand  (+3.59 +/- 2.73 Elo)
+    truth  tail: best under the posterior over it       +0.0821 +/- 0.0078 a hand  (+8.29 +/- 0.79 Elo)
+  8,000 hands, 41,786 decisions, 214.3 min
+    35,904 window and 5,882 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0722 +/- 0.0026 a hand  (+7.29 +/- 0.26 Elo)
+    belief window: best over cuts over the head         +0.0593 +/- 0.0026 a hand  (+5.99 +/- 0.27 Elo)
+    belief window: the cut itself (aware - blind)       +0.0128 +/- 0.0025 a hand  (+1.30 +/- 0.26 Elo)
+    belief tail: best under the posterior over it       +0.0870 +/- 0.0041 a hand  (+8.78 +/- 0.41 Elo)
+    truth  window: best at the real cut over the head   +0.1021 +/- 0.0227 a hand  (+10.31 +/- 2.29 Elo)
+    truth  window: best over cuts over the head         +0.0571 +/- 0.0223 a hand  (+5.77 +/- 2.26 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0450 +/- 0.0262 a hand  (+4.54 +/- 2.65 Elo)
+    truth  tail: best under the posterior over it       +0.0823 +/- 0.0076 a hand  (+8.31 +/- 0.77 Elo)
+  8,500 hands, 44,413 decisions, 228.6 min
+    38,161 window and 6,252 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0726 +/- 0.0025 a hand  (+7.34 +/- 0.26 Elo)
+    belief window: best over cuts over the head         +0.0596 +/- 0.0026 a hand  (+6.01 +/- 0.26 Elo)
+    belief window: the cut itself (aware - blind)       +0.0131 +/- 0.0025 a hand  (+1.32 +/- 0.25 Elo)
+    belief tail: best under the posterior over it       +0.0875 +/- 0.0040 a hand  (+8.84 +/- 0.40 Elo)
+    truth  window: best at the real cut over the head   +0.0982 +/- 0.0219 a hand  (+9.91 +/- 2.21 Elo)
+    truth  window: best over cuts over the head         +0.0586 +/- 0.0217 a hand  (+5.91 +/- 2.20 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0396 +/- 0.0253 a hand  (+4.00 +/- 2.56 Elo)
+    truth  tail: best under the posterior over it       +0.0835 +/- 0.0074 a hand  (+8.43 +/- 0.74 Elo)
+  9,000 hands, 47,041 decisions, 244.3 min
+    40,411 window and 6,630 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0716 +/- 0.0025 a hand  (+7.23 +/- 0.25 Elo)
+    belief window: best over cuts over the head         +0.0581 +/- 0.0025 a hand  (+5.87 +/- 0.25 Elo)
+    belief window: the cut itself (aware - blind)       +0.0135 +/- 0.0024 a hand  (+1.37 +/- 0.24 Elo)
+    belief tail: best under the posterior over it       +0.0860 +/- 0.0038 a hand  (+8.69 +/- 0.39 Elo)
+    truth  window: best at the real cut over the head   +0.0953 +/- 0.0213 a hand  (+9.62 +/- 2.15 Elo)
+    truth  window: best over cuts over the head         +0.0609 +/- 0.0210 a hand  (+6.15 +/- 2.12 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0344 +/- 0.0246 a hand  (+3.48 +/- 2.49 Elo)
+    truth  tail: best under the posterior over it       +0.0822 +/- 0.0071 a hand  (+8.30 +/- 0.72 Elo)
+  9,500 hands, 49,658 decisions, 264.7 min
+    42,669 window and 6,989 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0722 +/- 0.0024 a hand  (+7.30 +/- 0.24 Elo)
+    belief window: best over cuts over the head         +0.0591 +/- 0.0024 a hand  (+5.97 +/- 0.25 Elo)
+    belief window: the cut itself (aware - blind)       +0.0132 +/- 0.0023 a hand  (+1.33 +/- 0.23 Elo)
+    belief tail: best under the posterior over it       +0.0866 +/- 0.0038 a hand  (+8.74 +/- 0.38 Elo)
+    truth  window: best at the real cut over the head   +0.0919 +/- 0.0206 a hand  (+9.28 +/- 2.08 Elo)
+    truth  window: best over cuts over the head         +0.0560 +/- 0.0204 a hand  (+5.65 +/- 2.06 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0360 +/- 0.0239 a hand  (+3.63 +/- 2.41 Elo)
+    truth  tail: best under the posterior over it       +0.0822 +/- 0.0070 a hand  (+8.30 +/- 0.70 Elo)
+  10,000 hands, 52,275 decisions, 281.0 min
+    44,918 window and 7,357 tail decisions priced, 0 declined
+    belief window: best at the real cut over the head   +0.0722 +/- 0.0023 a hand  (+7.29 +/- 0.23 Elo)
+    belief window: best over cuts over the head         +0.0583 +/- 0.0024 a hand  (+5.89 +/- 0.24 Elo)
+    belief window: the cut itself (aware - blind)       +0.0139 +/- 0.0022 a hand  (+1.40 +/- 0.23 Elo)
+    belief tail: best under the posterior over it       +0.0875 +/- 0.0037 a hand  (+8.84 +/- 0.37 Elo)
+    truth  window: best at the real cut over the head   +0.0919 +/- 0.0201 a hand  (+9.28 +/- 2.03 Elo)
+    truth  window: best over cuts over the head         +0.0566 +/- 0.0199 a hand  (+5.72 +/- 2.01 Elo)
+    truth  window: the cut itself (aware - blind)       +0.0352 +/- 0.0232 a hand  (+3.56 +/- 2.34 Elo)
+    truth  tail: best under the posterior over it       +0.0814 +/- 0.0068 a hand  (+8.22 +/- 0.68 Elo)
