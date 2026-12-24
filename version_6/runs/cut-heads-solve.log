@@ -1,0 +1,86 @@
+window built: 322,110,613 leaf cells; r16 holds 51,158,655 actions   459s
+  blind: conditioned in 28s, deals weighted 0.72080   488s
+  blind: step 60   703s
+  blind: step 120   900s
+  blind: step 180   1096s
+  blind: step 240   1293s
+  blind: epsilon pone 0.02769 dealer 0.01580 value -1.30310   1299s
+  A: conditioned in 30s, deals weighted 2.45521   1332s
+  A: step 60   1527s
+  A: step 120   1724s
+  A: step 180   1922s
+  A: step 240   2118s
+  A: epsilon pone 0.02896 dealer 0.01588 value -1.31651   2124s
+  2: conditioned in 30s, deals weighted 2.43718   2157s
+  2: step 60   2352s
+  2: step 120   2550s
+  2: step 180   2746s
+  2: step 240   2943s
+  2: epsilon pone 0.02804 dealer 0.01589 value -1.32216   2949s
+  3: conditioned in 30s, deals weighted 2.40968   2982s
+  3: step 60   3195s
+  3: step 120   3449s
+  3: step 180   3701s
+  3: step 240   3956s
+  3: epsilon pone 0.02800 dealer 0.01595 value -1.32328   3965s
+  4: conditioned in 31s, deals weighted 2.38646   3998s
+  4: step 60   4202s
+  4: step 120   4402s
+  4: step 180   4603s
+  4: step 240   4802s
+  4: epsilon pone 0.02789 dealer 0.01595 value -1.31150   4809s
+  5: conditioned in 30s, deals weighted 2.32057   4841s
+  5: step 60   5040s
+  5: step 120   5240s
+  5: step 180   5440s
+  5: step 240   5641s
+  5: epsilon pone 0.02771 dealer 0.01574 value -1.26373   5648s
+  6: conditioned in 30s, deals weighted 2.40587   5681s
+  6: step 60   5883s
+  6: step 120   6087s
+  6: step 180   6296s
+  6: step 240   6511s
+  6: epsilon pone 0.02734 dealer 0.01562 value -1.25657   6517s
+  7: conditioned in 30s, deals weighted 2.45936   6550s
+  7: step 60   6762s
+  7: step 120   6977s
+  7: step 180   7191s
+  7: step 240   7402s
+  7: epsilon pone 0.02824 dealer 0.01602 value -1.26909   7409s
+  8: conditioned in 31s, deals weighted 2.46798   7442s
+  8: step 60   7654s
+  8: step 120   7869s
+  8: step 180   8072s
+  8: step 240   8276s
+  8: epsilon pone 0.02822 dealer 0.01588 value -1.28204   8282s
+  9: conditioned in 31s, deals weighted 2.45063   8315s
+  9: step 60   8517s
+  9: step 120   8721s
+  9: step 180   8927s
+  9: step 240   9131s
+  9: epsilon pone 0.02797 dealer 0.01579 value -1.29358   9137s
+  T: conditioned in 30s, deals weighted 2.46128   9170s
+  T: step 60   9372s
+  T: step 120   9577s
+  T: step 180   9780s
+  T: step 240   9983s
+  T: epsilon pone 0.02859 dealer 0.01581 value -1.32311   9989s
+  J: conditioned in 31s, deals weighted 2.42375   10022s
+  J: step 60   10222s
+  J: step 120   10424s
+  J: step 180   10630s
+  J: step 240   10842s
+  J: epsilon pone 0.02833 dealer 0.01615 value -1.32712   10851s
+  Q: conditioned in 31s, deals weighted 2.49726   10884s
+  Q: step 60   11109s
+  Q: step 120   11294s
+  Q: step 180   11480s
+  Q: step 240   11667s
+  Q: epsilon pone 0.02850 dealer 0.01597 value -1.32904   11673s
+  K: conditioned in 29s, deals weighted 2.53981   11704s
+  K: step 60   11892s
+  K: step 120   12079s
+  K: step 180   12266s
+  K: step 240   12450s
+  K: epsilon pone 0.02835 dealer 0.01603 value -1.32119   12456s
+done   12459s

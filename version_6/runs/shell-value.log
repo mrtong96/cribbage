@@ -1,0 +1,11 @@
+version_6/runs/wblind-standard-removal-r16.npz: 384,000 hands sampled, 9.083 hands a game
+  reach of a board totalling exactly 240: 0.00149 (one game in 669)
+  reach of a board totalling exactly 239: 0.00299 (one game in 334)
+  reach of a board totalling exactly 238: 0.00449 (one game in 223)
+  reach of a board totalling exactly 231: 0.01462 (one game in 68)
+
+     board     reach   1 in     pone   dealer   win/game     Elo
+(120, 120)   0.00149    669  +0.0767  +0.0722  +0.000223  +0.155
+(119, 120)   0.00148    674  +0.0781  +0.0435  +0.000180  +0.125
+(120, 119)   0.00151    663  +0.0523  +0.0790  +0.000198  +0.138
+     total   0.00449                           +0.000601  +0.418 +/- 0.009

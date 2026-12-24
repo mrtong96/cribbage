@@ -1,0 +1,33 @@
+window built: 322,110,613 leaf cells; r16 holds 51,158,655 actions   348s
+  A: conditioned in 29s, deals weighted 2.45521   378s
+  A: cut over blind pone +0.0030 dealer +0.0025; over r16 pone +0.0030 dealer +0.0025; epsilon 0.0448   411s
+  2: conditioned in 30s, deals weighted 2.43718   441s
+  2: cut over blind pone +0.0020 dealer +0.0035; over r16 pone +0.0021 dealer +0.0034; epsilon 0.0439   473s
+  3: conditioned in 29s, deals weighted 2.40968   502s
+  3: cut over blind pone +0.0018 dealer +0.0031; over r16 pone +0.0018 dealer +0.0031; epsilon 0.0439   535s
+  4: conditioned in 29s, deals weighted 2.38646   564s
+  4: cut over blind pone +0.0034 dealer +0.0021; over r16 pone +0.0035 dealer +0.0021; epsilon 0.0438   597s
+  5: conditioned in 30s, deals weighted 2.32057   627s
+  5: cut over blind pone +0.0053 dealer +0.0058; over r16 pone +0.0053 dealer +0.0058; epsilon 0.0434   659s
+  6: conditioned in 29s, deals weighted 2.40587   688s
+  6: cut over blind pone +0.0037 dealer +0.0036; over r16 pone +0.0037 dealer +0.0037; epsilon 0.0430   720s
+  7: conditioned in 29s, deals weighted 2.45936   750s
+  7: cut over blind pone +0.0028 dealer +0.0018; over r16 pone +0.0028 dealer +0.0018; epsilon 0.0443   782s
+  8: conditioned in 29s, deals weighted 2.46798   811s
+  8: cut over blind pone +0.0030 dealer +0.0015; over r16 pone +0.0030 dealer +0.0015; epsilon 0.0441   844s
+  9: conditioned in 30s, deals weighted 2.45063   874s
+  9: cut over blind pone +0.0033 dealer +0.0015; over r16 pone +0.0033 dealer +0.0015; epsilon 0.0438   906s
+  T: conditioned in 29s, deals weighted 2.46128   935s
+  T: cut over blind pone +0.0015 dealer +0.0021; over r16 pone +0.0015 dealer +0.0022; epsilon 0.0444   967s
+  J: conditioned in 29s, deals weighted 2.42375   997s
+  J: cut over blind pone +0.0017 dealer +0.0026; over r16 pone +0.0016 dealer +0.0026; epsilon 0.0445   1029s
+  Q: conditioned in 29s, deals weighted 2.49726   1059s
+  Q: cut over blind pone +0.0013 dealer +0.0017; over r16 pone +0.0012 dealer +0.0017; epsilon 0.0445   1091s
+  K: conditioned in 29s, deals weighted 2.53981   1121s
+  K: cut over blind pone +0.0009 dealer +0.0009; over r16 pone +0.0009 dealer +0.0009; epsilon 0.0444   1153s
+
+weighted over the cut ranks, points a hand (pone, dealer, a player across both seats):
+  cut over blind  pone +0.0026  dealer +0.0025  a player +0.0025  (+0.26 Elo)
+  cut over r16    pone +0.0026  dealer +0.0025  a player +0.0025  (+0.26 Elo)
+  a fresh blind solve over r16, a player -0.0000 (-0.00 Elo)
+done   1153s

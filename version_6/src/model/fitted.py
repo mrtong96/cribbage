@@ -167,21 +167,32 @@ class Mounted:
         **Ranks out, cards back.** The play reads no suit, so the head mixes over ranks and a seat
         holding two of one rank has two ways to play it that the solve cannot tell apart.
         """
-        at = window.locate(self.nodes, self.root, state.public,
-                           slot_of(state.seat), state.total)
+        mixed = self.by_rank(state.public, slot_of(state.seat), state.total, state.held)
+        mine = {int(rank_of(card, self.got.size.suits)): card for card in state.legal()}
+        return {mine[rank]: weight for rank, weight in mixed.items() if rank in mine}
+
+    def by_rank(self, public, slot: int, total: int, held) -> dict:
+        """
+        The head's mixture as `{rank: weight}`, for a seat holding `held` after `public`.
+
+        **What `weights` reads, without a seat's state around it.** The head is keyed by the public
+        record and the mover's held ranks and by nothing else, so the same lookup answers for a
+        holding the asker only supposes -- which is how a seat weighs what the *opponent* might
+        hold by how likely the head was to lay what it laid from it (`bot/solved.py`'s tail).
+        `held` is any cards of the right ranks. `{}` where the head has no say, as for `weights`.
+        """
+        at = window.locate(self.nodes, self.root, public, slot, total)
         if at == window.BEYOND or self.nodes[at].leaf or not self.nodes[at].acts:
             return {}
         node = self.nodes[at]
         row = int(self.layout.place[at][node.turn][
-            indexing.index_of(self.got.size, indexing.PEGGING, state.held)])
+            indexing.index_of(self.got.size, indexing.PEGGING, held)])
         if row < 0:
             return {}
         wide = int(self.layout.width[at, node.turn])
         block = self.got.sigma[self.layout.block(at)].reshape(wide, int(self.layout.act_n[at]))
-        mine = {int(rank_of(card, self.got.size.suits)): card for card in state.legal()}
-        return {mine[rank]: float(weight)
-                for rank, weight in zip(node.acts, block[row])
-                if weight > 0.0 and rank in mine}
+        return {int(rank): float(weight) for rank, weight in zip(node.acts, block[row])
+                if weight > 0.0}
 
     def __repr__(self) -> str:
         return f'<Mounted {self.got.name!r} on {len(self.nodes):,} nodes>'

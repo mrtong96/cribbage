@@ -170,3 +170,62 @@ def test_a_one_deck_run_refuses_a_two_deck_window(windows):
     flat, plain, _ = windows
     with pytest.raises(ValueError, match='two decks'):
         alternate.alternate(CRAMPED, rounds=1, steps=1, window=(flat, plain), removal=True)
+
+
+def test_the_thirteen_cuts_weight_the_deals_exactly_as_the_blind_game_does():
+    """
+    Given both keeps the cut is uniform over the rest, so summed over its rank the starter factor
+    is the constant `N - 8` (§4.6b's per-cut heads): no deal gains or loses weight overall.
+    """
+    size = CRAMPED
+    every = removal.counts(size, size.kept)
+    blind = removal.pair(size, every, every)
+    over = sum(removal.pair(size, every, every, starter) for starter in range(size.ranks))
+    left = size.ranks * size.suits - 2 * size.kept
+    np.testing.assert_allclose(over, left * blind, rtol=1e-12, atol=0.0)
+
+
+def test_a_cut_rank_the_two_keeps_exhaust_cannot_be_the_starter():
+    size = CRAMPED
+    every = removal.counts(size, size.kept)
+    got = removal.pair(size, every, every, 0)
+    used = every[:, 0][:, None] + every[:, 0][None, :]
+    assert (got[used >= size.suits] == 0.0).all()
+    blind = removal.pair(size, every, every)
+    np.testing.assert_allclose(got, blind * np.maximum(size.suits - used, 0), rtol=1e-12)
+
+
+def test_conditioning_the_window_reweights_every_leaf_and_the_root(windows):
+    """
+    One window serves every cut: `condition` rewrites the leaf weights, the two-against-one belief
+    and -- through the tabulate -- the solve's `joint`, and conditioning on nothing is the blind
+    window bit for bit.
+    """
+    flat, _, joint = windows
+    blind = (joint.pair.copy(), joint.kw.copy(), joint.k_at.copy(),
+             solver.Compiled(flat, {}, tabulate=joint, dtype=np.float64).joint)
+    left = CRAMPED.ranks * CRAMPED.suits - 2 * CRAMPED.kept
+    pair, kw, root = 0.0, 0.0, 0.0
+    try:
+        for starter in range(CRAMPED.ranks):
+            joint.condition(flat.layout, starter)
+            assert joint.starter == starter
+            np.testing.assert_array_equal(joint.k_at, blind[2])
+            pair = pair + joint.pair.astype(np.float64)
+            kw = kw + joint.kw
+            root = root + solver.Compiled(flat, {}, tabulate=joint, dtype=np.float64).joint
+    finally:
+        joint.condition(flat.layout, None)
+    np.testing.assert_allclose(pair, left * blind[0], rtol=1e-5)
+    np.testing.assert_allclose(kw, left * blind[1], rtol=1e-12)
+    np.testing.assert_allclose(root, left * blind[3], rtol=1e-12)
+    np.testing.assert_array_equal(joint.pair, blind[0])
+    np.testing.assert_array_equal(joint.kw, blind[1])
+
+
+def test_a_two_deck_window_refuses_a_starter(windows):
+    flat, plain, _ = windows
+    with pytest.raises(ValueError, match='one-deck'):
+        plain.condition(flat.layout, 0)
+    with pytest.raises(ValueError, match='two decks'):
+        boundary.Tabulated(flat.layout, starter=0)

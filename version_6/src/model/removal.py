@@ -22,6 +22,12 @@ shared by every class it might hold (`kernel_pairs`, read by `jit/sweep.resolve_
 **First order**: a keep came out of a six-card deal and the starter is cut from what is left, and
 neither the throw nor the starter is in `c`.
 
+**Unless the starter is given** (`starter`, a rank), which is a game in which both seats know the
+cut's rank before the play -- the per-cut heads of DESIGN.md §4.6b. Given the two keeps the cut is
+uniform over the rest of the deck, so `P(its rank is s | p, d) = (S - p_s - d_s) / (N - 8)` to the
+same first order, and `c` is multiplied by the numerator. Summed over `s` the factor is the
+constant `N - 8`, so the thirteen conditioned games weight the deals exactly as the blind one does.
+
 **Undealable rows get zero.** A class of the index space that the deck cannot deal, or a held
 class that with the ranks already laid would need a fifth card of a rank, is not a pair the
 deal produces -- its weight is zero rather than a neighbour's.
@@ -76,22 +82,29 @@ def whole(size: Size, held: int, classes, laid) -> np.ndarray:
     return np.minimum(got, sentinel)
 
 
-def pair(size: Size, mine, theirs) -> np.ndarray:
-    """`c` over every row of `mine` against every row of `theirs`, both rank-count matrices."""
+def pair(size: Size, mine, theirs, starter=None) -> np.ndarray:
+    """
+    `c` over every row of `mine` against every row of `theirs`, both rank-count matrices -- times
+    the cards of rank `starter` the two keeps leave in the deck, where a starter is given.
+    """
     table = ratios(size)
     out = np.ones((mine.shape[0], theirs.shape[0]))
     for rank in range(size.ranks):
         out *= table[mine[:, rank][:, None], theirs[:, rank][None, :]]
+    if starter is not None:
+        left = size.suits - mine[:, int(starter)][:, None] - theirs[:, int(starter)][None, :]
+        out *= np.maximum(left, 0)
     return out
 
 
-def root_pairs(size: Size, root_class) -> np.ndarray:
+def root_pairs(size: Size, root_class, starter=None) -> np.ndarray:
     """`c` over the root's compacted axes, `[pone row][dealer row]`: what `Z` is read against."""
     return pair(size, whole(size, size.kept, root_class[PONE], ()),
-                whole(size, size.kept, root_class[DEALER], ()))
+                whole(size, size.kept, root_class[DEALER], ()), starter)
 
 
-def leaf_pairs(size: Size, nodes, leaves, rows, cols, dtype=np.float32) -> np.ndarray:
+def leaf_pairs(size: Size, nodes, leaves, rows, cols, dtype=np.float32,
+               starter=None) -> np.ndarray:
     """
     `c` for every cell a resolve writes, laid out as `Tabulated.base_at` lays the leaves.
 
@@ -108,13 +121,14 @@ def leaf_pairs(size: Size, nodes, leaves, rows, cols, dtype=np.float32) -> np.nd
         if rn and cn:
             held = (size.kept - len(node.laid[PONE]), size.kept - len(node.laid[DEALER]))
             got = pair(size, whole(size, held[PONE], rows[2][r0:r0 + rn], node.laid[PONE]),
-                       whole(size, held[DEALER], cols[2][c0:c0 + cn], node.laid[DEALER]))
+                       whole(size, held[DEALER], cols[2][c0:c0 + cn], node.laid[DEALER]),
+                       starter)
             out[running:running + rn * cn] = got.ravel()
         running += rn * cn
     return out
 
 
-def kernel_pairs(size: Size, nodes, leaves, told) -> tuple:
+def kernel_pairs(size: Size, nodes, leaves, told, starter=None) -> tuple:
     """
     `(weights, at)`: per leaf where one seat holds one card, `K[p, d]` over the full class spaces
     the kernel walks -- `p` the two-card holder's class, `d` the one-card holder's, each completed
@@ -136,7 +150,8 @@ def kernel_pairs(size: Size, nodes, leaves, told) -> tuple:
         node = nodes[index]
         key = (tuple(sorted(node.laid[1 - seat])), tuple(sorted(node.laid[seat])))
         if key not in made:
-            got = pair(size, whole(size, 2, twos, key[0]), whole(size, 1, ones, key[1])).ravel()
+            got = pair(size, whole(size, 2, twos, key[0]), whole(size, 1, ones, key[1]),
+                       starter).ravel()
             made[key] = running
             chunks.append(got)
             running += got.size

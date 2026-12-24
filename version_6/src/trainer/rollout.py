@@ -241,7 +241,7 @@ def values(state, rung: Solved, worlds: int = WORLDS, seed: int = 0, table=None,
     `cards` limits it to those lays, for a recheck that needs two of them and not all four.
     `opponent` is who laid the opponent's cards so far (`Worlds`), `rung` where it is not named.
     """
-    runner = Solved(rung.got, layout=rung.head.layout, name=rung.name)
+    runner = Solved(rung.got, layout=rung.head.layout, name=rung.name, prior=rung.prior)
     drawn = Worlds(state, rung, opponent)
     rng = np.random.default_rng(seed)
     held = [drawn.draw(rng) for _ in range(worlds)]

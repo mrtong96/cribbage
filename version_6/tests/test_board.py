@@ -141,8 +141,8 @@ def test_duel_shards_tile_each_board_s_seeds_exactly():
 class _Walk(board.Walk):
     """`settle` with the training and the duels scripted: `gains[r]` is round r over round r-1."""
 
-    def __init__(self, gains, rounds=0, pairs_=1000, against_ev=(0.0, 0.0)):
-        self.got = SimpleNamespace(rounds=rounds, pairs=pairs_)
+    def __init__(self, gains, rounds=0, pairs_=1000, against_ev=(0.0, 0.0), floor=1):
+        self.got = SimpleNamespace(rounds=rounds, pairs=pairs_, min_rounds=floor)
         self.gains, self.against_ev = gains, against_ev
         self.finals, self.log = {}, []
 
@@ -176,6 +176,23 @@ def test_round_one_is_read_against_the_ev_model_and_not_read_twice():
     assert walk.log == [('train', 1), ('read', 1, 0)]
     assert walk.finals == {(119, 120): 'r1'}
     assert got[1].score == pytest.approx(0.502)
+
+
+def test_a_board_trains_to_the_floor_even_when_an_early_round_falls_under_the_edge():
+    """Round two's dip is the oscillation, not convergence: the edge is read from round three."""
+    walk = _Walk({1: (0.07, 0.003), 2: (0.001, -0.05), 3: (0.002, 0.12), 4: (0.001, 0.002)},
+                 floor=3)
+    walk.settle((120, 119))
+    assert [one[1] for one in walk.log if one[0] == 'train'] == [1, 2, 3, 4]
+    assert walk.finals == {(120, 119): 'r4'}
+    walk = _Walk({1: (0.001, 0.0), 2: (0.0, 0.001), 3: (0.0, 0.0)}, floor=3)
+    walk.settle((120, 119))
+    assert [one[1] for one in walk.log if one[0] == 'train'] == [1, 2, 3], \
+        'a board under the edge throughout stops at the floor, not before it and not after'
+
+
+def test_the_default_floor_is_three_rounds():
+    assert board.MINIMUM == 3
 
 
 def test_the_round_cap_stops_a_board_that_is_still_gaining():

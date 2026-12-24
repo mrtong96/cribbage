@@ -671,7 +671,8 @@ class Compiled:
         #: holds it. `joint` is the root's weights, which `pair_values` divides back out
         self.joint, self.scale = None, None
         if tabulate is not None and getattr(tabulate, 'removal', False):
-            self.joint = removal.root_pairs(tabulate.size, flat.root_class)
+            self.joint = removal.root_pairs(tabulate.size, flat.root_class,
+                                            getattr(tabulate, 'starter', None))
             self.scale = 1.0 / float(self.prior[PONE] @ self.joint @ self.prior[DEALER])
         widest = int(wide.max())
         self.buf_m = np.zeros(widest, dtype=np.float64)
