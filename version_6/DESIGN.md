@@ -4677,6 +4677,36 @@ GiB at `float32`) and a serving path keyed on the starter. The head stays blind 
 decision rather than by omission; `removal.pair(starter=)` and `Tabulated.condition` stay as the
 instrument that measured it, and `runs/cut-heads/` holds the thirteen solves.
 
+**The discard's training mixture is stale rounds, not close throws** (`runs/discard-mix.py`,
+stopped at 4,000 hands of the 12,000 planned once the answer was clear). The saved counts are the
+`1/t` mean of sixteen argmax sweeps, so a hand's mixture is the share of rounds that chose each
+throw. Each round's choice is rebuilt per hand -- `discard.choose` under round `N`'s pairs against
+the tables saved after `N - 1`, round one's against the show-only seed sweep -- on the first hands
+of the training sample, which a uniform draw of distinct deals already weights by class frequency
+(its distance to the exact six-card class frequencies equals a true weighted draw's, 0.416 / 0.415
+at 12,000 and 0.105 / 0.106 at 200,000). The rebuild is right: each round's keeps sit as far from
+the file's own sweep as a same-size draw does (round 16 pone 0.205 against 0.214). Priced by
+served r16:
+
+| points a hand | pone | dealer |
+|---|---|---|
+| hands whose mixture mixes | 15.9% | 11.3% |
+| gap, the mixture against r16's best throw | 0.00190 +/- 0.00010 | 0.00144 +/- 0.00010 |
+| of it stale: rounds 13-16 all on the best | 0.00180 (14.4% of hands) | 0.00143 (10.8%) |
+| of it live: late rounds still disagree | 0.00010 (1.4%) | 0.00001 (0.5%) |
+| round 16's own choice against the best | 0.05% of hands, 0.00000 | 0.00% |
+| mixing only rounds 9-16 | 0.00008 | 0.00001 |
+
+About 0.0017 a player-hand, **0.17 Elo**, 97% of it rounds one to four not yet averaged out --
+choices change on 14% of pone hands from round one to two and under 1% after round five -- and
+every live hand alternates between throws within 0.05. The served bot pays none of it, since it
+plays r16's best throw; what the stale mass touches is the opponent model and the play's prior.
+**A fresh run opened from r16's counts would clear it and is not worth 23 h for about 0.2 Elo**,
+inside what a 20,000-pair duel resolves; the `1/t` schedule stands. Nor is the cheap version taken
+-- r16's counts with rounds one to four subtracted, `(16 c_16 - 4 c_4) / 12`, exact because every
+`Counts` field is linear, and the play re-solved once against them: under an hour, but a second
+kind of model file for well under 0.2 Elo.
+
 **The window has a gap of its own, and the cut is a small part of it.** Blind to the cut, the
 best card beats the head's mixture by 0.057 +/- 0.020 on real hands -- about 0.03 a player-hand,
 2.8 sigma -- and the cut adds 0.035 +/- 0.023 more, which is 1.5 sigma. The rollout's best card is
