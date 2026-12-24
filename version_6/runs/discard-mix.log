@@ -1,0 +1,51 @@
+200,000 training hands regenerated; pricing the first 12,000 a seat, reporting every 1,000   1s
+seed sweep done: round one's opponent tables   5s
+17 pricing workers started   23s
+1,000 hands priced, cumulative:   334s
+  check, this sample's keeps a round against the file's own sweep (total variation, and a draw of as many from the file's distribution): r1 pone 0.386 vs 0.416, r1 dealer 0.387 vs 0.393, r16 pone 0.397 vs 0.411, r16 dealer 0.388 vs 0.387
+  pone: mixed 18.70%; gap 0.00196 +/- 0.00019 a hand, 0.0105 a mixed hand
+    stale (rounds 13-16 all on the served best) 16.90% of hands, 0.00184 of the gap; live 1.80%, 0.00012, of which every late pick within 0.05: 1.80%, 0.00012
+    round 16 alone off the served best on 0.10%, costing 0.00000; mixing rounds 9-16 0.00009, 13-16 0.00008
+    changed from the round before, rounds 2-16: 0.169 0.061 0.027 0.012 0.011 0.011 0.016 0.006 0.006 0.004 0.007 0.013 0.008 0.012 0.009
+    last round off the served best, share of hands at or before round 1: 9.8%, 2: 13.0%, 4: 15.1%, 8: 16.3%, 12: 16.9%, 15: 18.6%, 16: 18.7%
+  dealer: mixed 11.40%; gap 0.00133 +/- 0.00018 a hand, 0.0116 a mixed hand
+    stale (rounds 13-16 all on the served best) 11.00% of hands, 0.00131 of the gap; live 0.40%, 0.00001, of which every late pick within 0.05: 0.40%, 0.00001
+    round 16 alone off the served best on 0.00%, costing 0.00000; mixing rounds 9-16 0.00001, 13-16 0.00001
+    changed from the round before, rounds 2-16: 0.095 0.035 0.014 0.006 0.002 0.002 0.001 0.001 0.003 0.001 0.002 0.001 0.001 0.001 0.003
+    last round off the served best, share of hands at or before round 1: 5.5%, 2: 9.0%, 4: 10.7%, 8: 10.8%, 12: 11.0%, 15: 11.4%, 16: 11.4%
+2,000 hands priced, cumulative:   646s
+  check, this sample's keeps a round against the file's own sweep (total variation, and a draw of as many from the file's distribution): r1 pone 0.289 vs 0.298, r1 dealer 0.276 vs 0.283, r16 pone 0.288 vs 0.305, r16 dealer 0.283 vs 0.284
+  pone: mixed 16.70%; gap 0.00204 +/- 0.00015 a hand, 0.0122 a mixed hand
+    stale (rounds 13-16 all on the served best) 15.40% of hands, 0.00196 of the gap; live 1.30%, 0.00009, of which every late pick within 0.05: 1.30%, 0.00009
+    round 16 alone off the served best on 0.05%, costing 0.00000; mixing rounds 9-16 0.00006, 13-16 0.00006
+    changed from the round before, rounds 2-16: 0.148 0.048 0.020 0.010 0.009 0.007 0.009 0.005 0.005 0.004 0.006 0.009 0.006 0.009 0.007
+    last round off the served best, share of hands at or before round 1: 9.6%, 2: 12.2%, 4: 13.9%, 8: 14.9%, 12: 15.4%, 15: 16.7%, 16: 16.7%
+  dealer: mixed 11.55%; gap 0.00142 +/- 0.00014 a hand, 0.0123 a mixed hand
+    stale (rounds 13-16 all on the served best) 10.95% of hands, 0.00141 of the gap; live 0.60%, 0.00001, of which every late pick within 0.05: 0.60%, 0.00001
+    round 16 alone off the served best on 0.00%, costing 0.00000; mixing rounds 9-16 0.00001, 13-16 0.00001
+    changed from the round before, rounds 2-16: 0.093 0.037 0.015 0.006 0.003 0.003 0.003 0.001 0.003 0.002 0.002 0.002 0.002 0.004 0.004
+    last round off the served best, share of hands at or before round 1: 5.1%, 2: 8.6%, 4: 10.4%, 8: 10.7%, 12: 10.9%, 15: 11.6%, 16: 11.6%
+3,000 hands priced, cumulative:   958s
+  check, this sample's keeps a round against the file's own sweep (total variation, and a draw of as many from the file's distribution): r1 pone 0.240 vs 0.244, r1 dealer 0.225 vs 0.235, r16 pone 0.236 vs 0.250, r16 dealer 0.233 vs 0.232
+  pone: mixed 16.23%; gap 0.00196 +/- 0.00012 a hand, 0.0121 a mixed hand
+    stale (rounds 13-16 all on the served best) 14.87% of hands, 0.00187 of the gap; live 1.37%, 0.00008, of which every late pick within 0.05: 1.37%, 0.00008
+    round 16 alone off the served best on 0.03%, costing 0.00000; mixing rounds 9-16 0.00006, 13-16 0.00006
+    changed from the round before, rounds 2-16: 0.145 0.044 0.019 0.011 0.009 0.008 0.009 0.007 0.008 0.005 0.008 0.010 0.007 0.010 0.008
+    last round off the served best, share of hands at or before round 1: 9.3%, 2: 11.5%, 4: 13.2%, 8: 14.2%, 12: 14.9%, 15: 16.2%, 16: 16.2%
+  dealer: mixed 11.27%; gap 0.00141 +/- 0.00011 a hand, 0.0125 a mixed hand
+    stale (rounds 13-16 all on the served best) 10.70% of hands, 0.00140 of the gap; live 0.57%, 0.00001, of which every late pick within 0.05: 0.57%, 0.00001
+    round 16 alone off the served best on 0.00%, costing 0.00000; mixing rounds 9-16 0.00001, 13-16 0.00001
+    changed from the round before, rounds 2-16: 0.091 0.034 0.016 0.006 0.003 0.003 0.003 0.001 0.002 0.002 0.002 0.002 0.003 0.004 0.003
+    last round off the served best, share of hands at or before round 1: 5.2%, 2: 8.4%, 4: 10.2%, 8: 10.5%, 12: 10.7%, 15: 11.3%, 16: 11.3%
+4,000 hands priced, cumulative:   1274s
+  check, this sample's keeps a round against the file's own sweep (total variation, and a draw of as many from the file's distribution): r1 pone 0.209 vs 0.212, r1 dealer 0.199 vs 0.204, r16 pone 0.205 vs 0.214, r16 dealer 0.201 vs 0.206
+  pone: mixed 15.85%; gap 0.00190 +/- 0.00010 a hand, 0.0120 a mixed hand
+    stale (rounds 13-16 all on the served best) 14.42% of hands, 0.00180 of the gap; live 1.43%, 0.00010, of which every late pick within 0.05: 1.43%, 0.00010
+    round 16 alone off the served best on 0.05%, costing 0.00000; mixing rounds 9-16 0.00008, 13-16 0.00006
+    changed from the round before, rounds 2-16: 0.143 0.042 0.018 0.011 0.009 0.007 0.009 0.008 0.008 0.006 0.007 0.008 0.007 0.009 0.008
+    last round off the served best, share of hands at or before round 1: 9.2%, 2: 11.3%, 4: 12.9%, 8: 13.8%, 12: 14.4%, 15: 15.8%, 16: 15.8%
+  dealer: mixed 11.28%; gap 0.00144 +/- 0.00010 a hand, 0.0128 a mixed hand
+    stale (rounds 13-16 all on the served best) 10.80% of hands, 0.00143 of the gap; live 0.47%, 0.00001, of which every late pick within 0.05: 0.47%, 0.00001
+    round 16 alone off the served best on 0.00%, costing 0.00000; mixing rounds 9-16 0.00001, 13-16 0.00001
+    changed from the round before, rounds 2-16: 0.092 0.033 0.016 0.006 0.003 0.003 0.004 0.001 0.002 0.002 0.002 0.003 0.002 0.003 0.002
+    last round off the served best, share of hands at or before round 1: 5.3%, 2: 8.4%, 4: 10.3%, 8: 10.6%, 12: 10.8%, 15: 11.3%, 16: 11.3%
