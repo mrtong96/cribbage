@@ -227,3 +227,53 @@ def test_the_opponent_is_weighted_by_the_chance_it_laid_what_it_laid(paged, monk
         assert got.get(ranks, 0.0) == pytest.approx(one / total, abs=1e-12), ranks
     chances = {round(chance, 9) for _, chance in ratios.values()}
     assert len(chances) > 1, 'the lead says something about the keep, or this tests nothing'
+
+
+def test_a_points_price_is_the_whole_hand_whatever_the_board(paged):
+    """
+    Points are the EV model's unit and it reads no board, so a lay's price in points cannot move
+    with the board -- above all near the target, where a hand that ends the game stops counting the
+    opponent's show and crib. The user's 5-point "model gap" at 110-106 was exactly that.
+    """
+    import dataclasses
+    seen = _decision(paged, (119, 118))
+    late = rollout.values(seen, paged.blind, 60, seed=4)
+    nil = rollout.values(dataclasses.replace(seen, scores=(0, 0)), paged.blind, 60, seed=4)
+    assert set(late) == set(nil)
+    for card in late:
+        np.testing.assert_array_equal(late[card], nil[card])
+
+
+def test_the_posterior_a_review_shows_is_the_one_its_worlds_were_drawn_from(paged):
+    """
+    `posterior` reads `Worlds`' own classes, so the chance of each rank and the likeliest holdings
+    are the belief that priced the review -- not a prior restated beside it.
+    """
+    seen = _decision(paged, (20, 31), lays=2)
+    got = rollout.posterior(seen, paged.blind, opponent=paged, top=5)
+    worlds = rollout.Worlds(seen, paged.blind, opponent=paged)
+    assert got.holds == seen.opponent_cards and not got.declined
+    mass = {}
+    for ranks, weight in zip(worlds.classes, worlds.mass):
+        mass[tuple(sorted(ranks))] = mass.get(tuple(sorted(ranks)), 0.0) + weight
+    for rank in range(CRAMPED.ranks):
+        want = sum(w for key, w in mass.items() if rank in key) / sum(mass.values())
+        assert got.ranks[rank] == pytest.approx(want)
+    chances = [p for _, p in got.likely]
+    assert chances == sorted(chances, reverse=True) and len(chances) <= 5
+    assert got.likely[0][1] == pytest.approx(max(mass.values()) / sum(mass.values()))
+
+
+def test_a_review_s_posterior_is_for_lays_only_and_reads_as_ranks(paged):
+    from version_6.src.gui.phrasing import show_posterior
+    advisor = advise.Advisor(paged, worlds=20)
+    seen = _decision(paged, (20, 31), lays=2)
+    lay = advisor.review(seen, seen.legal()[0])
+    words = show_posterior(advisor.posterior(lay), CRAMPED)
+    assert 'at least one:' in words and 'likeliest:' in words
+    deck.seed(2)
+    cards, _ = deck.deal(CRAMPED)
+    before = SolverState.at_discard(CRAMPED, cards.pone, cards.dealer, (20, 31)).project(
+        SEAT_SLOTS[0])
+    assert advisor.posterior(advisor.discard(before, paged.choose(before))) is None, \
+        'at a discard the opponent\'s six are unseen, and there is no play to read'

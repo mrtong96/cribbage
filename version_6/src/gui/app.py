@@ -42,7 +42,8 @@ from version_6.src.gui import assets
 from version_6.src.gui.asking import Asking, Stopped
 from version_6.src.gui.drill import Drill
 from version_6.src.gui.human import Human, shown
-from version_6.src.gui.phrasing import NAMES, describe, face, show_action, show_turn
+from version_6.src.gui.phrasing import (NAMES, describe, face, show_action, show_posterior,
+                                        show_turn)
 from version_6.src.gui.profile import ROOT as PROFILES
 from version_6.src.gui.defaults import BOARDS, MODEL
 from version_6.src.gui.profile import Profile
@@ -498,6 +499,10 @@ class App:
             amount = (f'{cost.amount(one.unit):+.2f} pts' if one.unit == 'points'
                       else f'{100 * cost.amount(one.unit):+.2f}% W')
             self.say(f'    {show_action(cost.action, self.size):<10} {amount}{mark}')
+        if self.advisor is not None and one.kind == 'lay':
+            words = show_posterior(self.advisor.posterior(one), self.size)
+            if words:
+                self.say(words)
 
     def _show(self, turn, words) -> None:
         """The hand's counting on the table, as cards: both keeps and the crib, with the cut."""

@@ -872,3 +872,19 @@ def test_the_crib_spread_agrees_with_the_same_walk_written_out_longhand(size):
                 want = longhand(size, throw, hand, room, against)
                 got = discard.crib_spread(size, throw, hand, room, against)
                 assert np.allclose(got, want, atol=1e-12), f'{hand} throwing {throw}'
+
+
+def test_every_suit_relabelling_of_a_hand_has_one_canonical_hand():
+    """`suit_canonical` is a function of the suit class: relabelling the suits moves nothing."""
+    from version_6.src.rules.size import STANDARD
+    rng = np.random.default_rng(3)
+    for _ in range(200):
+        hand = tuple(int(card) for card in rng.choice(STANDARD.deck, STANDARD.dealt, replace=False))
+        canon, onto = discard.suit_canonical(hand, STANDARD)
+        assert canon == tuple(sorted(onto.values())) and len(set(onto.values())) == len(hand)
+        assert all(card // STANDARD.suits == onto[card] // STANDARD.suits for card in hand), \
+            'a relabelling moves suits, never ranks'
+        order = rng.permutation(STANDARD.suits)
+        renamed = tuple(int(c // STANDARD.suits * STANDARD.suits + order[c % STANDARD.suits])
+                        for c in hand)
+        assert discard.suit_canonical(renamed, STANDARD)[0] == canon

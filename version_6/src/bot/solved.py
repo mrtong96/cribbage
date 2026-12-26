@@ -42,6 +42,7 @@ the boundary's, and the two coincide only at nil-nil.
 import numpy as np
 
 from version_6.src.bot.serving import SHARP, Bot, Mixture, pone_side
+from version_6.src.jit import indexing
 from version_6.src.jit.cards import rank_of
 from version_6.src.model import belief, decision, discard, fitted, ply6, removal
 from version_6.src.rules.seats import slot_of
@@ -96,11 +97,14 @@ class Solved(Bot):
         having its own policy. Keyed by the throw alone because six cards and a throw fix the keep.
         """
         seat = slot_of(state.seat)
-        got = discard.split_values(self.got.size, state.kept, seat, self.got.pairs, self.got.axes,
+        canon, onto = discard.suit_canonical(state.kept, self.got.size)
+        back = {mine: card for card, mine in onto.items()}
+        got = discard.split_values(self.got.size, canon, seat, self.got.pairs, self.got.axes,
                                    room=self.room, tables=self.got.tables[1 - seat],
                                    spread=self.got.spread, table=self.got.table,
                                    board=tuple(state.scores))
-        return {throw: pone_side(value, state.seat) for (_, throw), value in got.items()}
+        return {tuple(sorted(back[card] for card in throw)): pone_side(value, state.seat)
+                for (_, throw), value in got.items()}
 
     def expected(self, cards, seat, throw) -> dict:
         """
@@ -122,9 +126,14 @@ class Solved(Bot):
         it as a row of its own.
         """
         slot = slot_of(seat)
-        got = discard.terms_for(self.got.size, tuple(cards), slot, self.got.pairs, self.got.axes,
+        #: the suit class, as `throws` prices it, so the terms add up to what was served
+        canon, onto = discard.suit_canonical(tuple(int(card) for card in cards), self.got.size)
+        got = discard.terms_for(self.got.size, canon, slot, self.got.pairs, self.got.axes,
                                 room=self.room, tables=self.got.tables[1 - slot])
-        want = tuple(sorted(int(one) for one in throw))
+        if any(int(one) not in onto for one in throw):
+            raise ValueError(f'{tuple(throw)} is not a throw from {tuple(cards)}: this model was '
+                             'never asked to price it')
+        want = tuple(sorted(onto[int(one)] for one in throw))
         for one in got:
             if tuple(sorted(int(card) for card in one.throw)) == want:
                 return {'pegging': float(one.pegging), 'own_show': one.mean('own_show'),
@@ -201,6 +210,41 @@ class Solved(Bot):
             return belief.deck(state, state.opponent_cards)
         return belief.of_ranks(state, mass,
                                 ('reach', tuple(state.public), state.seat, floor, tuple(seen)))
+
+    def line(self, state) -> float:
+        """
+        **How likely this model was to be holding what this seat holds, here**: its own reach for
+        the holding, which is what the head's average strategy is weighted by and so how well
+        trained the head is at this decision (DESIGN.md §4.6b, `runs/node-gaps.py`).
+
+        The keep's prior -- how often this seat's tables arrive at the play holding that rank
+        class -- times the head's probability of each lay this seat has made in the hand, from what
+        it held then. A lay past the window was the tail's and adds no factor, so past the window
+        this is where the window left it -- and a review carries that tier to the hand's last lay,
+        since the tail's exact search reads the beliefs the window's lays set up. Measured
+        over the whole window, a holding below 1e-5 is untrained (mean local gap about half a
+        point) and one above 1e-4 within a few hundredths.
+        """
+        size = self.got.size
+        mine = slot_of(state.seat)
+        keeps = np.asarray(self.got.tables[mine].keeps, dtype=np.float64)
+        total = keeps.sum()
+        if not total > 0.0:
+            return 0.0
+        reach = float(keeps[indexing.index_of(size, indexing.PEGGING, state.kept)] / total)
+        held = [int(card) for card in state.kept]
+        for at, ((slot, rank, onto), card) in enumerate(zip(state.public, state.gone)):
+            if slot != mine:
+                continue
+            mixed = self.head.by_rank(state.public[:at], mine, onto, tuple(held))
+            if mixed:
+                ranks = {int(rank_of(one, size.suits)) for one in held}
+                legal = {one: weight for one, weight in mixed.items()
+                         if one in ranks and size.value(one) <= size.limit - onto}
+                weight = sum(legal.values())
+                reach *= legal.get(int(rank), 0.0) / weight if weight > 0.0 else 0.0
+            held.remove(int(card))
+        return reach
 
     def _prior(self, seen, theirs):
         """

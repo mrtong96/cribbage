@@ -17,7 +17,7 @@ import itertools
 import numpy as np
 import pytest
 
-from version_6.src.bot.serving import Mixture
+from version_6.src.bot.serving import Mixture, pone_side
 from version_6.src.bot.solved import DECK, REACH, TAIL, Solved
 from version_6.src.model import alternate, belief, discard, fitted, solver
 from version_6.src.jit.cards import rank_of
@@ -233,11 +233,67 @@ def test_serving_the_discard_sharp_is_the_model_s_own_choice(model, bot):
         for seat in SEAT_SLOTS:
             state = before.project(seat)
             slot = slot_of(seat)
-            keep, throw = discard.choose(CRAMPED, state.kept, slot, model.pairs, model.axes,
+            canon, onto = discard.suit_canonical(state.kept, CRAMPED)
+            back = {mine: card for card, mine in onto.items()}
+            keep, throw = discard.choose(CRAMPED, canon, slot, model.pairs, model.axes,
                                          room=bot.room, tables=model.tables[1 - slot])
-            served = bot.serve(bot.throws(state), state)
-            assert max(served, key=served.get) == throw
-            assert np.isclose(served[throw], 1.0), 'sharp is a point mass on the best split'
+            throw = tuple(sorted(back[card] for card in throw))
+            priced = bot.throws(state)
+            served = bot.serve(priced, state)
+            best = max(pone_side(value, seat) for value in priced.values())
+            tied = {one for one, value in priced.items() if pone_side(value, seat) == best}
+            assert throw in tied
+            #: a point mass on the best split -- or an even split over throws a suit swap maps onto
+            #: each other, which the suit class now prices exactly alike
+            assert np.isclose(sum(served[one] for one in tied), 1.0)
+            assert all(np.isclose(served[one], 1.0 / len(tied)) for one in tied)
+
+
+def _relabelled(cards, order):
+    """`cards` with suit `s` renamed `order[s]`."""
+    return {card: (card // CRAMPED.suits) * CRAMPED.suits + order[card % CRAMPED.suits]
+            for card in cards}
+
+
+def test_a_hand_and_any_suit_relabelling_of_it_throw_alike(model, bot):
+    """
+    The rules are symmetric in the suits and the sampled tables only nearly are, so a served
+    discard prices the suit class (`discard.suit_canonical`): every relabelling of a hand gets the
+    same prices for the same throw, exactly, and so the same choice (DESIGN.md §4.6b).
+    """
+    deck.seed(9)
+    for _ in range(8):
+        cards, _ = deck.deal(CRAMPED)
+        for seat in SEAT_SLOTS:
+            mine = cards.pone if seat == SEAT_SLOTS[PONE] else cards.dealer
+            other = cards.dealer if seat == SEAT_SLOTS[PONE] else cards.pone
+            first = bot.throws(SolverState.at_discard(
+                CRAMPED, *((mine, other) if seat == SEAT_SLOTS[PONE] else (other, mine)),
+                (0, 0)).project(seat))
+            for order in itertools.permutations(range(CRAMPED.suits)):
+                renamed = _relabelled(mine, order)
+                theirs = tuple(sorted(renamed.values()))
+                rest = [c for c in deck_of(CRAMPED) if c not in theirs][:CRAMPED.dealt]
+                pair = (theirs, tuple(rest)) if seat == SEAT_SLOTS[PONE] else (tuple(rest), theirs)
+                again = bot.throws(SolverState.at_discard(CRAMPED, *pair, (0, 0)).project(seat))
+                for throw, value in first.items():
+                    assert again[tuple(sorted(renamed[card] for card in throw))] == value
+
+
+def test_the_expected_terms_still_add_up_to_the_served_price(model, bot):
+    """`expected` reads the suit class too, so its terms combine to what `throws` served."""
+    deck.seed(13)
+    for _ in range(4):
+        cards, _ = deck.deal(CRAMPED)
+        state = SolverState.at_discard(CRAMPED, cards.pone, cards.dealer, (0, 0)).project(
+            SEAT_SLOTS[PONE])
+        served = bot.throws(state)
+        for throw, value in served.items():
+            terms = bot.expected(state.kept, SEAT_SLOTS[PONE], throw)
+            assert set(terms) == {'pegging', 'own_show', 'their_show', 'crib'}
+            assert np.isfinite(list(terms.values())).all()
+    with pytest.raises(ValueError, match='not a throw'):
+        bot.expected(state.kept, SEAT_SLOTS[PONE], (99, 98))
 
 
 def test_the_seam_holds_over_whole_hands(bot):
@@ -311,3 +367,27 @@ def test_two_bots_over_one_enumeration_share_the_layout(model):
     one, two = Solved(model, layout=layout), Solved(model, layout=layout, name='other')
     assert one.head.layout is two.head.layout is layout
     assert (one.name, two.name) == ('ev-test', 'other'), 'the artifact names it unless told'
+
+
+def test_the_line_is_the_keep_s_prior_times_the_head_s_chance_of_each_own_lay(model, bot):
+    """
+    `Solved.line`: the model's own reach for the holding -- the head's weight there. It starts at
+    the keep's prior, takes the head's chance of each lay the seat made inside the window, never
+    rises, and stands still past the window, where the tail's lays add no factor.
+    """
+    from version_6.src.jit import indexing
+    trail = []
+    for at, state in played(CRAMPED, bot, many=8, seed=21):
+        mine = slot_of(state.seat)
+        reach = bot.line(state)
+        if not any(slot == mine for slot, _, _ in state.public):
+            prior = np.asarray(model.tables[mine].keeps, dtype=np.float64)
+            want = prior[indexing.index_of(CRAMPED, indexing.PEGGING, state.kept)] / prior.sum()
+            assert reach == pytest.approx(want), 'before its first lay, the keep\'s prior'
+        trail.append((tuple(state.kept), mine, reach,
+                      len(state.held) + state.opponent_cards <= TAIL))
+    for keep in {(kept, mine) for kept, mine, _, _ in trail}:
+        mine = [(reach, tail) for kept, seat, reach, tail in trail if (kept, seat) == keep]
+        reaches = [reach for reach, _ in mine]
+        assert all(b <= a + 1e-15 for a, b in zip(reaches, reaches[1:])), 'it never rises'
+        assert len({reach for reach, tail in mine if tail}) <= 1, 'past the window it stands still'

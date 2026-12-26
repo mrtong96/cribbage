@@ -1,0 +1,9 @@
+window built   350s
+  step 60   534s
+  step 120   719s
+  step 180   904s
+  step 240   1089s
+linear-averaged, 240 steps: epsilon pone 0.04288 dealer 0.01038 total 0.05326 value -1.30503   1095s
+last iterate: epsilon pone 0.27627 dealer 0.07932 total 0.35559 value -1.31693   1104s
+note 2 decision, dealer 4H JH QS after AH JS AD: r16 {'4': 0.251, 'J': 0.338, 'Q': 0.411}, uniform control {'4': 0.252, 'J': 0.337, 'Q': 0.411}, linear {'4': 0.314, 'J': 0.319, 'Q': 0.367}, last iterate {'4': 1.0, 'J': 0.0, 'Q': 0.0}   1104s
+control (runs/cut-heads/blind.npz, uniform averaging, same prior): epsilon 0.02769 + 0.01580 = 0.04349   1104s

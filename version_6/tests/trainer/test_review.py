@@ -4,6 +4,8 @@ nothing reported below its own bar -- gated in the unit the answering model opti
 """
 import math
 
+import pytest
+
 from version_6.src.trainer import review
 from version_6.src.trainer.review import POINTS, WIN, Cost, Doubt, Review
 
@@ -174,3 +176,82 @@ def test_a_recheck_names_a_model_gap_which_is_told_and_never_charged():
     assert ("model gaps, your lay beating the model's card on a recheck (not counted): 1, -0.40"
             in words)
     assert "within noise of the model's own card, reading better (not counted): 1, -0.05" in words
+
+
+def _at(board, chosen, points, doubt=Doubt.FALLBACK, unit=POINTS, win=None):
+    costs = review.costs_of(points, win)
+    return Review('discard', board, None, chosen, review.ranked(costs, unit), unit, doubt)
+
+
+def test_past_the_horizon_the_ev_model_s_blunder_is_shown_and_never_counted():
+    """
+    Hand 11 of the user's notes: dealer on 118 against a pone on 117 who counts out first, keeping
+    for the pegging, called a blunder by the EV model the review fell back to. Past `HORIZON` that
+    is the race and not an error, so it is told and no total counts it.
+    """
+    points = {(1, 2): 3.0, (3, 4): 1.94}
+    late = _at((118, 117), (3, 4), points)
+    assert late.endgame and late.severity == review.ENDGAME and late.shown
+    assert not late.erred, 'so `tally`, the profile and its estimate leave it out'
+    assert 'past 90' in review.tally([late]) and '+0.00 pts given up in all' in review.tally([late])
+
+
+def test_the_horizon_is_either_seat_and_reads_the_board_at_the_deal():
+    points = {(1, 2): 3.0, (3, 4): 1.94}
+    assert _at((90, 90), (3, 4), points).severity == review.BLUNDER, 'at 90 the EV model still counts'
+    assert _at((91, 10), (3, 4), points).endgame
+    assert _at((10, 91), (3, 4), points).endgame
+    assert _at((118, 117), (1, 2), points).severity == review.BEST, 'the best is still the best'
+
+
+def test_a_board_model_s_review_counts_past_the_horizon_because_it_plays_the_race():
+    win = {(1, 2): 0.70, (3, 4): 0.60}
+    points = {(1, 2): 3.0, (3, 4): 1.94}
+    solved = _at((120, 120), (3, 4), points, doubt=Doubt.NONE, unit=WIN, win=win)
+    assert not solved.endgame and solved.erred and solved.severity == review.BLUNDER
+
+
+def _lay(chosen, points, reach, error=0.0, reference=None):
+    costs = review.costs_of(points)
+    if error:
+        costs = tuple(Cost(one.action, one.win, one.points, error) for one in costs)
+    return Review('lay', (30, 40), None, chosen, review.ranked(costs, POINTS), POINTS,
+                  Doubt.FALLBACK, reference=reference, reach=reach)
+
+
+def test_confidence_is_the_model_s_own_reach_in_three_tiers():
+    points = {1: 3.0, 2: 2.4}
+    assert _lay(2, points, None).confidence == review.STANDARD, 'a discard, or no reach, is standard'
+    assert _lay(2, points, 1e-4).confidence == review.STANDARD
+    assert _lay(2, points, 9.9e-5).confidence == review.LOW_CONFIDENCE
+    assert _lay(2, points, 1e-5).confidence == review.LOW_CONFIDENCE
+    assert _lay(2, points, 9.9e-6).confidence == review.UNRELIABLE
+
+
+def test_low_confidence_is_counted_and_said_and_unreliable_is_told_and_never_counted():
+    from version_6.src.gui.phrasing import describe
+    from version_6.src.rules.size import CRAMPED
+    points = {1: 3.0, 2: 2.4}
+    low = _lay(2, points, 3e-5)
+    assert low.erred and low.severity == review.MISTAKE
+    assert 'low confidence: own reach 3e-05' in describe(low, CRAMPED)
+    lost = _lay(2, points, 6e-6)
+    assert not lost.erred and lost.severity == review.UNRELIABLE and lost.shown
+    assert 'unreliable' in describe(lost, CRAMPED) and 'not counted' in describe(lost, CRAMPED)
+    text = review.tally([low, lost])
+    assert 'unreliable' in text and 'low confidence: 1' in text
+    assert '+0.60 pts given up in all' in text, 'only the low-confidence one is counted'
+
+
+def test_an_unreliable_review_measures_from_the_rollouts_best_not_the_untrained_card():
+    """Note 2: the head's QS is untrained; the rollouts' 4H is the yardstick, either way round."""
+    four, queen = 13, 47
+    priced = (Cost(four, math.nan, -0.74, 0.04), Cost(queen, math.nan, 0.0, 0.04))
+    took_model = Review('lay', (82, 87), None, queen, review.ranked(priced, POINTS), POINTS,
+                        Doubt.FALLBACK, reference=queen, reach=6e-6)
+    took_rollout = Review('lay', (82, 87), None, four, review.ranked(priced, POINTS), POINTS,
+                          Doubt.FALLBACK, reference=queen, reach=6e-6)
+    assert took_model.severity == review.UNRELIABLE
+    assert took_model.behind_rollouts() == pytest.approx(0.74)
+    assert took_rollout.severity == review.BEST, 'agreeing with the rollouts is not a gap'
+    assert not took_model.erred and not took_rollout.erred

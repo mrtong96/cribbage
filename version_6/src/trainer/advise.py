@@ -92,10 +92,28 @@ class Advisor:
                 win = gate
         got = tuple(Cost(card, win[card][0] if win is not None else math.nan, points[card][0],
                          gate[card][1]) for card in points)
+        #: how well trained the answering head is along this hand: own reach only falls, and the
+        #: tail adds no factor, so a hand once unsettled stays so through its last lay
+        reach = rung.line(state)
         return Review('lay', board, state.seat, chosen, ranked(got, unit), unit,
                       Doubt.SAMPLED if standing.solved else Doubt.FALLBACK,
                       self._epsilon(standing, state.seat), standing, state, reference=mine,
-                      recheck=None if again is None else (*again, self.recheck))
+                      recheck=None if again is None else (*again, self.recheck),
+                      reach=reach)
+
+    def posterior(self, review, top: int = 8):
+        """
+        What the answering model believed the opponent held at a reviewed lay (`rollout.Posterior`):
+        the belief its worlds were drawn from, so a person can see why the cards were priced as
+        they were. `None` for a discard, where the opponent's cards are still six and unseen.
+        """
+        state = review.snapshot
+        if review.kind != 'lay' or state is None:
+            return None
+        board = tuple(state.scores)
+        rung = (self.field.mounted(board) if self.field.standing(board).solved
+                else self.field.blind)
+        return rollout.posterior(state, rung, opponent=self.field, top=top)
 
     def prices(self, state) -> tuple:
         """
