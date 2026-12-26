@@ -4707,6 +4707,94 @@ inside what a 20,000-pair duel resolves; the `1/t` schedule stands. Nor is the c
 `Counts` field is linear, and the play re-solved once against them: under an hour, but a second
 kind of model file for well under 0.2 Elo.
 
+**A served discard prices the hand's suit class** (`discard.suit_canonical`, read by
+`Solved.throws` and `Solved.expected`). The rules are symmetric in the suits, but the opponent
+tables are tallied by card from a 200,000-hand sample, so r16 priced a hand and its suit
+relabellings apart: a median 0.012 points and at most 0.029 over 300 random hands, picking a
+different throw on 2 in 300 pone and 1 in 300 dealer hands at 0.00001 points a hand. That is the
+sample's noise rather than anything the model knows, so the bot now prices the canonical
+relabelling -- suits ordered by their rank masks, largest first -- and maps the throws back, and two
+hands that differ by suits throw alike. Throws a suit swap maps onto each other are then exactly
+tied, and the sharp rule splits evenly between them, as it does any tie. It is also what makes
+cribbage_io's discard table, one row per suit class (962,988 of them, `tools/export_io.py`), agree
+with this bot to float32 rounding on every dealt hand. Training is untouched: the sweep still
+chooses on the dealt hand.
+
+**Past 90 the EV model is shown and not counted** (`review.HORIZON`, `ENDGAME`). Where no board
+model answers, the review falls back to the EV model, which reads no board -- and a user's game
+showed what that costs near the end: dealer on 118 against a pone on 117 holding four to count
+first, kept 5-A-2-3 for the pegging, pegged five and won, and was charged a 1.06-point blunder for
+not keeping 6-A-2-3. Once either seat is past 90 at the deal, an EV-priced decision is now told with
+that reason and left out of every total (`erred` is false, so `tally`, the profile and its estimate
+skip it). A board model's review at a board it covers still counts, since it plays the race.
+
+**A price in points is the whole hand, played from nil-nil** (`rollout.play_out`). The rollout
+rebuilt the hand at the real board, so near 121 a hand that ended the game stopped counting the
+opponent's show and crib, and that never-counted total landed in the points differential. A user
+found it as a 5.26-point "model gap": pone on 110 against 106, holding 7-Q-6 after 8-7, cut 5H; the
+head plays 7C with 0.995 of its mass, and the rollouts priced 6H (the run) 5.17 better at the real
+board, 2.48 better averaged over cuts -- and 0.35 *worse* at 0-0 and at 60-56. The model was right
+for EV; the run took the pone's show past 121 and the dealer's 14 never counted. Points rollouts now
+play from 0-0 (the EV model reads no board, so its play is unchanged); `W` rollouts keep the real
+board, since reaching it is what `W` measures.
+
+**The head is untrained off its own path, and averaging cannot fix that** (`runs/linear-average.py`).
+A user's note found the dealer holding 4-J-Q after A-J-A (count 12) mixing 25/34/41 over 4/J/Q,
+where the rollouts price the 4 0.70 better at the real cut and 0.73 cut-blind, and the solve's own
+game, read exactly, prices it 0.95 better (-0.08 against +0.90 and +0.87, pone-side). The dealer's
+own reach there is 6e-6 against the pone's 1e-2: the user got there by laying J on the ace, which
+the review had flagged. CFR's regrets, weighted by the opponent's reach, did learn -- the last
+iterate plays the 4 with all its mass -- but the average strategy is weighted by the mover's own
+reach, which vanished as the dealer stopped making that lay, so the node's average froze at the
+early, near-uniform iterates. Linear averaging (iteration `t` weighted `t`) does not unfreeze it
+(31/32/37) and is worse overall: epsilon 0.0429 + 0.0104 = **0.0533** against uniform averaging's
+0.0277 + 0.0158 = 0.0435 at the same prior and steps; the last iterate alone reads 0.356. So the
+served head stays uniformly averaged, and the cost lands where a person deviates: a review's "best"
+card after one's own off-path lay is the head's, and the head has no answer there.
+
+**How far the head is from equilibrium, position by position** (`runs/node-gaps.py`). One CFR
+pass with learning on, into scratch arrays, reads every holding's local gap at every window node --
+how much the best card beats the head's mixture in the solve's own game, per unit of the opponent's
+reach -- over 2,565,856 reachable decisions with a choice. Weighted by how often play reaches them,
+the median gap is 0.006 and the mean 0.011, and 1% of play is off by more than 0.1: r16 is close to
+equilibrium where it is played. Unweighted, 39% of reachable decisions are off by more than 0.25,
+and they are 0.3% of play. The divide is the mover's own reach, the average strategy's weight:
+
+| own reach | decisions | play | mean gap | 90% | over 0.25 |
+|---|---|---|---|---|---|
+| above 1e-3 | 4.0% | 56.2% | 0.020 | 0.041 | 1.3% |
+| 1e-4 to 1e-3 | 16.1% | 39.8% | 0.022 | 0.042 | 1.6% |
+| 1e-5 to 1e-4 | 13.0% | 3.6% | 0.066 | 0.163 | 6.7% |
+| 1e-6 to 1e-5 | 23.2% | 0.28% | 0.456 | 1.225 | 48.6% |
+| below 1e-6 | 43.7% | 0.05% | 0.52-0.58 | 1.25-1.39 | 58-61% |
+
+Below about 1e-5 the head is untrained -- note 2's dealer sat at 6e-6 -- and above 1e-4 it is within
+a few hundredths. On the 22 games of one user's profile, 80% of their window decisions with a
+choice had own reach above 1e-4, 8% between 1e-5 and 1e-4, 7.6% below 1e-5 and 4.8% at zero (after
+a keep or lay the model never makes): the 12% a review cannot price against the head. A per-lay
+probability threshold is the wrong measure -- at 5% it would have excused 38%, most of it keeps the
+model would not make from that six but meets often enough from others to have trained.
+
+**So a reviewed lay carries the model's own reach, in three tiers** (`Solved.line`,
+`Review.reach`, `Review.confidence`). The reach is the keep's prior times the head's chance of each
+lay the chooser made inside the window. **Standard** at 1e-4 and above; **low confidence** from 1e-5 to
+1e-4, counted and said so; **unreliable** below 1e-5, told and never counted, and measured against
+the rollouts' own best rather than the head's card, which is untrained there -- note 2 reads "the
+rollouts read 4H best, +0.63 over your QS" when the model's card is played, and "the rollouts agree
+with your card" for the 4. **The tier rides the rest of the hand**: the reach only falls, the tail's
+lays add no factor, and the last three lays are priced from beliefs and a continuation the window's
+lays set up, so a hand once unsettled stays unsettled through its last lay. Discards carry none and
+count as before, being priced exactly.
+
+**A reviewed lay shows what the model believed the bot held** (`rollout.posterior`,
+`Advisor.posterior`, `phrasing.show_posterior`; the window's review and the terminal's worst-five
+list). It is `Worlds`' own belief, the one the review's worlds were drawn from: the chance of at
+least one card of each rank, and the likeliest rank combinations. A user's notes asked, of one
+blunder, whether the model expected the bot to hold jacks; the line reads `J 27%  Q 33%  T 30%`,
+and with one card left that 27% times a four-point swing (pair it, or be paired) is the 1.1 the
+review charged. Exact over classes where the opponent laid only inside the window; past it, read
+off 2,000 drawn worlds, since a tail lay is weighed by acceptance.
+
 **The window has a gap of its own, and the cut is a small part of it.** Blind to the cut, the
 best card beats the head's mixture by 0.057 +/- 0.020 on real hands -- about 0.03 a player-hand,
 2.8 sigma -- and the cut adds 0.035 +/- 0.023 more, which is 1.5 sigma. The rollout's best card is

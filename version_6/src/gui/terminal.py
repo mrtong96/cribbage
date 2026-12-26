@@ -29,7 +29,8 @@ from version_6.src.bot import field
 from version_6.src.game.view import SIZES, Player, Seat
 from version_6.src.gui.drill import Drill
 from version_6.src.gui.human import Human, shown
-from version_6.src.gui.phrasing import NAMES, describe, show_board, show_cards, show_turn
+from version_6.src.gui.phrasing import (NAMES, describe, show_board, show_cards, show_posterior,
+                                        show_turn)
 from version_6.src.gui.defaults import BOARDS, MODEL
 from version_6.src.gui.profile import Profile
 from version_6.src.gui.session import Session
@@ -109,9 +110,18 @@ def play(size, opponent, advisor=None, seed: int = 0, out=None, read=input, you=
     live.append(got)
     got.play()
     print('\n' + got.summary(Player.FIRST), file=out)
-    for one in worst(got.mine(Player.FIRST)):
-        print('  ' + describe(one, size), file=out)
+    _worst(got.mine(Player.FIRST), size, advisor, out)
     return got
+
+
+def _worst(reviews, size, advisor, out) -> None:
+    """The worst decisions, each lay with what the model believed the bot was holding."""
+    for one in worst(reviews):
+        print('  ' + describe(one, size), file=out)
+        if advisor is not None and one.kind == 'lay':
+            words = show_posterior(advisor.posterior(one), size, indent='      ')
+            if words:
+                print(words, file=out)
 
 
 def drill(size, opponent, advisor=None, seed: int = 0, out=None, read=input, you=None,
@@ -138,8 +148,7 @@ def drill(size, opponent, advisor=None, seed: int = 0, out=None, read=input, you
     except (EOFError, KeyboardInterrupt):
         print('\n(stopped)', file=out)
     print('\n' + got.summary(Player.FIRST), file=out)
-    for one in worst(got.mine(Player.FIRST)):
-        print('  ' + describe(one, size), file=out)
+    _worst(got.mine(Player.FIRST), size, advisor, out)
     return got
 
 

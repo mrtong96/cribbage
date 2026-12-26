@@ -73,9 +73,13 @@ def test_the_four_terms_recombine_into_what_the_model_published(seats, model):
         cards = every[int(at)]
         for seat in (Seat.PONE, Seat.DEALER):
             slot = slot_of(seat)
-            priced = discard.split_values(size, cards, slot, model.pairs, model.axes,
+            #: the bot prices the hand's suit class, so the published total is the canonical hand's
+            canon, onto = discard.suit_canonical(cards, size)
+            back = {mine: card for card, mine in onto.items()}
+            priced = discard.split_values(size, canon, slot, model.pairs, model.axes,
                                           room=bot.room, tables=model.tables[1 - slot])
             for (_, throw), value in priced.items():
+                throw = tuple(sorted(back[card] for card in throw))
                 row = np.array([bot.expected(cards, seat, throw)[name] for name in audit.TERMS])
                 sign = 1.0 if seat == Seat.DEALER else -1.0
                 assert np.isclose(row[0] + row[1] - row[2] + sign * row[3], value)

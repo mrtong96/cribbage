@@ -66,6 +66,31 @@ def splits(hand, size: Size) -> tuple:
     return tuple(out)
 
 
+def suit_canonical(hand, size: Size) -> tuple:
+    """
+    `(canonical hand, {card: its canonical card})`: the hand relabelled so its suits' rank masks
+    run largest first. Two hands that differ only by a suit relabelling have one canonical hand.
+
+    **Why a served discard prices this and not the hand** (DESIGN.md §4.6b). The rules are
+    symmetric in the suits, but a model's opponent tables are tallied by card from a sample, so
+    the suits come out not quite interchangeable: a hand and a relabelling of it priced apart
+    differ by a median 0.012 points at `STANDARD` r16 and pick different throws on about one hand
+    in two hundred. Pricing the canonical hand makes the choice a function of the suit class, which
+    is what the rules say it is, and is what cribbage_io's per-class table serves.
+
+    Ties between equal masks keep suit order. Either choice reads the same values, since tied
+    suits are interchangeable in that hand.
+    """
+    masks = [0] * size.suits
+    for card in hand:
+        masks[card % size.suits] |= 1 << (card // size.suits)
+    order = sorted(range(size.suits), key=lambda suit: -masks[suit])
+    slot = {suit: at for at, suit in enumerate(order)}
+    onto = {int(card): (int(card) // size.suits) * size.suits + slot[int(card) % size.suits]
+            for card in hand}
+    return tuple(sorted(onto.values())), onto
+
+
 def unseen(size: Size, held) -> tuple:
     """The cards a seat holding `held` cannot account for, which is what it must average over."""
     gone = set(held)

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from version_6.src.game import view
 from version_6.src.game.view import Player, Seat, slot_of
+from version_6.src.trainer.review import HORIZON, UNTRAINED
 
 #: what the two seats are called on screen when a person plays; a served model's class name is not
 #: a thing to show a person
@@ -93,19 +94,33 @@ def describe(review, size, indent: str = '      ') -> str:
     the position it was made in (`situation`), indented by `indent`.
     """
     cost = review.cost
-    if review.took_best:
+    if review.confidence == 'unreliable':
+        rolled = min(review.costs, key=lambda one: (one.amount(review.unit), str(one.action)))
+        verdict = ('the rollouts agree with your card' if review.severity != 'unreliable' else
+                   f'the rollouts read {show_action(rolled.action, size)} best, '
+                   f'{review.behind_rollouts():+.2f} over your {show_action(review.chosen, size)}')
+        head = (f'{review.kind}: unreliable -- {verdict}; not counted: the model\'s own reach for '
+                f'your hand here is {review.reach:.0e}, under {UNTRAINED:.0e}, so its '
+                f'{show_action(review.best, size)} is untrained')
+    elif review.took_best:
         head = f'{review.kind}: took the best line'
     elif review.gap:
         amount = (f'{-cost.points:.2f} pts' if review.unit == 'points'
                   else f'{-100 * cost.win:.1f}% W')
         head = (f'{review.kind}: model gap -- your {show_action(review.chosen, size)} beat the '
                 f"model's {show_action(review.best, size)} by {amount}; not counted against you")
+    elif review.severity == 'endgame':
+        head = (f'{review.kind}: endgame -- the EV model reads {cost.points:+.2f} pts; best was '
+                f'{show_action(review.best, size)}, you {show_action(review.chosen, size)}; not '
+                f'counted: past {HORIZON} the race decides, and the EV model does not see the board')
     else:
         both = (f'{cost.points:+.2f} pts' if not cost.priced
                 else f'{cost.points:+.2f} pts / {cost.win:+.4f} W')
         head = (f'{review.kind}: {review.severity} -- {both}; best was '
                 f'{show_action(review.best, size)}, you {show_action(review.chosen, size)}')
     tail = [where(review)]
+    if review.confidence == 'low confidence':
+        tail.append(f'low confidence: own reach {review.reach:.0e}')
     if review.epsilon:
         tail.append(f'bar {review.epsilon:.5f} {review.unit}')
     if cost.error:
@@ -114,6 +129,26 @@ def describe(review, size, indent: str = '      ') -> str:
         tail.append(f'rechecked over {review.recheck[2]} fresh worlds')
     seen = situation(review, size)
     return f'{head}   [{"; ".join(tail)}]' + (f'\n{indent}{seen}' if seen else '')
+
+
+def show_posterior(got, size, indent: str = '  ') -> str:
+    """
+    The bot's likely cards as the model believed them at a reviewed lay (`rollout.Posterior`): the
+    chance of at least one of each rank, then the likeliest combinations of what it had left.
+    """
+    if got is None or not got.holds:
+        return ''
+    many = 'card' if got.holds == 1 else f'{got.holds} cards'
+    if got.declined:
+        return (f'{indent}the bot\'s last {many}: the model gives no weight to the bot\'s play '
+                'so far, so it has no belief to show')
+    names = [view.name_of(rank * size.suits, size)[:-1] for rank in range(size.ranks)]
+    chance = '  '.join(f'{name} {100 * p:.0f}%' for name, p in zip(names, got.ranks))
+    likely = ', '.join(f'{" ".join(names[rank] for rank in ranks)} {100 * p:.1f}%'
+                       for ranks, p in got.likely)
+    return (f'{indent}the bot\'s last {many}, as the model believed (what priced this):\n'
+            f'{indent}  at least one:  {chance}\n'
+            f'{indent}  likeliest:     {likely}')
 
 
 def show_turn(turn, size, name_of, indent: str = '  ') -> str:

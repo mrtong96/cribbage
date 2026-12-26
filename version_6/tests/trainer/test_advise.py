@@ -74,3 +74,23 @@ def test_reviewing_both_seats_does_not_change_the_game(paged, walked):
     assert game(one, two) == plain, 'reviewing reaches no stream a seat plays from'
     kinds = {got.kind for got in one.reviews + two.reviews}
     assert kinds == {'discard', 'lay'}
+
+
+def test_every_lay_carries_the_model_s_own_reach_and_a_discard_none(paged):
+    """
+    The tier rides the whole hand: the reach only falls, and the tail adds no factor, so an
+    unsettled window leaves the last three lays unsettled too.
+    """
+    advisor = advise.Advisor(paged, worlds=8, recheck=0)
+    seen = _seen((30, 41), Seat.PONE, 2)
+    assert advisor.discard(seen, paged.blind.choose(seen)).reach is None
+    from version_6.src.trainer.rollout import Inconsistent
+    from version_6.tests.trainer.test_rollout import _decision
+    for lays in (1, 5):
+        state = _decision(paged, (30, 41), lays=lays)
+        try:
+            got = advisor.lay(state, state.legal()[0])
+        except Inconsistent:
+            continue
+        assert got.reach is not None and 0.0 <= got.reach <= 1.0
+        assert got.reach == pytest.approx(paged.blind.line(state))

@@ -40,6 +40,8 @@ is the error of the difference -- which is what the reportable rule tests (versi
 drawing uniformly instead would price a different game and flatter whatever beats a random
 opponent. `Inconsistent` is raised and the advisor declines to price the lay.
 """
+from dataclasses import dataclass
+
 import numpy as np
 
 from version_6.src.bot.serving import Mixture, pone_side
@@ -192,6 +194,65 @@ class Worlds:
                            f'{_TRIES} draws')
 
 
+#: worlds drawn to read a posterior that a tail factor reweights by acceptance (`posterior`)
+DRAWS = 2000
+
+
+@dataclass(frozen=True, slots=True)
+class Posterior:
+    """
+    What the model believes the opponent still holds, as a person can read it: the chance of at
+    least one card of each rank, and the likeliest rank combinations. **The posterior that priced
+    the review** -- `Worlds`, the keep the opponent's discard was priced to make with Bayes on its
+    lays -- so it explains the prices beside it rather than restating a prior.
+
+    `holds` is how many cards the opponent has left; `ranks[r]` the chance it holds at least one of
+    rank `r`; `likely` the `(ranks, chance)` combinations, likeliest first. `declined` says why there
+    is no belief, where the opponent's play is one the model gives no weight to.
+    """
+
+    holds: int
+    ranks: tuple = ()
+    likely: tuple = ()
+    declined: str = ''
+
+
+def posterior(state, rung: Solved, opponent=None, top: int = 8, seed: int = 0) -> Posterior:
+    """
+    `state`'s seat's belief about the opponent's unseen cards (`Posterior`).
+
+    Exact over rank classes where the opponent has laid only inside the window; past it a lay is
+    weighed by acceptance (`Worlds.draw`), so the belief is read off `DRAWS` drawn worlds instead.
+    """
+    holds = state.opponent_cards
+    if not holds:
+        return Posterior(0)
+    try:
+        worlds = Worlds(state, rung, opponent)
+    except Inconsistent as why:
+        return Posterior(holds, declined=str(why))
+    mass: dict = {}
+    if worlds.tail:
+        rng = np.random.default_rng(seed)
+        try:
+            for _ in range(DRAWS):
+                held, _ = worlds.draw(rng)
+                key = tuple(sorted(int(rank_of(card, state.size.suits)) for card in held))
+                mass[key] = mass.get(key, 0.0) + 1.0 / DRAWS
+        except Inconsistent as why:
+            return Posterior(holds, declined=str(why))
+    else:
+        for ranks, weight in zip(worlds.classes, worlds.mass):
+            key = tuple(sorted(ranks))
+            mass[key] = mass.get(key, 0.0) + float(weight)
+    total = sum(mass.values())
+    ranks = tuple(sum(weight for key, weight in mass.items() if rank in key) / total
+                  for rank in range(state.size.ranks))
+    likely = tuple((key, weight / total) for key, weight in
+                   sorted(mass.items(), key=lambda kv: (-kv[1], kv[0]))[:top])
+    return Posterior(holds, ranks, likely)
+
+
 def play_out(state, card: int, held, thrown, runner: Solved, table=None) -> tuple:
     """
     One world's hand, from `state` with `card` laid, as `(pone points minus dealer's, pone's W)`.
@@ -200,14 +261,22 @@ def play_out(state, card: int, held, thrown, runner: Solved, table=None) -> tupl
     already made, replayed through the rules so the play stands exactly where the hero saw it.
     The hero lays `card` and then both seats are `runner` -- the model finishing the hand as it
     would play it, so the cost is of one deviation and not of a different player.
+
+    **In points the hand is played from nil-nil, whatever the board.** Points are the EV model's
+    unit, and the EV model reads no board, so its price of a card is the whole hand's differential.
+    Played at the real board, a hand that reaches the target stops there, and the opponent's show
+    and crib that were never counted land in the differential: a pone on 110 whose run took the show
+    past 121 read 5.17 points better than the model's pair, which at 0-0 and at 60-56 is 0.35 worse
+    (DESIGN.md §4.6b). With a `table` the board is real, since `W` is about reaching it.
     """
     size, seat = state.size, state.seat
+    board = tuple(state.scores) if table is not None else (0, 0)
     mine = tuple(state.kept) + tuple(state.thrown)
     laid = tuple(int(c) for (slot, _, _), c in zip(state.public, state.gone)
                  if slot != slot_of(seat))
     theirs = laid + tuple(held) + tuple(thrown)
     pone, dealer = (mine, theirs) if seat is Seat.PONE else (theirs, mine)
-    hand = Hand(Deal(tuple(pone), tuple(dealer)), size, board=tuple(state.scores))
+    hand = Hand(Deal(tuple(pone), tuple(dealer)), size, board=board)
     throws = {seat: tuple(state.thrown), seat.other: tuple(thrown)}
     for one in SEAT_SLOTS:
         hand.discard(one, throws[one])
@@ -221,7 +290,7 @@ def play_out(state, card: int, held, thrown, runner: Solved, table=None) -> tupl
     hand.lay(int(card))
     while not hand.play.spent:
         who = hand.play.turn
-        seen = SolverState.of(hand.play, kept, order, state.starter, state.scores).project(who)
+        seen = SolverState.of(hand.play, kept, order, state.starter, board).project(who)
         hand.lay(int(runner.choose(seen)))
     got = hand.resolve()
     points = float(got['pone'] - got['dealer'])

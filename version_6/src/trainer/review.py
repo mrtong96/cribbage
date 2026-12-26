@@ -43,10 +43,29 @@ WIN, POINTS = 'win', 'points'
 BEST, INACCURACY, MISTAKE, BLUNDER = 'best', 'inaccuracy', 'mistake', 'blunder'
 #: a lay that beat the model's own card by more than its error, on a recheck: told, never charged
 GAP = 'model gap'
+#: a decision the EV model priced past `HORIZON`: told, never charged
+ENDGAME = 'endgame'
+#: a window decision at a holding the head is untrained for (`UNTRAINED`): told, never charged
+UNRELIABLE = 'unreliable'
 BLUNDER_AT = {POINTS: 1.0, WIN: 0.05}
 
+#: **past this score the EV model is not a reference.** Where no board model answers, the review
+#: falls back to the EV model, which reads no board; near 121 the race decides -- a dealer on 118
+#: keeping for the pegging against a pone who counts out first is right, and the EV model calls it
+#: a blunder. So once either seat is past this many points at the deal, an EV-priced decision is
+#: shown and not counted. A board model's review at a board it covers still counts: it plays the
+#: race. The user's line, from where play starts to bend toward the board
+HORIZON = 90
+
+#: **how far the head can be trusted at a window decision**, by the model's own reach for the
+#: holding there (`Solved.line`): the average strategy's weight, and so its training. Measured over
+#: the whole window (`runs/node-gaps.py`): above `CONFIDENT` the mean local gap is about 0.02, from
+#: `UNTRAINED` to `CONFIDENT` 0.07, below `UNTRAINED` about half a point
+CONFIDENT, UNTRAINED = 1e-4, 1e-5
+STANDARD, LOW_CONFIDENCE = 'standard', 'low confidence'
+
 #: worst first, for ranking and for tallies
-SEVERITIES = (BLUNDER, MISTAKE, GAP, INACCURACY, BEST)
+SEVERITIES = (BLUNDER, MISTAKE, GAP, ENDGAME, UNRELIABLE, INACCURACY, BEST)
 
 #: how each unit is named where a total is read
 UNIT_NAMES = {POINTS: 'points, where the EV model answers',
@@ -125,6 +144,10 @@ class Review:
     #: `(cost, error, worlds)` where a lay first read cheaper than `reference` and was priced
     #: again over fresh worlds; the chosen card's `Cost` already carries the recheck's numbers
     recheck: tuple = None
+    #: the answering model's own reach for the chooser's holding (`Solved.line`), at every lay:
+    #: past the window it is where the window left it, since the tail's exact search still
+    #: reads the beliefs and continuation the window's lays set up. `None` at a discard
+    reach: float = None
 
     @property
     def best(self):
@@ -132,7 +155,18 @@ class Review:
 
     @property
     def took_best(self) -> bool:
-        return key(self.chosen) == key(self.best)
+        """
+        The best action, or one priced exactly level with it. A served discard prices the hand's
+        suit class (`discard.suit_canonical`), so throws a suit swap maps onto each other cost
+        exactly the same and either is the best; the sharp rule splits between them. Only a cost
+        read exactly can tie -- a sampled one carries an error and is judged by `reportable`.
+        """
+        if key(self.chosen) == key(self.best):
+            return True
+        if self.reference is not None:
+            return False
+        got = self.cost
+        return not got.error and got.amount(self.unit) == 0.0
 
     @property
     def cost(self) -> Cost:
@@ -188,12 +222,33 @@ class Review:
         return got > max(floor, self.epsilon)
 
     @property
+    def confidence(self) -> str:
+        """`STANDARD`, `LOW_CONFIDENCE`, or `UNRELIABLE`, by `reach` (`CONFIDENT`, `UNTRAINED`)."""
+        if self.reach is None or self.reach >= CONFIDENT:
+            return STANDARD
+        return LOW_CONFIDENCE if self.reach >= UNTRAINED else UNRELIABLE
+
+    def behind_rollouts(self) -> float:
+        """What the chosen action gave up against the cheapest priced, not against `reference`."""
+        unit = self.unit
+        return self.cost.amount(unit) - min(one.amount(unit) for one in self.costs)
+
+    @property
+    def endgame(self) -> bool:
+        """Whether the EV model answered past `HORIZON`, where it is no reference (`ENDGAME`)."""
+        return self.doubt is Doubt.FALLBACK and max(self.board) > HORIZON
+
+    @property
     def erred(self) -> bool:
         """
         Whether this was an error at all: it gave up something **in the unit the answering model
         optimised**. At a covered board a split that is best in `W` and costs points is the right
-        play, so it is not an inaccuracy however the points column reads.
+        play, so it is not an inaccuracy however the points column reads. **Past `HORIZON` an
+        EV-priced decision is never one**, so no total counts it.
         """
+        return not self.endgame and self.confidence != UNRELIABLE and self._gave_up()
+
+    def _gave_up(self) -> bool:
         got = self.given_up()
         if got != got:
             return False
@@ -207,8 +262,16 @@ class Review:
         """
         `best`, or what kind of error, **in the unit the answering model optimised**: an
         `inaccuracy` the model cannot tell from noise, a `mistake` outside the band, a `blunder`
-        where that mistake costs `BLUNDER_AT[unit]` or more.
+        where that mistake costs `BLUNDER_AT[unit]` or more. Past `HORIZON` under the EV model, what
+        would have been a mistake or a blunder is `ENDGAME`, and the rest is `BEST`.
         """
+        if self.endgame:
+            return ENDGAME if self._gave_up() and not self.gap and self.reportable() else BEST
+        if self.confidence == UNRELIABLE:
+            #: the head's card is no reference here, so neither a mistake nor a model gap is real:
+            #: what is told is the chosen card against the rollouts' own best, outside their error
+            behind = self.behind_rollouts()
+            return UNRELIABLE if behind > 2.0 * self.cost.error and behind > 0.0 else BEST
         if not self.erred:
             return BEST
         if self.gap:
@@ -231,8 +294,8 @@ class Review:
 
     @property
     def shown(self) -> bool:
-        """Whether a learner is told about this one: every mistake, blunder and model gap."""
-        return self.severity in (MISTAKE, BLUNDER, GAP)
+        """Whether a learner is told: every mistake, blunder, model gap, endgame and unreliable."""
+        return self.severity in (MISTAKE, BLUNDER, GAP, ENDGAME, UNRELIABLE)
 
 
 def ranked(costs, unit: str) -> tuple:
@@ -322,6 +385,18 @@ def tally(reviews, hands: int = None) -> str:
         if gaps:
             lines.append(part('model gaps, your lay beating the model\'s card on a recheck '
                               '(not counted)', gaps, Review.given_up))
+        late = [one for one in mine if one.severity == ENDGAME]
+        if late:
+            lines.append(part(f'past {HORIZON}, where the EV model is no reference (not counted)',
+                              late, Review.given_up))
+        untrained = [one for one in mine if one.severity == UNRELIABLE]
+        if untrained:
+            lines.append(part(f'unreliable: the model\'s own reach under {UNTRAINED:.0e}, behind '
+                              'the rollouts\' best (not counted)', untrained,
+                              Review.behind_rollouts))
+        low = [one for one in errors if one.confidence == LOW_CONFIDENCE]
+        if low:
+            lines.append(part('of the counted, low confidence', low))
         split = []
         for kind in ('discard', 'lay'):
             some = [one for one in mine if one.kind == kind]

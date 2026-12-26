@@ -1,0 +1,1339 @@
+example of logs from a game where the bot reported a blunder on hand 11. This wasn't a blunder but a model limitation. I think that when evaluating mistakes in EV play only the hands where both players and <=90 points should be considered. This rules out most end game scenarios where it is players are likely to deviate significantly from the EV model. Logs are
+
+```
+--- play, seed 1591796613 ---
+the bot threw two to the crib
+the bot lays 3♠ (count was 0)
+the bot lays 2♦ (count was 13)
+the bot lays A♦ (count was 25)
+the bot cannot play: go (count 27)
+you cannot play: go (count 27)
+the bot lays J♣ (count was 0)
+hand 1 from pone 0 - dealer 0, dealt by you
+  cut 8D; pone kept JC 3S AD 2D, dealer kept 5H AS QS KC, crib TD KH 7D 9D
+  scored: pone +2 fifteen, dealer +2 pair, dealer +1 go, dealer +2 fifteen, dealer +1 last card, pone +5 pone's show, dealer +4 dealer's show, dealer +6 crib
+  board now the bot 7, you 16
+the bot threw two to the crib
+the bot lays 7♥ (count was 4)
+the bot lays 5♥ (count was 13)
+the bot lays 3♥ (count was 28)
+the bot lays Q♥ (count was 6)
+hand 2 from pone 16 - dealer 7, dealt by the bot
+  cut QS; pone kept 6H 2S KS 4S, dealer kept 3H 5H QH 7H, crib TC QD 4D 6S
+  scored: dealer +2 limit, dealer +1 last card, dealer +12 dealer's show, dealer +2 crib
+  board now you 16, the bot 24
+  you:
+    discard: mistake -- +0.78 pts; best was TC KS, you TC QD   [EV model]
+        you were pone, you 16 - them 7 at the deal; dealt QD TC 6H 2S KS 4S
+the bot threw two to the crib
+the bot lays 5♠ (count was 0)
+the bot lays Q♠ (count was 15)
+the bot cannot play: go (count 28)
+the bot cannot play: go (count 30)
+you cannot play: go (count 30)
+the bot lays 6♦ (count was 0)
+the bot lays 5♥ (count was 16)
+hand 3 from pone 24 - dealer 16, dealt by you
+  cut 6C; pone kept 6D QS 5H 5S, dealer kept 3D QH 2D TC, crib 2S 6H 6S 7S
+  scored: dealer +2 fifteen, pone +2 pair, dealer +1 go, pone +1 last card, pone +8 pone's show, dealer +4 dealer's show, dealer +12 crib
+  board now the bot 35, you 35
+the bot threw two to the crib
+the bot lays 3♣ (count was 3)
+the bot lays 3♥ (count was 12)
+the bot lays 8♣ (count was 17)
+the bot lays A♥ (count was 29)
+hand 4 from pone 35 - dealer 35, dealt by the bot
+  cut 6H; pone kept 3D 4S 2S 6D, dealer kept AH 3H 8C 3C, crib AD 7D TC JC
+  scored: dealer +2 pair, dealer +2 fifteen, dealer +1 last card, pone +11 pone's show, dealer +6 dealer's show
+  board now you 46, the bot 46
+  you:
+    lay: model gap -- your 2S beat the model's 4S by 0.06 pts; not counted against you   [EV model; +/- 0.0269; rechecked over 3000 fresh worlds]
+        you were pone, you 35 - them 35 at the deal; cut 6H; holding 4S 2S; play so far: you 3D them 3C you 6D them 3H (count 15)
+the bot threw two to the crib
+the bot lays 4♠ (count was 0)
+the bot lays K♠ (count was 8)
+the bot cannot play: go (count 28)
+the bot cannot play: go (count 29)
+the bot cannot play: go (count 30)
+the bot lays Q♣ (count was 0)
+the bot lays J♣ (count was 10)
+hand 5 from pone 46 - dealer 46, dealt by you
+  cut 9H; pone kept JC 4S QC KS, dealer kept 4C AS KD AH, crib 2H 9C 8S QH
+  scored: dealer +2 pair, dealer +2 pair, dealer +2 pair, dealer +1 go, pone +1 last card, pone +3 pone's show, dealer +8 dealer's show, dealer +2 crib
+  board now the bot 50, you 63
+the bot threw two to the crib
+the bot lays K♣ (count was 3)
+the bot lays K♥ (count was 15)
+the bot cannot play: go (count 29)
+the bot cannot play: go (count 30)
+the bot lays K♦ (count was 0)
+the bot lays J♠ (count was 10)
+hand 6 from pone 63 - dealer 50, dealt by the bot
+  cut 5D; pone kept 4H 2C AS 3H, dealer kept KD KH KC JS, crib 9S QC 7H 8C
+  scored: pone +2 fifteen, pone +1 go, dealer +1 last card, pone +7 pone's show, dealer +14 dealer's show, dealer +7 crib
+  board now you 73, the bot 72
+the bot threw two to the crib
+the bot lays 7♣ (count was 0)
+the bot lays 5♥ (count was 15)
+the bot cannot play: go (count 26)
+the bot cannot play: go (count 30)
+you cannot play: go (count 30)
+the bot lays K♥ (count was 0)
+the bot lays 7♦ (count was 19)
+hand 7 from pone 72 - dealer 73, dealt by you
+  cut AC; pone kept 7D 5H KH 7C, dealer kept 4C 8H 6S 9S, crib 2S 9C JC KC
+  scored: dealer +2 fifteen, dealer +4 run, dealer +5 run, dealer +1 go, pone +1 last card, pone +6 pone's show, dealer +4 dealer's show, dealer +1 crib
+  board now the bot 79, you 90
+the bot threw two to the crib
+the bot lays 2♥ (count was 10)
+the bot lays 9♦ (count was 18)
+you cannot play: go (count 27)
+the bot lays 4♣ (count was 27)
+the bot lays 10♥ (count was 9)
+hand 8 from pone 90 - dealer 79, dealt by the bot
+  cut 3C; pone kept TC 6C 5H 9C, dealer kept 4C 2H 9D TH, crib AS QD 5S QC
+  scored: dealer +2 limit, pone +1 last card, pone +4 pone's show, dealer +7 dealer's show, dealer +6 crib
+  board now you 95, the bot 94
+  you:
+    discard: mistake -- +0.26 pts; best was 6C QD, you AS QD   [EV model]
+        you were pone, you 90 - them 79 at the deal; dealt TC 6C QD 5H AS 9C
+    lay: mistake -- +0.45 pts; best was 5H, you 9C   [EV model; +/- 0.1156]
+        you were pone, you 90 - them 79 at the deal; cut 3C; holding 5H 9C; play so far: you TC them 2H you 6C them 9D them 4C (count 0)
+lay: mistake -- +0.45 pts; best was 5H, you 9C   [EV model; +/- 0.1156]
+      you were pone, you 90 - them 79 at the deal; cut 3C; holding 5H 9C; play so far: you TC them 2H you 6C them 9D them 4C (count 0)
+  gold is what you played, green what the model would have
+    5H         +0.00 pts  <- the model
+    9C         +0.45 pts  <- you
+discard: mistake -- +0.26 pts; best was 6C QD, you AS QD   [EV model]
+      you were pone, you 90 - them 79 at the deal; dealt TC 6C QD 5H AS 9C
+  gold is what you played, green what the model would have
+    6C QD      +0.00 pts  <- the model
+    AS QD      +0.26 pts  <- you
+    6C TC      +0.48 pts
+    AS 9C      +0.79 pts
+    AS TC      +0.88 pts
+    TC QD      +1.07 pts
+    AS 6C      +1.27 pts
+    9C QD      +1.50 pts
+    6C 9C      +2.57 pts
+    9C TC      +3.13 pts
+    AS 5H      +5.03 pts
+    5H QD      +6.19 pts
+    5H TC      +6.75 pts
+    5H 9C      +7.17 pts
+    5H 6C      +7.96 pts
+lay: mistake -- +0.45 pts; best was 5H, you 9C   [EV model; +/- 0.1156]
+      you were pone, you 90 - them 79 at the deal; cut 3C; holding 5H 9C; play so far: you TC them 2H you 6C them 9D them 4C (count 0)
+  gold is what you played, green what the model would have
+    5H         +0.00 pts  <- the model
+    9C         +0.45 pts  <- you
+the bot threw two to the crib
+the bot lays 7♦ (count was 0)
+the bot lays 8♦ (count was 15)
+the bot cannot play: go (count 27)
+the bot lays 5♥ (count was 0)
+the bot lays 9♣ (count was 8)
+hand 9 from pone 94 - dealer 95, dealt by you
+  cut KS; pone kept 5H 8D 7D 9C, dealer kept 3D 4C 4D 8C, crib 2D 4S AH 9H
+  scored: dealer +2 fifteen, pone +2 pair, dealer +2 pair, dealer +2 limit, pone +1 last card, pone +7 pone's show, dealer +6 dealer's show, dealer +4 crib
+  board now the bot 104, you 111
+  you:
+    lay: mistake -- +0.64 pts; best was 4C, you 8C   [EV model; +/- 0.2214]
+        you were dealer, you 95 - them 94 at the deal; cut KS; holding 3D 4C 4D 8C; play so far: them 7D (count 7)
+the bot threw two to the crib
+the bot lays 4♣ (count was 2)
+the bot lays A♣ (count was 16)
+the bot cannot play: go (count 22)
+the bot cannot play: go (count 24)
+the bot lays 10♣ (count was 0)
+the bot lays 10♠ (count was 10)
+hand 10 from pone 111 - dealer 104, dealt by the bot
+  cut 6D; pone kept 2C JC 2D 5S, dealer kept TS 4C TC AC, crib 7H KD 3D 6S
+  scored: pone +1 go, dealer +2 pair, dealer +1 last card, pone +6 pone's show, dealer +6 dealer's show, dealer +4 crib
+  board now you 118, the bot 117
+the bot threw two to the crib
+the bot lays J♥ (count was 0)
+the bot lays 10♠ (count was 15)
+the bot cannot play: go (count 28)
+the bot cannot play: go (count 30)
+hand 11 from pone 117 - dealer 118, dealt by you
+  cut AC; pone kept JD TC TS JH, dealer kept 5C AS 2S 3S, crib 3C 3D 5D 6H
+  scored: dealer +2 fifteen, dealer +3 run
+  the hand ended there: what followed was never counted
+  board now the bot 117, you 123
+  you:
+    discard: blunder -- +1.06 pts; best was 5C 5D, you 5D 6H   [EV model]
+        you were dealer, you 118 - them 117 at the deal; dealt 5C 6H 5D AS 2S 3S
+discard: blunder -- +1.06 pts; best was 5C 5D, you 5D 6H   [EV model]
+      you were dealer, you 118 - them 117 at the deal; dealt 5C 6H 5D AS 2S 3S
+  gold is what you played, green what the model would have
+    5C 5D      +0.00 pts  <- the model
+    5C 6H      +1.06 pts
+    5D 6H      +1.06 pts  <- you
+    AS 6H      +2.46 pts
+    2S 3S      +3.13 pts
+    AS 2S      +4.03 pts
+    2S 5C      +4.29 pts
+    2S 5D      +4.29 pts
+    AS 5C      +5.10 pts
+    AS 5D      +5.10 pts
+    3S 5C      +5.52 pts
+    3S 5D      +5.52 pts
+    AS 3S      +5.70 pts
+    2S 6H      +6.76 pts
+    3S 6H      +7.39 pts
+lay: mistake -- +0.64 pts; best was 4C, you 8C   [EV model; +/- 0.2214]
+      you were dealer, you 95 - them 94 at the deal; cut KS; holding 3D 4C 4D 8C; play so far: them 7D (count 7)
+  gold is what you played, green what the model would have
+    4C         +0.00 pts  <- the model
+    4D         +0.00 pts
+    8C         +0.64 pts  <- you
+    3D         +1.61 pts
+lay: mistake -- +0.64 pts; best was 4C, you 8C   [EV model; +/- 0.2214]
+      you were dealer, you 95 - them 94 at the deal; cut KS; holding 3D 4C 4D 8C; play so far: them 7D (count 7)
+  gold is what you played, green what the model would have
+    4C         +0.00 pts  <- the model
+    4D         +0.00 pts
+    8C         +0.64 pts  <- you
+    3D         +1.61 pts
+discard: blunder -- +1.06 pts; best was 5C 5D, you 5D 6H   [EV model]
+      you were dealer, you 118 - them 117 at the deal; dealt 5C 6H 5D AS 2S 3S
+  gold is what you played, green what the model would have
+    5C 5D      +0.00 pts  <- the model
+    5C 6H      +1.06 pts
+    5D 6H      +1.06 pts  <- you
+    AS 6H      +2.46 pts
+    2S 3S      +3.13 pts
+    AS 2S      +4.03 pts
+    2S 5C      +4.29 pts
+    2S 5D      +4.29 pts
+    AS 5C      +5.10 pts
+    AS 5D      +5.10 pts
+    3S 5C      +5.52 pts
+    3S 5D      +5.52 pts
+    AS 3S      +5.70 pts
+    2S 6H      +6.76 pts
+    3S 6H      +7.39 pts
+lay: mistake -- +0.64 pts; best was 4C, you 8C   [EV model; +/- 0.2214]
+      you were dealer, you 95 - them 94 at the deal; cut KS; holding 3D 4C 4D 8C; play so far: them 7D (count 7)
+  gold is what you played, green what the model would have
+    4C         +0.00 pts  <- the model
+    4D         +0.00 pts
+    8C         +0.64 pts  <- you
+    3D         +1.61 pts
+discard: blunder -- +1.06 pts; best was 5C 5D, you 5D 6H   [EV model]
+      you were dealer, you 118 - them 117 at the deal; dealt 5C 6H 5D AS 2S 3S
+  gold is what you played, green what the model would have
+    5C 5D      +0.00 pts  <- the model
+    5C 6H      +1.06 pts
+    5D 6H      +1.06 pts  <- you
+    AS 6H      +2.46 pts
+    2S 3S      +3.13 pts
+    AS 2S      +4.03 pts
+    2S 5C      +4.29 pts
+    2S 5D      +4.29 pts
+    AS 5C      +5.10 pts
+    AS 5D      +5.10 pts
+    3S 5C      +5.52 pts
+    3S 5D      +5.52 pts
+    AS 3S      +5.70 pts
+    2S 6H      +6.76 pts
+    3S 6H      +7.39 pts
+discard: mistake -- +0.78 pts; best was TC KS, you TC QD   [EV model]
+      you were pone, you 16 - them 7 at the deal; dealt QD TC 6H 2S KS 4S
+  gold is what you played, green what the model would have
+    TC KS      +0.00 pts  <- the model
+    6H KS      +0.53 pts
+    QD KS      +0.64 pts
+    TC QD      +0.78 pts  <- you
+    6H TC      +0.80 pts
+    6H QD      +0.86 pts
+    2S KS      +1.11 pts
+    4S KS      +1.19 pts
+    2S TC      +1.30 pts
+    2S QD      +1.33 pts
+    4S TC      +1.36 pts
+    4S QD      +1.41 pts
+    2S 6H      +1.55 pts
+    4S 6H      +2.22 pts
+    2S 4S      +2.79 pts
+lay: model gap -- your 2S beat the model's 4S by 0.06 pts; not counted against you   [EV model; +/- 0.0269; rechecked over 3000 fresh worlds]
+      you were pone, you 35 - them 35 at the deal; cut 6H; holding 4S 2S; play so far: you 3D them 3C you 6D them 3H (count 15)
+  gold is what you played, green what the model would have
+    2S         -0.06 pts  <- you
+    4S         +0.00 pts  <- the model
+lay: mistake -- +0.45 pts; best was 5H, you 9C   [EV model; +/- 0.1156]
+      you were pone, you 90 - them 79 at the deal; cut 3C; holding 5H 9C; play so far: you TC them 2H you 6C them 9D them 4C (count 0)
+  gold is what you played, green what the model would have
+    5H         +0.00 pts  <- the model
+    9C         +0.45 pts  <- you
+discard: mistake -- +0.78 pts; best was TC KS, you TC QD   [EV model]
+      you were pone, you 16 - them 7 at the deal; dealt QD TC 6H 2S KS 4S
+  gold is what you played, green what the model would have
+    TC KS      +0.00 pts  <- the model
+    6H KS      +0.53 pts
+    QD KS      +0.64 pts
+    TC QD      +0.78 pts  <- you
+    6H TC      +0.80 pts
+    6H QD      +0.86 pts
+    2S KS      +1.11 pts
+    4S KS      +1.19 pts
+    2S TC      +1.30 pts
+    2S QD      +1.33 pts
+    4S TC      +1.36 pts
+    4S QD      +1.41 pts
+    2S 6H      +1.55 pts
+    4S 6H      +2.22 pts
+    2S 4S      +2.79 pts
+lay: mistake -- +0.45 pts; best was 5H, you 9C   [EV model; +/- 0.1156]
+      you were pone, you 90 - them 79 at the deal; cut 3C; holding 5H 9C; play so far: you TC them 2H you 6C them 9D them 4C (count 0)
+  gold is what you played, green what the model would have
+    5H         +0.00 pts  <- the model
+    9C         +0.45 pts  <- you
+discard: blunder -- +1.06 pts; best was 5C 5D, you 5D 6H   [EV model]
+      you were dealer, you 118 - them 117 at the deal; dealt 5C 6H 5D AS 2S 3S
+  gold is what you played, green what the model would have
+    5C 5D      +0.00 pts  <- the model
+    5C 6H      +1.06 pts
+    5D 6H      +1.06 pts  <- you
+    AS 6H      +2.46 pts
+    2S 3S      +3.13 pts
+    AS 2S      +4.03 pts
+    2S 5C      +4.29 pts
+    2S 5D      +4.29 pts
+    AS 5C      +5.10 pts
+    AS 5D      +5.10 pts
+    3S 5C      +5.52 pts
+    3S 5D      +5.52 pts
+    AS 3S      +5.70 pts
+    2S 6H      +6.76 pts
+    3S 6H      +7.39 pts
+```
+
+Found a fairly large model gap in the training. This one is 0.74 points logs are
+```
+--- play, seed 1591796613 ---
+the bot threw two to the crib
+the bot lays 3♠ (count was 0)
+the bot lays 2♦ (count was 13)
+the bot lays A♦ (count was 25)
+the bot cannot play: go (count 27)
+you cannot play: go (count 27)
+the bot lays J♣ (count was 0)
+hand 1 from pone 0 - dealer 0, dealt by you
+  cut 8D; pone kept JC 3S AD 2D, dealer kept 5H AS QS KC, crib TD KH 7D 9D
+  scored: pone +2 fifteen, dealer +2 pair, dealer +1 go, dealer +2 fifteen, dealer +1 last card, pone +5 pone's show, dealer +4 dealer's show, dealer +6 crib
+  board now the bot 7, you 16
+the bot threw two to the crib
+the bot lays 7♥ (count was 4)
+the bot lays 5♥ (count was 13)
+the bot lays 3♥ (count was 28)
+the bot lays Q♥ (count was 6)
+hand 2 from pone 16 - dealer 7, dealt by the bot
+  cut QS; pone kept 6H 2S KS 4S, dealer kept 3H 5H QH 7H, crib TC QD 4D 6S
+  scored: dealer +2 limit, dealer +1 last card, dealer +12 dealer's show, dealer +2 crib
+  board now you 16, the bot 24
+  you:
+    discard: mistake -- +0.78 pts; best was TC KS, you TC QD   [EV model]
+        you were pone, you 16 - them 7 at the deal; dealt QD TC 6H 2S KS 4S
+the bot threw two to the crib
+the bot lays 5♠ (count was 0)
+the bot lays Q♠ (count was 15)
+the bot cannot play: go (count 28)
+the bot cannot play: go (count 30)
+you cannot play: go (count 30)
+the bot lays 6♦ (count was 0)
+the bot lays 5♥ (count was 16)
+hand 3 from pone 24 - dealer 16, dealt by you
+  cut 6C; pone kept 6D QS 5H 5S, dealer kept 3D QH 2D TC, crib 2S 6H 6S 7S
+  scored: dealer +2 fifteen, pone +2 pair, dealer +1 go, pone +1 last card, pone +8 pone's show, dealer +4 dealer's show, dealer +12 crib
+  board now the bot 35, you 35
+the bot threw two to the crib
+the bot lays 3♣ (count was 3)
+the bot lays 3♥ (count was 12)
+the bot lays 8♣ (count was 17)
+the bot lays A♥ (count was 29)
+hand 4 from pone 35 - dealer 35, dealt by the bot
+  cut 6H; pone kept 3D 4S 2S 6D, dealer kept AH 3H 8C 3C, crib AD 7D TC JC
+  scored: dealer +2 pair, dealer +2 fifteen, dealer +1 last card, pone +11 pone's show, dealer +6 dealer's show
+  board now you 46, the bot 46
+  you:
+    lay: model gap -- your 2S beat the model's 4S by 0.06 pts; not counted against you   [EV model; +/- 0.0269; rechecked over 3000 fresh worlds]
+        you were pone, you 35 - them 35 at the deal; cut 6H; holding 4S 2S; play so far: you 3D them 3C you 6D them 3H (count 15)
+the bot threw two to the crib
+the bot lays 4♠ (count was 0)
+the bot lays K♠ (count was 8)
+the bot cannot play: go (count 28)
+the bot cannot play: go (count 29)
+the bot cannot play: go (count 30)
+the bot lays Q♣ (count was 0)
+the bot lays J♣ (count was 10)
+hand 5 from pone 46 - dealer 46, dealt by you
+  cut 9H; pone kept JC 4S QC KS, dealer kept 4C AS KD AH, crib 2H 9C 8S QH
+  scored: dealer +2 pair, dealer +2 pair, dealer +2 pair, dealer +1 go, pone +1 last card, pone +3 pone's show, dealer +8 dealer's show, dealer +2 crib
+  board now the bot 50, you 63
+the bot threw two to the crib
+the bot lays K♣ (count was 3)
+the bot lays K♥ (count was 15)
+the bot cannot play: go (count 29)
+the bot cannot play: go (count 30)
+the bot lays K♦ (count was 0)
+the bot lays J♠ (count was 10)
+hand 6 from pone 63 - dealer 50, dealt by the bot
+  cut 5D; pone kept 4H 2C AS 3H, dealer kept KD KH KC JS, crib 9S QC 7H 8C
+  scored: pone +2 fifteen, pone +1 go, dealer +1 last card, pone +7 pone's show, dealer +14 dealer's show, dealer +7 crib
+  board now you 73, the bot 72
+the bot threw two to the crib
+the bot lays 7♣ (count was 0)
+the bot lays 5♥ (count was 15)
+the bot cannot play: go (count 26)
+the bot cannot play: go (count 30)
+you cannot play: go (count 30)
+the bot lays K♥ (count was 0)
+the bot lays 7♦ (count was 19)
+hand 7 from pone 72 - dealer 73, dealt by you
+  cut AC; pone kept 7D 5H KH 7C, dealer kept 4C 8H 6S 9S, crib 2S 9C JC KC
+  scored: dealer +2 fifteen, dealer +4 run, dealer +5 run, dealer +1 go, pone +1 last card, pone +6 pone's show, dealer +4 dealer's show, dealer +1 crib
+  board now the bot 79, you 90
+the bot threw two to the crib
+the bot lays 2♥ (count was 10)
+the bot lays 9♦ (count was 18)
+you cannot play: go (count 27)
+the bot lays 4♣ (count was 27)
+the bot lays 10♥ (count was 9)
+hand 8 from pone 90 - dealer 79, dealt by the bot
+  cut 3C; pone kept TC 6C 5H 9C, dealer kept 4C 2H 9D TH, crib AS QD 5S QC
+  scored: dealer +2 limit, pone +1 last card, pone +4 pone's show, dealer +7 dealer's show, dealer +6 crib
+  board now you 95, the bot 94
+  you:
+    discard: mistake -- +0.26 pts; best was 6C QD, you AS QD   [EV model]
+        you were pone, you 90 - them 79 at the deal; dealt TC 6C QD 5H AS 9C
+    lay: mistake -- +0.45 pts; best was 5H, you 9C   [EV model; +/- 0.1156]
+        you were pone, you 90 - them 79 at the deal; cut 3C; holding 5H 9C; play so far: you TC them 2H you 6C them 9D them 4C (count 0)
+lay: mistake -- +0.45 pts; best was 5H, you 9C   [EV model; +/- 0.1156]
+      you were pone, you 90 - them 79 at the deal; cut 3C; holding 5H 9C; play so far: you TC them 2H you 6C them 9D them 4C (count 0)
+  gold is what you played, green what the model would have
+    5H         +0.00 pts  <- the model
+    9C         +0.45 pts  <- you
+discard: mistake -- +0.26 pts; best was 6C QD, you AS QD   [EV model]
+      you were pone, you 90 - them 79 at the deal; dealt TC 6C QD 5H AS 9C
+  gold is what you played, green what the model would have
+    6C QD      +0.00 pts  <- the model
+    AS QD      +0.26 pts  <- you
+    6C TC      +0.48 pts
+    AS 9C      +0.79 pts
+    AS TC      +0.88 pts
+    TC QD      +1.07 pts
+    AS 6C      +1.27 pts
+    9C QD      +1.50 pts
+    6C 9C      +2.57 pts
+    9C TC      +3.13 pts
+    AS 5H      +5.03 pts
+    5H QD      +6.19 pts
+    5H TC      +6.75 pts
+    5H 9C      +7.17 pts
+    5H 6C      +7.96 pts
+lay: mistake -- +0.45 pts; best was 5H, you 9C   [EV model; +/- 0.1156]
+      you were pone, you 90 - them 79 at the deal; cut 3C; holding 5H 9C; play so far: you TC them 2H you 6C them 9D them 4C (count 0)
+  gold is what you played, green what the model would have
+    5H         +0.00 pts  <- the model
+    9C         +0.45 pts  <- you
+the bot threw two to the crib
+the bot lays 7♦ (count was 0)
+the bot lays 8♦ (count was 15)
+the bot cannot play: go (count 27)
+the bot lays 5♥ (count was 0)
+the bot lays 9♣ (count was 8)
+hand 9 from pone 94 - dealer 95, dealt by you
+  cut KS; pone kept 5H 8D 7D 9C, dealer kept 3D 4C 4D 8C, crib 2D 4S AH 9H
+  scored: dealer +2 fifteen, pone +2 pair, dealer +2 pair, dealer +2 limit, pone +1 last card, pone +7 pone's show, dealer +6 dealer's show, dealer +4 crib
+  board now the bot 104, you 111
+  you:
+    lay: mistake -- +0.64 pts; best was 4C, you 8C   [EV model; +/- 0.2214]
+        you were dealer, you 95 - them 94 at the deal; cut KS; holding 3D 4C 4D 8C; play so far: them 7D (count 7)
+the bot threw two to the crib
+the bot lays 4♣ (count was 2)
+the bot lays A♣ (count was 16)
+the bot cannot play: go (count 22)
+the bot cannot play: go (count 24)
+the bot lays 10♣ (count was 0)
+the bot lays 10♠ (count was 10)
+hand 10 from pone 111 - dealer 104, dealt by the bot
+  cut 6D; pone kept 2C JC 2D 5S, dealer kept TS 4C TC AC, crib 7H KD 3D 6S
+  scored: pone +1 go, dealer +2 pair, dealer +1 last card, pone +6 pone's show, dealer +6 dealer's show, dealer +4 crib
+  board now you 118, the bot 117
+the bot threw two to the crib
+the bot lays J♥ (count was 0)
+the bot lays 10♠ (count was 15)
+the bot cannot play: go (count 28)
+the bot cannot play: go (count 30)
+hand 11 from pone 117 - dealer 118, dealt by you
+  cut AC; pone kept JD TC TS JH, dealer kept 5C AS 2S 3S, crib 3C 3D 5D 6H
+  scored: dealer +2 fifteen, dealer +3 run
+  the hand ended there: what followed was never counted
+  board now the bot 117, you 123
+  you:
+    discard: blunder -- +1.06 pts; best was 5C 5D, you 5D 6H   [EV model]
+        you were dealer, you 118 - them 117 at the deal; dealt 5C 6H 5D AS 2S 3S
+discard: blunder -- +1.06 pts; best was 5C 5D, you 5D 6H   [EV model]
+      you were dealer, you 118 - them 117 at the deal; dealt 5C 6H 5D AS 2S 3S
+  gold is what you played, green what the model would have
+    5C 5D      +0.00 pts  <- the model
+    5C 6H      +1.06 pts
+    5D 6H      +1.06 pts  <- you
+    AS 6H      +2.46 pts
+    2S 3S      +3.13 pts
+    AS 2S      +4.03 pts
+    2S 5C      +4.29 pts
+    2S 5D      +4.29 pts
+    AS 5C      +5.10 pts
+    AS 5D      +5.10 pts
+    3S 5C      +5.52 pts
+    3S 5D      +5.52 pts
+    AS 3S      +5.70 pts
+    2S 6H      +6.76 pts
+    3S 6H      +7.39 pts
+lay: mistake -- +0.64 pts; best was 4C, you 8C   [EV model; +/- 0.2214]
+      you were dealer, you 95 - them 94 at the deal; cut KS; holding 3D 4C 4D 8C; play so far: them 7D (count 7)
+  gold is what you played, green what the model would have
+    4C         +0.00 pts  <- the model
+    4D         +0.00 pts
+    8C         +0.64 pts  <- you
+    3D         +1.61 pts
+lay: mistake -- +0.64 pts; best was 4C, you 8C   [EV model; +/- 0.2214]
+      you were dealer, you 95 - them 94 at the deal; cut KS; holding 3D 4C 4D 8C; play so far: them 7D (count 7)
+  gold is what you played, green what the model would have
+    4C         +0.00 pts  <- the model
+    4D         +0.00 pts
+    8C         +0.64 pts  <- you
+    3D         +1.61 pts
+discard: blunder -- +1.06 pts; best was 5C 5D, you 5D 6H   [EV model]
+      you were dealer, you 118 - them 117 at the deal; dealt 5C 6H 5D AS 2S 3S
+  gold is what you played, green what the model would have
+    5C 5D      +0.00 pts  <- the model
+    5C 6H      +1.06 pts
+    5D 6H      +1.06 pts  <- you
+    AS 6H      +2.46 pts
+    2S 3S      +3.13 pts
+    AS 2S      +4.03 pts
+    2S 5C      +4.29 pts
+    2S 5D      +4.29 pts
+    AS 5C      +5.10 pts
+    AS 5D      +5.10 pts
+    3S 5C      +5.52 pts
+    3S 5D      +5.52 pts
+    AS 3S      +5.70 pts
+    2S 6H      +6.76 pts
+    3S 6H      +7.39 pts
+lay: mistake -- +0.64 pts; best was 4C, you 8C   [EV model; +/- 0.2214]
+      you were dealer, you 95 - them 94 at the deal; cut KS; holding 3D 4C 4D 8C; play so far: them 7D (count 7)
+  gold is what you played, green what the model would have
+    4C         +0.00 pts  <- the model
+    4D         +0.00 pts
+    8C         +0.64 pts  <- you
+    3D         +1.61 pts
+discard: blunder -- +1.06 pts; best was 5C 5D, you 5D 6H   [EV model]
+      you were dealer, you 118 - them 117 at the deal; dealt 5C 6H 5D AS 2S 3S
+  gold is what you played, green what the model would have
+    5C 5D      +0.00 pts  <- the model
+    5C 6H      +1.06 pts
+    5D 6H      +1.06 pts  <- you
+    AS 6H      +2.46 pts
+    2S 3S      +3.13 pts
+    AS 2S      +4.03 pts
+    2S 5C      +4.29 pts
+    2S 5D      +4.29 pts
+    AS 5C      +5.10 pts
+    AS 5D      +5.10 pts
+    3S 5C      +5.52 pts
+    3S 5D      +5.52 pts
+    AS 3S      +5.70 pts
+    2S 6H      +6.76 pts
+    3S 6H      +7.39 pts
+discard: mistake -- +0.78 pts; best was TC KS, you TC QD   [EV model]
+      you were pone, you 16 - them 7 at the deal; dealt QD TC 6H 2S KS 4S
+  gold is what you played, green what the model would have
+    TC KS      +0.00 pts  <- the model
+    6H KS      +0.53 pts
+    QD KS      +0.64 pts
+    TC QD      +0.78 pts  <- you
+    6H TC      +0.80 pts
+    6H QD      +0.86 pts
+    2S KS      +1.11 pts
+    4S KS      +1.19 pts
+    2S TC      +1.30 pts
+    2S QD      +1.33 pts
+    4S TC      +1.36 pts
+    4S QD      +1.41 pts
+    2S 6H      +1.55 pts
+    4S 6H      +2.22 pts
+    2S 4S      +2.79 pts
+lay: model gap -- your 2S beat the model's 4S by 0.06 pts; not counted against you   [EV model; +/- 0.0269; rechecked over 3000 fresh worlds]
+      you were pone, you 35 - them 35 at the deal; cut 6H; holding 4S 2S; play so far: you 3D them 3C you 6D them 3H (count 15)
+  gold is what you played, green what the model would have
+    2S         -0.06 pts  <- you
+    4S         +0.00 pts  <- the model
+lay: mistake -- +0.45 pts; best was 5H, you 9C   [EV model; +/- 0.1156]
+      you were pone, you 90 - them 79 at the deal; cut 3C; holding 5H 9C; play so far: you TC them 2H you 6C them 9D them 4C (count 0)
+  gold is what you played, green what the model would have
+    5H         +0.00 pts  <- the model
+    9C         +0.45 pts  <- you
+discard: mistake -- +0.78 pts; best was TC KS, you TC QD   [EV model]
+      you were pone, you 16 - them 7 at the deal; dealt QD TC 6H 2S KS 4S
+  gold is what you played, green what the model would have
+    TC KS      +0.00 pts  <- the model
+    6H KS      +0.53 pts
+    QD KS      +0.64 pts
+    TC QD      +0.78 pts  <- you
+    6H TC      +0.80 pts
+    6H QD      +0.86 pts
+    2S KS      +1.11 pts
+    4S KS      +1.19 pts
+    2S TC      +1.30 pts
+    2S QD      +1.33 pts
+    4S TC      +1.36 pts
+    4S QD      +1.41 pts
+    2S 6H      +1.55 pts
+    4S 6H      +2.22 pts
+    2S 4S      +2.79 pts
+lay: mistake -- +0.45 pts; best was 5H, you 9C   [EV model; +/- 0.1156]
+      you were pone, you 90 - them 79 at the deal; cut 3C; holding 5H 9C; play so far: you TC them 2H you 6C them 9D them 4C (count 0)
+  gold is what you played, green what the model would have
+    5H         +0.00 pts  <- the model
+    9C         +0.45 pts  <- you
+discard: blunder -- +1.06 pts; best was 5C 5D, you 5D 6H   [EV model]
+      you were dealer, you 118 - them 117 at the deal; dealt 5C 6H 5D AS 2S 3S
+  gold is what you played, green what the model would have
+    5C 5D      +0.00 pts  <- the model
+    5C 6H      +1.06 pts
+    5D 6H      +1.06 pts  <- you
+    AS 6H      +2.46 pts
+    2S 3S      +3.13 pts
+    AS 2S      +4.03 pts
+    2S 5C      +4.29 pts
+    2S 5D      +4.29 pts
+    AS 5C      +5.10 pts
+    AS 5D      +5.10 pts
+    3S 5C      +5.52 pts
+    3S 5D      +5.52 pts
+    AS 3S      +5.70 pts
+    2S 6H      +6.76 pts
+    3S 6H      +7.39 pts
+you won 123-117 in 11 hand(s)
+points, where the EV model answers: +3.70 pts given up in all (+0.34 a hand), 11 inaccuracies in 42 decision(s)
+  blunders: 1, +1.06 pts
+  mistakes: 4, +2.13 pts
+  inside the band: 5, +0.51 pts
+  model gaps, your lay beating the model's card on a recheck (not counted): 1, -0.06 pts
+  by decision: discards +2.11 pts over 11, lays +1.59 pts over 31
+  discard: blunder -- +1.06 pts; best was 5C 5D, you 5D 6H   [EV model]
+      you were dealer, you 118 - them 117 at the deal; dealt 5C 6H 5D AS 2S 3S
+  discard: mistake -- +0.78 pts; best was TC KS, you TC QD   [EV model]
+      you were pone, you 16 - them 7 at the deal; dealt QD TC 6H 2S KS 4S
+  lay: mistake -- +0.64 pts; best was 4C, you 8C   [EV model; +/- 0.2214]
+      you were dealer, you 95 - them 94 at the deal; cut KS; holding 3D 4C 4D 8C; play so far: them 7D (count 7)
+  lay: mistake -- +0.45 pts; best was 5H, you 9C   [EV model; +/- 0.1156]
+      you were pone, you 90 - them 79 at the deal; cut 3C; holding 5H 9C; play so far: you TC them 2H you 6C them 9D them 4C (count 0)
+  discard: mistake -- +0.26 pts; best was 6C QD, you AS QD   [EV model]
+      you were pone, you 90 - them 79 at the deal; dealt TC 6C QD 5H AS 9C
+recorded as game 1 in profile michael
+profile michael: 1 game(s), 1-0 won-lost, 11 hands
+  dealing first 1-0; not dealing first --
+--- play, seed 1781248882 ---
+the bot threw two to the crib
+the bot lays 9♥ (count was 0)
+the bot lays 9♠ (count was 15)
+the bot lays 10♥ (count was 0)
+the bot lays 8♠ (count was 14)
+hand 1 from pone 0 - dealer 0, dealt by you
+  cut 3H; pone kept 8S 9S 9H TH, dealer kept 6H 4S 7S 8H, crib 4H 9C QC QD
+  scored: dealer +2 fifteen, dealer +2 limit, dealer +2 pair, dealer +1 last card, pone +8 pone's show, dealer +7 dealer's show, dealer +2 crib
+  board now the bot 8, you 16
+the bot threw two to the crib
+the bot lays K♠ (count was 7)
+the bot lays 2♥ (count was 25)
+you cannot play: go (count 27)
+the bot lays 3♠ (count was 27)
+you cannot play: go (count 30)
+the bot cannot play: go (count 30)
+the bot lays K♥ (count was 7)
+hand 2 from pone 16 - dealer 8, dealt by the bot
+  cut 9S; pone kept 8D 7S 5D 7C, dealer kept 2H KH 3S KS, crib 3H QS TD JS
+  scored: dealer +1 go, pone +1 last card, pone +12 pone's show, dealer +6 dealer's show, dealer +5 crib
+  board now you 29, the bot 20
+  you:
+    lay: mistake -- +0.84 pts; best was 5D, you 8D   [EV model; +/- 0.1747]
+        you were pone, you 16 - them 8 at the deal; cut 9S; holding 8D 5D 7C; play so far: you 7S them KS (count 17)
+lay: mistake -- +0.84 pts; best was 5D, you 8D   [EV model; +/- 0.1747]
+      you were pone, you 16 - them 8 at the deal; cut 9S; holding 8D 5D 7C; play so far: you 7S them KS (count 17)
+  gold is what you played, green what the model would have
+    5D         +0.00 pts  <- the model
+    7C         +0.14 pts
+    8D         +0.84 pts  <- you
+the bot threw two to the crib
+the bot lays 3♥ (count was 0)
+the bot lays 5♥ (count was 7)
+the bot lays 4♠ (count was 18)
+the bot cannot play: go (count 27)
+you cannot play: go (count 27)
+the bot lays 5♦ (count was 0)
+hand 3 from pone 20 - dealer 29, dealt by you
+  cut 9D; pone kept 5D 4S 3H 5H, dealer kept 4H JC 5C 6C, crib 2H TC QH QS
+  scored: pone +3 run, dealer +4 run, pone +3 run, dealer +3 run, dealer +1 go, dealer +2 fifteen, dealer +1 last card, pone +8 pone's show, dealer +9 dealer's show, dealer +2 crib
+  board now the bot 34, you 51
+  you:
+    lay: blunder -- +1.50 pts; best was 5C, you 4H   [EV model; +/- 0.2235]
+        you were dealer, you 29 - them 20 at the deal; cut 9D; holding 4H JC 5C 6C; play so far: them 3H (count 3)
+lay: blunder -- +1.50 pts; best was 5C, you 4H   [EV model; +/- 0.2235]
+      you were dealer, you 29 - them 20 at the deal; cut 9D; holding 4H JC 5C 6C; play so far: them 3H (count 3)
+  gold is what you played, green what the model would have
+    JC         -0.08 pts
+    6C         -0.01 pts
+    5C         +0.00 pts  <- the model
+    4H         +1.50 pts  <- you
+lay: mistake -- +0.84 pts; best was 5D, you 8D   [EV model; +/- 0.1747]
+      you were pone, you 16 - them 8 at the deal; cut 9S; holding 8D 5D 7C; play so far: you 7S them KS (count 17)
+  gold is what you played, green what the model would have
+    5D         +0.00 pts  <- the model
+    7C         +0.14 pts
+    8D         +0.84 pts  <- you
+lay: blunder -- +1.50 pts; best was 5C, you 4H   [EV model; +/- 0.2235]
+      you were dealer, you 29 - them 20 at the deal; cut 9D; holding 4H JC 5C 6C; play so far: them 3H (count 3)
+  gold is what you played, green what the model would have
+    JC         -0.08 pts
+    6C         -0.01 pts
+    5C         +0.00 pts  <- the model
+    4H         +1.50 pts  <- you
+the bot threw two to the crib
+the bot lays 3♥ (count was 1)
+the bot lays 3♦ (count was 14)
+the bot lays 6♦ (count was 18)
+the bot cannot play: go (count 28)
+the bot lays 6♥ (count was 0)
+hand 4 from pone 51 - dealer 34, dealt by the bot
+  cut 5C; pone kept AH AS QH 4C, dealer kept 3D 6H 3H 6D, crib 2S KC 5D 8S
+  scored: pone +1 go, dealer +1 last card, pone +8 pone's show, dealer +8 dealer's show, dealer +10 crib
+  board now you 60, the bot 53
+  you:
+    lay: model gap -- your AS beat the model's 4C by 0.18 pts; not counted against you   [EV model; +/- 0.0565; rechecked over 3000 fresh worlds]
+        you were pone, you 51 - them 34 at the deal; cut 5C; holding AH AS QH 4C; play so far: nothing yet, you lead (count 0)
+the bot threw two to the crib
+the bot lays 4♦ (count was 0)
+the bot lays A♥ (count was 13)
+the bot lays 3♣ (count was 24)
+you cannot play: go (count 27)
+the bot cannot play: go (count 27)
+the bot lays 8♣ (count was 7)
+hand 5 from pone 53 - dealer 60, dealt by you
+  cut TD; pone kept AH 3C 8C 4D, dealer kept 7H 8D JC 9C, crib 9D KH 5H QS
+  scored: pone +1 go, pone +2 fifteen, dealer +2 pair, dealer +1 last card, pone +4 pone's show, dealer +7 dealer's show, dealer +6 crib
+  board now the bot 60, you 76
+the bot threw two to the crib
+the bot lays 6♠ (count was 2)
+the bot lays 7♥ (count was 16)
+the bot cannot play: go (count 28)
+you cannot play: go (count 28)
+the bot lays 9♠ (count was 0)
+the bot lays 5♠ (count was 17)
+hand 6 from pone 76 - dealer 60, dealt by the bot
+  cut 4D; pone kept 8H 8C 5H 2C, dealer kept 9S 6S 7H 5S, crib AD AH QC KH
+  scored: dealer +3 run, pone +4 run, pone +1 go, dealer +1 last card, pone +6 pone's show, dealer +8 dealer's show, dealer +10 crib
+  board now you 87, the bot 82
+  you:
+    discard: mistake -- +0.80 pts; best was 2C 8H, you AD AH   [EV model]
+        you were pone, you 76 - them 60 at the deal; dealt 8H 8C AD 5H 2C AH
+discard: mistake -- +0.80 pts; best was 2C 8H, you AD AH   [EV model]
+      you were pone, you 76 - them 60 at the deal; dealt 8H 8C AD 5H 2C AH
+  gold is what you played, green what the model would have
+    2C 8H      +0.00 pts  <- the model
+    2C 8C      +0.05 pts
+    AD AH      +0.80 pts  <- you
+    AD 8C      +1.26 pts
+    AD 8H      +1.26 pts
+    AH 8C      +1.26 pts
+    AH 8H      +1.30 pts
+    2C 5H      +2.33 pts
+    5H 8C      +3.21 pts
+    5H 8H      +3.24 pts
+    AD 2C      +3.64 pts
+    AH 2C      +3.64 pts
+    AD 5H      +4.27 pts
+    AH 5H      +4.30 pts
+    8C 8H      +4.40 pts
+the bot threw two to the crib
+the bot lays A♥ (count was 0)
+the bot lays A♦ (count was 11)
+the bot lays 2♦ (count was 16)
+the bot lays 3♠ (count was 28)
+hand 7 from pone 82 - dealer 87, dealt by you
+  cut 3H; pone kept AD AH 3S 2D, dealer kept 4H JS JH QS, crib QC KH 9H 9S
+  scored: pone +2 limit, dealer +1 last card, pone +16 pone's show, dealer +3 dealer's show, dealer +2 crib
+  board now the bot 100, you 93
+  you:
+    discard: mistake -- +0.18 pts; best was 4H QS, you 9H 9S   [EV model]
+        you were dealer, you 87 - them 82 at the deal; dealt 4H JS 9H JH 9S QS
+    lay: mistake -- +0.34 pts; best was QS, you JS   [EV model; +/- 0.1228]
+        you were dealer, you 87 - them 82 at the deal; cut 3H; holding 4H JS JH QS; play so far: them AH (count 1)
+    lay: model gap -- your 4H beat the model's QS by 0.74 pts; not counted against you   [EV model; +/- 0.0422; rechecked over 3000 fresh worlds]
+        you were dealer, you 87 - them 82 at the deal; cut 3H; holding 4H JH QS; play so far: them AH you JS them AD (count 12)
+the bot threw two to the crib
+the bot lays 7♣ (count was 3)
+the bot lays 9♦ (count was 20)
+the bot lays 6♣ (count was 0)
+the bot lays 5♦ (count was 16)
+hand 8 from pone 93 - dealer 100, dealt by the bot
+  cut AH; pone kept JH TC 3H 2S, dealer kept 5D 7C 6C 9D, crib 8H 9C AD QC
+  scored: pone +2 limit, dealer +1 last card, pone +8 pone's show, dealer +7 dealer's show, dealer +2 crib
+  board now you 103, the bot 110
+the bot threw two to the crib
+the bot lays J♠ (count was 0)
+the bot lays 10♥ (count was 12)
+you cannot play: go (count 22)
+the bot cannot play: go (count 22)
+the bot lays Q♦ (count was 10)
+the bot cannot play: go (count 30)
+you cannot play: go (count 30)
+the bot lays J♥ (count was 0)
+hand 9 from pone 110 - dealer 103, dealt by you
+  cut 9C; pone kept TH JH JS QD, dealer kept QC KH 2C KC, crib 3D 6D 7D 8H
+  scored: pone +1 go, dealer +2 pair, dealer +1 go, dealer +1 last card, pone +10 pone's show
+  the hand ended there: what followed was never counted
+  board now the bot 121, you 107
+lay: model gap -- your 4H beat the model's QS by 0.74 pts; not counted against you   [EV model; +/- 0.0422; rechecked over 3000 fresh worlds]
+      you were dealer, you 87 - them 82 at the deal; cut 3H; holding 4H JH QS; play so far: them AH you JS them AD (count 12)
+  gold is what you played, green what the model would have
+    4H         -0.74 pts  <- you
+    QS         +0.00 pts  <- the model
+    JH         +0.14 pts
+```
+
+I don't understand the hand 3 blunders in this position. Here are some of the logs
+```
+hand 2 from pone 22 - dealer 9, dealt by you
+  cut 5C; pone kept 4H 5H AC 6D, dealer kept AD 8D 6H TD, crib 2H QC JC JS
+  scored: pone +2 fifteen, dealer +2 pair, dealer +2 pair, dealer +1 go, dealer +1 last card, pone +14 pone's show, dealer +4 dealer's show, dealer +9 crib
+  board now the bot 38, you 28
+the bot threw two to the crib
+the bot lays 3♠ (count was 7)
+the bot lays A♠ (count was 18)
+the bot lays 9♠ (count was 20)
+you cannot play: go (count 29)
+the bot cannot play: go (count 29)
+the bot lays 5♠ (count was 6)
+hand 3 from pone 28 - dealer 38, dealt by the bot
+  cut TD; pone kept AD 7D 6D 8H, dealer kept 9S 5S AS 3S, crib 3H JD 4H QC
+  scored: pone +2 pair, dealer +1 go, dealer +1 last card, pone +7 pone's show, dealer +8 dealer's show, dealer +4 crib
+  board now you 37, the bot 52
+  you:
+    lay: mistake -- +0.36 pts; best was 6D, you 8H   [EV model; +/- 0.1735]
+        you were pone, you 28 - them 38 at the deal; cut TD; holding AD 6D 8H; play so far: you 7D them 3S (count 10)
+the bot threw two to the crib
+the bot lays A♣ (count was 0)
+the bot lays 7♣ (count was 11)
+the bot lays 7♥ (count was 22)
+the bot cannot play: go (count 30)
+you cannot play: go (count 30)
+the bot lays K♠ (count was 0)
+hand 4 from pone 52 - dealer 37, dealt by you
+  cut QH; pone kept KS AC 7H 7C, dealer kept AS 4D QD 4S, crib 2H KD 9D TH
+  scored: dealer +1 go, dealer +1 last card, pone +4 pone's show, dealer +12 dealer's show
+  board now the bot 56, you 51
+the bot threw two to the crib
+the bot lays 4♥ (count was 9)
+the bot lays 4♣ (count was 19)
+the bot lays 3♥ (count was 0)
+the bot lays 8♦ (count was 13)
+hand 5 from pone 51 - dealer 56, dealt by the bot
+  cut 5S; pone kept 8C 9D 6H TH, dealer kept 4C 3H 4H 8D, crib 4S JH JS QD
+  scored: pone +2 limit, dealer +1 last card, pone +7 pone's show, dealer +12 dealer's show, dealer +9 crib
+  board now you 60, the bot 78
+the bot threw two to the crib
+the bot lays 9♥ (count was 0)
+the bot lays 9♦ (count was 19)
+the bot lays A♦ (count was 0)
+the bot lays 5♣ (count was 4)
+hand 6 from pone 78 - dealer 60, dealt by you
+  cut 8C; pone kept 5C 9D 9H AD, dealer kept 3S KH 3C 4S, crib 3D KS 9C TD
+  scored: dealer +2 limit, dealer +3 run, dealer +1 last card, pone +6 pone's show, dealer +6 dealer's show, dealer +3 crib
+  board now the bot 84, you 75
+  you:
+    discard: mistake -- +0.31 pts; best was TD KH, you 9C TD   [EV model]
+        you were dealer, you 60 - them 78 at the deal; dealt 3S 9C KH 3C 4S TD
+discard: mistake -- +0.31 pts; best was TD KH, you 9C TD   [EV model]
+      you were dealer, you 60 - them 78 at the deal; dealt 3S 9C KH 3C 4S TD
+  gold is what you played, green what the model would have
+    TD KH      +0.00 pts  <- the model
+    9C TD      +0.31 pts  <- you
+    4S KH      +0.71 pts
+    4S TD      +1.19 pts
+    9C KH      +1.61 pts
+    3C 3S      +2.67 pts
+    4S 9C      +3.18 pts
+    3C KH      +3.47 pts
+    3S KH      +3.47 pts
+    3S 4S      +3.59 pts
+    3C 4S      +3.64 pts
+    3C TD      +3.98 pts
+    3S TD      +3.98 pts
+    3C 9C      +4.61 pts
+    3S 9C      +4.67 pts
+the bot threw two to the crib
+the bot lays K♦ (count was 4)
+the bot lays 5♠ (count was 24)
+you cannot play: go (count 29)
+the bot cannot play: go (count 29)
+the bot lays Q♦ (count was 10)
+the bot cannot play: go (count 25)
+the bot lays K♠ (count was 0)
+hand 7 from pone 75 - dealer 84, dealt by the bot
+  cut JC; pone kept QH QC 4D 5H, dealer kept KS KD QD 5S, crib AH 9C 2D 2H
+  scored: dealer +2 heels, dealer +1 go, dealer +2 pair, pone +1 go, dealer +1 last card, pone +8 pone's show, dealer +16 dealer's show, dealer +4 crib
+  board now you 84, the bot 110
+  you:
+    lay: mistake -- +0.48 pts; best was QC, you 4D   [EV model; +/- 0.2156]
+        you were pone, you 75 - them 84 at the deal; cut JC; holding QH QC 4D 5H; play so far: nothing yet, you lead (count 0)
+    lay: mistake -- +0.69 pts; best was 5H, you QC   [EV model; +/- 0.1820]
+        you were pone, you 75 - them 84 at the deal; cut JC; holding QH QC 5H; play so far: you 4D them KD (count 14)
+the bot threw two to the crib
+the bot lays 6♦ (count was 0)
+the bot lays 6♥ (count was 16)
+the bot lays 5♦ (count was 24)
+the bot lays 4♠ (count was 0)
+hand 8 from pone 110 - dealer 84, dealt by you
+  cut 9D; pone kept 5D 6H 4S 6D, dealer kept 2C KC QD 2H, crib 3S KH 9H TS
+  scored: dealer +2 limit, dealer +1 last card, pone +16 pone's show
+  the hand ended there: what followed was never counted
+  board now the bot 126, you 87
+  you:
+    lay: model gap -- your KC beat the model's QD by 0.12 pts; not counted against you   [EV model; +/- 0.0356; rechecked over 3000 fresh worlds]
+        you were dealer, you 84 - them 110 at the deal; cut 9D; holding 2C KC QD 2H; play so far: them 6D (count 6)
+the bot won 126-87 in 8 hand(s)
+points, where the EV model answers: +2.58 pts given up in all (+0.32 a hand), 10 inaccuracies in 29 decision(s)
+  blunders: 0, +0.00 pts
+  mistakes: 4, +1.85 pts
+  inside the band: 5, +0.73 pts
+  model gaps, your lay beating the model's card on a recheck (not counted): 1, -0.12 pts
+  by decision: discards +0.31 pts over 8, lays +2.27 pts over 21
+  lay: mistake -- +0.69 pts; best was 5H, you QC   [EV model; +/- 0.1820]
+      you were pone, you 75 - them 84 at the deal; cut JC; holding QH QC 5H; play so far: you 4D them KD (count 14)
+  lay: mistake -- +0.48 pts; best was QC, you 4D   [EV model; +/- 0.2156]
+      you were pone, you 75 - them 84 at the deal; cut JC; holding QH QC 4D 5H; play so far: nothing yet, you lead (count 0)
+  lay: mistake -- +0.36 pts; best was 6D, you 8H   [EV model; +/- 0.1735]
+      you were pone, you 28 - them 38 at the deal; cut TD; holding AD 6D 8H; play so far: you 7D them 3S (count 10)
+  discard: mistake -- +0.31 pts; best was TD KH, you 9C TD   [EV model]
+      you were dealer, you 60 - them 78 at the deal; dealt 3S 9C KH 3C 4S TD
+  lay: model gap -- your KC beat the model's QD by 0.12 pts; not counted against you   [EV model; +/- 0.0356; rechecked over 3000 fresh worlds]
+      you were dealer, you 84 - them 110 at the deal; cut 9D; holding 2C KC QD 2H; play so far: them 6D (count 6)
+recorded as game 9 in profile michael
+profile michael: 9 game(s), 4-5 won-lost, 81 hands
+  dealing first 2-1; not dealing first 2-4
+--- play, seed 1223205090 ---
+the bot threw two to the crib
+the bot lays K♥ (count was 0)
+the bot lays 9♥ (count was 18)
+the bot lays A♥ (count was 29)
+you cannot play: go (count 30)
+the bot cannot play: go (count 30)
+the bot lays 5♣ (count was 6)
+hand 1 from pone 0 - dealer 0, dealt by you
+  cut 4S; pone kept AH 5C KH 9H, dealer kept 6S 7C 8D 2H, crib 2S 8S 4C QD
+  scored: pone +1 go, dealer +3 run, dealer +1 last card, pone +6 pone's show, dealer +7 dealer's show, dealer +2 crib
+  board now the bot 7, you 13
+the bot threw two to the crib
+the bot lays 6♣ (count was 3)
+the bot lays 6♠ (count was 19)
+you cannot play: go (count 25)
+the bot lays 5♥ (count was 25)
+you cannot play: go (count 30)
+the bot cannot play: go (count 30)
+the bot lays 7♣ (count was 8)
+hand 2 from pone 13 - dealer 7, dealt by the bot
+  cut QD; pone kept 9C 8D 3H TD, dealer kept 5H 6S 6C 7C, crib AD KD QH QS
+  scored: dealer +1 go, dealer +2 fifteen, pone +3 run, pone +1 last card, pone +3 pone's show, dealer +10 dealer's show, dealer +6 crib
+  board now you 20, the bot 26
+  you:
+    discard: mistake -- +0.11 pts; best was 3H 9C, you AD KD   [EV model]
+        you were pone, you 13 - them 7 at the deal; dealt AD 9C 8D 3H TD KD
+    lay: blunder -- +1.98 pts; best was 9C, you 8D   [EV model; +/- 0.0200]
+        you were pone, you 13 - them 7 at the deal; cut QD; holding 9C 8D; play so far: you 3H them 6C you TD them 6S them 5H (count 0)
+lay: blunder -- +1.98 pts; best was 9C, you 8D   [EV model; +/- 0.0200]
+      you were pone, you 13 - them 7 at the deal; cut QD; holding 9C 8D; play so far: you 3H them 6C you TD them 6S them 5H (count 0)
+  gold is what you played, green what the model would have
+    9C         +0.00 pts  <- the model
+    8D         +1.98 pts  <- you
+lay: blunder -- +1.98 pts; best was 9C, you 8D   [EV model; +/- 0.0200]
+      you were pone, you 13 - them 7 at the deal; cut QD; holding 9C 8D; play so far: you 3H them 6C you TD them 6S them 5H (count 0)
+  gold is what you played, green what the model would have
+    9C         +0.00 pts  <- the model
+    8D         +1.98 pts  <- you
+the bot threw two to the crib
+the bot lays Q♦ (count was 0)
+the bot lays Q♠ (count was 19)
+you cannot play: go (count 29)
+the bot cannot play: go (count 29)
+the bot lays 5♣ (count was 4)
+the bot lays 6♦ (count was 16)
+hand 3 from pone 26 - dealer 20, dealt by you
+  cut 4S; pone kept QS 5C QD 6D, dealer kept 4C 9D 4H 7D, crib AD 8H 5S KS
+  scored: pone +1 go, pone +4 run, dealer +4 run, dealer +1 last card, pone +11 pone's show, dealer +12 dealer's show, dealer +4 crib
+  board now the bot 42, you 41
+  you:
+    lay: blunder -- +2.10 pts; best was 7D, you 9D   [EV model; +/- 0.1795]
+        you were dealer, you 20 - them 26 at the deal; cut 4S; holding 4C 9D 4H 7D; play so far: them QD (count 10)
+    lay: blunder -- +1.83 pts; best was 4C, you 7D   [EV model; +/- 0.1458]
+        you were dealer, you 20 - them 26 at the deal; cut 4S; holding 4C 7D; play so far: them QD you 9D them QS | you 4H them 5C (count 9)
+lay: blunder -- +2.10 pts; best was 7D, you 9D   [EV model; +/- 0.1795]
+      you were dealer, you 20 - them 26 at the deal; cut 4S; holding 4C 9D 4H 7D; play so far: them QD (count 10)
+  gold is what you played, green what the model would have
+    7D         +0.00 pts  <- the model
+    4C         +0.89 pts
+    4H         +0.89 pts
+    9D         +2.10 pts  <- you
+lay: blunder -- +1.83 pts; best was 4C, you 7D   [EV model; +/- 0.1458]
+      you were dealer, you 20 - them 26 at the deal; cut 4S; holding 4C 7D; play so far: them QD you 9D them QS | you 4H them 5C (count 9)
+  gold is what you played, green what the model would have
+    4C         +0.00 pts  <- the model
+    7D         +1.83 pts  <- you
+the bot threw two to the crib
+the bot lays 10♠ (count was 6)
+the bot lays 8♠ (count was 22)
+you cannot play: go (count 30)
+the bot cannot play: go (count 30)
+the bot lays 3♦ (count was 2)
+the bot lays 4♠ (count was 12)
+hand 4 from pone 41 - dealer 42, dealt by the bot
+  cut 9S; pone kept 2D 6S 6H 7S, dealer kept 4S 3D TS 8S, crib 2H 4D JD QC
+  scored: dealer +1 go, dealer +1 last card, pone +10 pone's show, dealer +5 dealer's show, dealer +2 crib
+  board now you 51, the bot 51
+  you:
+    discard: mistake -- +0.37 pts; best was 4D 6H, you 2H 4D   [EV model]
+        you were pone, you 41 - them 42 at the deal; dealt 2D 4D 2H 6S 6H 7S
+```
+
+I don't understsand why this discard or pegging errors are blunders 
+```
+--- play, seed 566910522 ---
+the bot threw two to the crib
+the bot lays 8♠ (count was 0)
+the bot lays 7♥ (count was 15)
+the bot cannot play: go (count 23)
+the bot cannot play: go (count 27)
+the bot lays Q♦ (count was 0)
+the bot lays Q♠ (count was 10)
+hand 1 from pone 0 - dealer 0, dealt by you
+  cut KS; pone kept QD 8S QS 7H, dealer kept 4H AD 7C 4D, crib 2D JD 3H 6S
+  scored: dealer +2 fifteen, pone +2 pair, dealer +2 pair, dealer +2 limit, pone +2 pair, pone +1 last card, pone +4 pone's show, dealer +8 dealer's show, dealer +4 crib
+  board now the bot 9, you 18
+  you:
+    discard: blunder -- +1.27 pts; best was 6S 7C, you 3H 6S   [EV model]
+        you were dealer, you 0 - them 0 at the deal; dealt 4H AD 6S 7C 4D 3H
+    lay: blunder -- +1.49 pts; best was 4D, you AD   [EV model; +/- 0.1510]
+        you were dealer, you 0 - them 0 at the deal; cut KS; holding 4H AD 4D; play so far: them 8S you 7C them 7H (count 22)
+discard: blunder -- +1.27 pts; best was 6S 7C, you 3H 6S   [EV model]
+      you were dealer, you 0 - them 0 at the deal; dealt 4H AD 6S 7C 4D 3H
+  gold is what you played, green what the model would have
+    6S 7C      +0.00 pts  <- the model
+    AD 3H      +0.09 pts
+    3H 7C      +0.34 pts
+    AD 6S      +0.51 pts
+    3H 6S      +1.27 pts  <- you
+    AD 7C      +2.04 pts
+    AD 4D      +2.64 pts
+    AD 4H      +2.68 pts
+    4D 6S      +2.94 pts
+    4H 6S      +2.94 pts
+    3H 4H      +3.55 pts
+    4D 4H      +3.56 pts
+    3H 4D      +3.60 pts
+    4D 7C      +4.26 pts
+    4H 7C      +4.26 pts
+lay: blunder -- +1.49 pts; best was 4D, you AD   [EV model; +/- 0.1510]
+      you were dealer, you 0 - them 0 at the deal; cut KS; holding 4H AD 4D; play so far: them 8S you 7C them 7H (count 22)
+  gold is what you played, green what the model would have
+    4D         +0.00 pts  <- the model
+    4H         +0.00 pts
+    AD         +1.49 pts  <- you
+discard: blunder -- +1.27 pts; best was 6S 7C, you 3H 6S   [EV model]
+      you were dealer, you 0 - them 0 at the deal; dealt 4H AD 6S 7C 4D 3H
+  gold is what you played, green what the model would have
+    6S 7C      +0.00 pts  <- the model
+    AD 3H      +0.09 pts
+    3H 7C      +0.34 pts
+    AD 6S      +0.51 pts
+    3H 6S      +1.27 pts  <- you
+    AD 7C      +2.04 pts
+    AD 4D      +2.64 pts
+    AD 4H      +2.68 pts
+    4D 6S      +2.94 pts
+    4H 6S      +2.94 pts
+    3H 4H      +3.55 pts
+    4D 4H      +3.56 pts
+    3H 4D      +3.60 pts
+    4D 7C      +4.26 pts
+    4H 7C      +4.26 pts
+```
+
+I don't understand how this is a mistake. Why is the ten over half a point better than the jack for discarding? The jack is further away from the 7
+```
+discard: mistake -- +0.62 pts; best was 7S TD, you 7S JH   [EV model]
+      you were pone, you 65 - them 56 at the deal; dealt JH 2D 3C AC TD 7S
+  gold is what you played, green what the model would have
+    7S TD      +0.00 pts  <- the model
+    7S JH      +0.62 pts  <- you
+    AC 7S      +1.47 pts
+    AC TD      +3.12 pts
+    TD JH      +3.41 pts
+    AC JH      +3.66 pts
+    2D TD      +6.24 pts
+    3C TD      +6.24 pts
+    2D 7S      +6.37 pts
+    3C 7S      +6.46 pts
+    AC 2D      +6.54 pts
+    2D JH      +6.59 pts
+    3C JH      +6.74 pts
+    AC 3C      +6.75 pts
+    2D 3C      +8.96 pts
+```
+
+I don't understand how this is a blunder by ~1 point. Is the expectation that the opponent has a lot of jacks in his hand?
+```
+--- play, seed 455700084 ---
+
+...
+
+hand 7 from pone 67 - dealer 81, dealt by you
+  cut 8C; pone kept AD QD TH 4C, dealer kept 9S 6D 9C JC, crib 6C KS 2C 4S
+  scored: pone +1 go, dealer +1 last card, pone +4 pone's show, dealer +7 dealer's show
+  board now the bot 72, you 89
+  you:
+    lay: blunder -- +1.18 pts; best was 9C, you JC   [EV model; +/- 0.1277]
+        you were dealer, you 81 - them 67 at the deal; cut 8C; holding 9C JC; play so far: them 4C you 9S them AD you 6D them TH (count 0)
+lay: blunder -- +1.18 pts; best was 9C, you JC   [EV model; +/- 0.1277]
+      you were dealer, you 81 - them 67 at the deal; cut 8C; holding 9C JC; play so far: them 4C you 9S them AD you 6D them TH (count 0)
+  gold is what you played, green what the model would have
+    9C         +0.00 pts  <- the model
+    JC         +1.18 pts  <- you
+```
+
+Why is this a blunder? Playing the ten here has no chance of the opponent getting a royal pair and it's also worth 2 points
+
+```
+--- play, seed 574579092 ---
+
+
+hand 6 from pone 54 - dealer 58, dealt by the bot
+  cut AD; pone kept TH JC AS 4S, dealer kept QC 6S 5D TS, crib 8C 9S 3C 3S
+  scored: pone +2 pair, pone +2 limit, dealer +1 last card, pone +10 pone's show, dealer +4 dealer's show, dealer +6 crib
+  board now you 68, the bot 69
+  you:
+    discard: mistake -- +0.04 pts; best was AS 8C, you 8C 9S   [EV model]
+        you were pone, you 54 - them 58 at the deal; dealt TH 9S 8C JC AS 4S
+    lay: blunder -- +1.59 pts; best was AS, you TH   [EV model; +/- 0.1872]
+        you were pone, you 54 - them 58 at the deal; cut AD; holding TH JC AS; play so far: you 4S them TS (count 14)
+lay: blunder -- +1.59 pts; best was AS, you TH   [EV model; +/- 0.1872]
+      you were pone, you 54 - them 58 at the deal; cut AD; holding TH JC AS; play so far: you 4S them TS (count 14)
+  gold is what you played, green what the model would have
+    AS         +0.00 pts  <- the model
+    TH         +1.59 pts  <- you
+    JC         +3.17 pts
+```
+
+
+Here are some logs where I was able to get a model gap of >5 points. This is way larger than expected
+
+```
+--- play, seed 1068536726 ---
+the bot threw two to the crib
+the bot lays 6♦ (count was 0)
+the bot lays 6♥ (count was 16)
+the bot lays 2♠ (count was 29)
+the bot lays 6♠ (count was 1)
+hand 1 from pone 0 - dealer 0, dealt by you
+  cut KC; pone kept 6S 6H 2S 6D, dealer kept KH 7H 2D AD, crib QD KS 9C TC
+  scored: pone +2 limit, dealer +1 last card, pone +6 pone's show, dealer +2 dealer's show, dealer +2 crib
+  board now the bot 8, you 5
+  you:
+    lay: blunder -- +1.11 pts; best was 2D, you 7H   [EV model; +/- 0.1094]
+        you were dealer, you 0 - them 0 at the deal; cut KC; holding 7H 2D AD; play so far: them 6D you KH them 6H (count 22)
+    lay: mistake -- +0.54 pts; best was 2D, you AD   [EV model; +/- 0.1049]
+        you were dealer, you 0 - them 0 at the deal; cut KC; holding 2D AD; play so far: them 6D you KH them 6H you 7H them 2S (count 0)
+lay: blunder -- +1.11 pts; best was 2D, you 7H   [EV model; +/- 0.1094]
+      you were dealer, you 0 - them 0 at the deal; cut KC; holding 7H 2D AD; play so far: them 6D you KH them 6H (count 22)
+  gold is what you played, green what the model would have
+    2D         +0.00 pts  <- the model
+    AD         +0.28 pts
+    7H         +1.11 pts  <- you
+lay: mistake -- +0.54 pts; best was 2D, you AD   [EV model; +/- 0.1049]
+      you were dealer, you 0 - them 0 at the deal; cut KC; holding 2D AD; play so far: them 6D you KH them 6H you 7H them 2S (count 0)
+  gold is what you played, green what the model would have
+    2D         +0.00 pts  <- the model
+    AD         +0.54 pts  <- you
+the bot threw two to the crib
+the bot lays 5♣ (count was 10)
+the bot lays K♣ (count was 20)
+you cannot play: go (count 30)
+the bot cannot play: go (count 30)
+the bot lays 8♣ (count was 10)
+the bot cannot play: go (count 23)
+the bot lays 9♣ (count was 0)
+hand 2 from pone 5 - dealer 8, dealt by the bot
+  cut 2C; pone kept QS 5H 5D QC, dealer kept 9C KC 8C 5C, crib 4C KH 3S 9D
+  scored: dealer +2 fifteen, pone +2 pair, dealer +1 go, pone +1 go, dealer +1 last card, pone +12 pone's show, dealer +9 dealer's show, dealer +7 crib
+  board now you 20, the bot 28
+the bot threw two to the crib
+the bot lays 4♠ (count was 0)
+the bot lays J♥ (count was 8)
+the bot lays 2♠ (count was 25)
+the bot cannot play: go (count 30)
+you cannot play: go (count 30)
+the bot lays 3♦ (count was 0)
+hand 3 from pone 28 - dealer 20, dealt by you
+  cut JD; pone kept 3D 2S 4S JH, dealer kept 3S 4H 7S 7H, crib 9C KD TD KH
+  scored: dealer +2 heels, dealer +2 pair, dealer +1 go, dealer +1 last card, pone +9 pone's show, dealer +2 dealer's show, dealer +5 crib
+  board now the bot 37, you 33
+the bot threw two to the crib
+the bot lays 3♦ (count was 3)
+the bot lays 6♣ (count was 9)
+the bot lays A♥ (count was 19)
+the bot lays 8♠ (count was 22)
+hand 4 from pone 33 - dealer 37, dealt by the bot
+  cut 4C; pone kept 4H 3C 3H 2H, dealer kept 6C 8S 3D AH, crib JD KH JH QH
+  scored: dealer +2 pair, pone +6 pair, dealer +2 fifteen, dealer +1 last card, pone +16 pone's show, dealer +4 dealer's show, dealer +8 crib
+  board now you 55, the bot 54
+the bot threw two to the crib
+the bot lays K♣ (count was 0)
+the bot lays 9♣ (count was 20)
+the bot lays A♦ (count was 30)
+the bot lays 5♥ (count was 4)
+hand 5 from pone 54 - dealer 55, dealt by you
+  cut QC; pone kept 5H AD 9C KC, dealer kept AH KD 4S 4D, crib 3S 8D 8H JH
+  scored: dealer +2 pair, pone +2 pair, pone +2 limit, dealer +1 last card, pone +6 pone's show, dealer +10 dealer's show, dealer +2 crib
+  board now the bot 64, you 70
+  you:
+    discard: mistake -- +0.02 pts; best was 8H KD, you 8H JH   [EV model]
+        you were dealer, you 55 - them 54 at the deal; dealt AH 8H KD 4S JH 4D
+    lay: mistake -- +0.46 pts; best was AH, you KD   [EV model; +/- 0.2123]
+        you were dealer, you 55 - them 54 at the deal; cut QC; holding AH KD 4S 4D; play so far: them KC (count 10)
+the bot threw two to the crib
+the bot lays 7♥ (count was 9)
+the bot cannot play: go (count 25)
+the bot lays 8♣ (count was 0)
+the bot lays 7♦ (count was 11)
+the bot lays J♠ (count was 18)
+hand 6 from pone 70 - dealer 64, dealt by the bot
+  cut QS; pone kept 3C 6H 9D 9C, dealer kept JS 8C 7D 7H, crib AC QH 3H 4D
+  scored: pone +2 limit, dealer +1 last card, pone +6 pone's show, dealer +7 dealer's show, dealer +6 crib
+  board now you 78, the bot 78
+the bot threw two to the crib
+the bot lays J♠ (count was 0)
+the bot lays 5♦ (count was 15)
+the bot cannot play: go (count 30)
+you cannot play: go (count 30)
+the bot lays 7♣ (count was 0)
+the bot lays 6♠ (count was 9)
+hand 7 from pone 78 - dealer 78, dealt by you
+  cut AD; pone kept 5D JS 6S 7C, dealer kept TH 5C 3S 2H, crib AH TS 7S 9C
+  scored: dealer +2 fifteen, pone +2 pair, dealer +1 go, pone +2 fifteen, dealer +1 last card, pone +5 pone's show, dealer +7 dealer's show, dealer +2 crib
+  board now the bot 87, you 91
+  you:
+    discard: mistake -- +0.37 pts; best was 2H 3S, you 7S 9C   [EV model]
+        you were dealer, you 78 - them 78 at the deal; dealt 7S TH 5C 3S 9C 2H
+    lay: mistake -- +0.40 pts; best was 3S, you 2H   [EV model; +/- 0.1236]
+        you were dealer, you 78 - them 78 at the deal; cut AD; holding 3S 2H; play so far: them JS you 5C them 5D you TH | them 7C (count 7)
+discard: mistake -- +0.37 pts; best was 2H 3S, you 7S 9C   [EV model]
+      you were dealer, you 78 - them 78 at the deal; dealt 7S TH 5C 3S 9C 2H
+  gold is what you played, green what the model would have
+    2H 3S      +0.00 pts  <- the model
+    7S 9C      +0.37 pts  <- you
+    5C 7S      +0.72 pts
+    9C TH      +1.36 pts
+    2H 9C      +1.62 pts
+    5C 9C      +1.62 pts
+    5C TH      +1.64 pts
+    2H TH      +3.09 pts
+    2H 7S      +3.17 pts
+    3S 7S      +3.40 pts
+    3S 9C      +3.56 pts
+    3S 5C      +3.85 pts
+    7S TH      +4.30 pts
+    2H 5C      +4.41 pts
+    3S TH      +4.78 pts
+lay: mistake -- +0.40 pts; best was 3S, you 2H   [EV model; +/- 0.1236]
+      you were dealer, you 78 - them 78 at the deal; cut AD; holding 3S 2H; play so far: them JS you 5C them 5D you TH | them 7C (count 7)
+  gold is what you played, green what the model would have
+    3S         +0.00 pts  <- the model
+    2H         +0.40 pts  <- you
+the bot threw two to the crib
+the bot lays 9♠ (count was 10)
+the bot cannot play: go (count 29)
+you cannot play: go (count 29)
+the bot lays 3♥ (count was 0)
+the bot lays 3♣ (count was 13)
+the bot lays K♦ (count was 21)
+hand 8 from pone 91 - dealer 87, dealt by the bot
+  cut 4D; pone kept TC QH 5D JC, dealer kept 3C 9S KD 3H, crib 6C KS 8H 8S
+  scored: pone +1 go, dealer +2 limit, pone +9 pone's show, dealer +4 dealer's show, dealer +2 crib
+  board now you 101, the bot 95
+  you:
+    lay: model gap -- your TC beat the model's 5D by 0.13 pts; not counted against you   [EV model; +/- 0.0477; rechecked over 3000 fresh worlds]
+        you were pone, you 91 - them 87 at the deal; cut 4D; holding TC 5D JC; play so far: you QH them 9S (count 19)
+the bot threw two to the crib
+the bot lays A♠ (count was 0)
+the bot lays A♥ (count was 11)
+the bot lays 2♦ (count was 16)
+the bot lays 3♦ (count was 24)
+you cannot play: go (count 27)
+hand 9 from pone 95 - dealer 101, dealt by you
+  cut 4D; pone kept 3D AH AS 2D, dealer kept TD JS 4H 6H, crib 5D 9C KD KS
+  scored: pone +1 go, dealer +1 last card, pone +10 pone's show, dealer +2 dealer's show, dealer +6 crib
+  board now the bot 106, you 110
+  you:
+    discard: blunder -- +1.28 pts; best was TD JS, you KD KS   [EV model]
+        you were dealer, you 101 - them 95 at the deal; dealt KS KD TD JS 4H 6H
+the bot threw two to the crib
+the bot lays 7♦ (count was 8)
+the bot lays 8♦ (count was 21)
+you cannot play: go (count 29)
+the bot cannot play: go (count 29)
+the bot lays 7♠ (count was 7)
+the bot lays 6♦ (count was 24)
+hand 10 from pone 110 - dealer 106, dealt by the bot
+  cut 5H; pone kept 7C QH 6H 8H, dealer kept 7S 8D 6D 7D, crib 3C KD 3H 5D
+  scored: dealer +2 fifteen, pone +3 run, dealer +3 run, dealer +1 go, dealer +2 pair, dealer +1 last card, pone +8 pone's show
+  the hand ended there: what followed was never counted
+  board now you 121, the bot 115
+  you:
+    discard: mistake -- +0.10 pts; best was QH KD, you 3C KD   [EV model]
+        you were pone, you 110 - them 106 at the deal; dealt 7C QH KD 3C 6H 8H
+    lay: model gap -- your 6H beat the model's 7C by 5.26 pts; not counted against you   [EV model; +/- 0.1307; rechecked over 3000 fresh worlds]
+        you were pone, you 110 - them 106 at the deal; cut 5H; holding 7C QH 6H; play so far: you 8H them 7D (count 15)
+    lay: mistake -- +0.66 pts; best was QH, you 7C   [EV model; +/- 0.1889]
+        you were pone, you 110 - them 106 at the deal; cut 5H; holding 7C QH; play so far: you 8H them 7D you 6H them 8D (count 0)
+lay: model gap -- your 6H beat the model's 7C by 5.26 pts; not counted against you   [EV model; +/- 0.1307; rechecked over 3000 fresh worlds]
+      you were pone, you 110 - them 106 at the deal; cut 5H; holding 7C QH 6H; play so far: you 8H them 7D (count 15)
+  gold is what you played, green what the model would have
+    6H         -5.26 pts  <- you
+    7C         +0.00 pts  <- the model
+    QH         +4.23 pts
+you won 121-115 in 10 hand(s)
+points, where the EV model answers: +5.18 pts given up in all (+0.52 a hand), 16 inaccuracies in 38 decision(s)
+  blunders: 2, +2.39 pts
+  mistakes: 7, +2.55 pts
+  inside the band: 3, +0.23 pts
+  lays within noise of the model's own card, reading better (not counted): 2, -0.06 pts
+  model gaps, your lay beating the model's card on a recheck (not counted): 2, -5.40 pts
+  by decision: discards +1.77 pts over 10, lays +3.41 pts over 28
+  discard: blunder -- +1.28 pts; best was TD JS, you KD KS   [EV model]
+      you were dealer, you 101 - them 95 at the deal; dealt KS KD TD JS 4H 6H
+  lay: blunder -- +1.11 pts; best was 2D, you 7H   [EV model; +/- 0.1094]
+      you were dealer, you 0 - them 0 at the deal; cut KC; holding 7H 2D AD; play so far: them 6D you KH them 6H (count 22)
+  lay: mistake -- +0.66 pts; best was QH, you 7C   [EV model; +/- 0.1889]
+      you were pone, you 110 - them 106 at the deal; cut 5H; holding 7C QH; play so far: you 8H them 7D you 6H them 8D (count 0)
+  lay: mistake -- +0.54 pts; best was 2D, you AD   [EV model; +/- 0.1049]
+      you were dealer, you 0 - them 0 at the deal; cut KC; holding 2D AD; play so far: them 6D you KH them 6H you 7H them 2S (count 0)
+  lay: mistake -- +0.46 pts; best was AH, you KD   [EV model; +/- 0.2123]
+      you were dealer, you 55 - them 54 at the deal; cut QC; holding AH KD 4S 4D; play so far: them KC (count 10)
+recorded as game 21 in profile michael
+profile michael: 21 game(s), 9-12 won-lost, 194 hands
+  dealing first 6-6; not dealing first 3-6
+```
