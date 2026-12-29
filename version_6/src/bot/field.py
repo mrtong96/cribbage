@@ -26,6 +26,7 @@ import re
 from dataclasses import dataclass
 
 from version_6.src.bot.serving import SHARP
+from version_6.src.bot.resolving import Resolving
 from version_6.src.bot.solved import Boarded, Solved
 from version_6.src.model import fitted, solver
 
@@ -150,7 +151,8 @@ def open_field(model_path, size, into=None, prefix: str = None, cache: int = CAC
     answers everywhere and a band only refines it.
     """
     was = fitted.load(str(model_path), size)
-    blind = Solved(was, layout=solver.Layout(size, was.plies), name=was.name)
+    #: the EV model plays the safe re-solve where its head is untrained (`bot/resolving.py`)
+    blind = Resolving(was, layout=solver.Layout(size, was.plies), name=was.name)
     paths, table = {}, None
     if into is not None and pathlib.Path(into).is_dir():
         paths = finals(into, prefix)

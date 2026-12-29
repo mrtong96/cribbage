@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from version_6.src.game import view
 from version_6.src.game.view import Player, Seat, slot_of
-from version_6.src.trainer.review import HORIZON, UNTRAINED
+from version_6.src.trainer.review import HORIZON
 
 #: what the two seats are called on screen when a person plays; a served model's class name is not
 #: a thing to show a person
@@ -99,9 +99,9 @@ def describe(review, size, indent: str = '      ') -> str:
         verdict = ('the rollouts agree with your card' if review.severity != 'unreliable' else
                    f'the rollouts read {show_action(rolled.action, size)} best, '
                    f'{review.behind_rollouts():+.2f} over your {show_action(review.chosen, size)}')
-        head = (f'{review.kind}: unreliable -- {verdict}; not counted: the model\'s own reach for '
-                f'your hand here is {review.reach:.0e}, under {UNTRAINED:.0e}, so its '
-                f'{show_action(review.best, size)} is untrained')
+        head = (f'{review.kind}: unreliable -- {verdict}; not counted: the model\'s own play '
+                f'almost never reaches this spot, so its {show_action(review.best, size)} is '
+                'untrained')
     elif review.took_best:
         head = f'{review.kind}: took the best line'
     elif review.gap:
@@ -120,7 +120,7 @@ def describe(review, size, indent: str = '      ') -> str:
                 f'{show_action(review.best, size)}, you {show_action(review.chosen, size)}')
     tail = [where(review)]
     if review.confidence == 'low confidence':
-        tail.append(f'low confidence: own reach {review.reach:.0e}')
+        tail.append('low confidence: seldom reached by the model\'s own play')
     if review.epsilon:
         tail.append(f'bar {review.epsilon:.5f} {review.unit}')
     if cost.error:

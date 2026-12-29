@@ -1,0 +1,20 @@
+C against Solved on the lattice: 14 chunks x 3,000 hands a seating each, on 7 workers
+  C chunk 700005: share 0.50037; re-solved 448, deck tails 0, in 426 of 6000 hands   1371s
+  C chunk 700003: share 0.50098; re-solved 483, deck tails 0, in 462 of 6000 hands   1374s
+  C chunk 700006: share 0.50120; re-solved 498, deck tails 0, in 477 of 6000 hands   1377s
+  C chunk 700001: share 0.50079; re-solved 461, deck tails 0, in 448 of 6000 hands   1381s
+  C chunk 700002: share 0.49998; re-solved 513, deck tails 0, in 486 of 6000 hands   1383s
+  C chunk 700000: share 0.50038; re-solved 522, deck tails 0, in 494 of 6000 hands   1390s
+  C chunk 700004: share 0.50105; re-solved 513, deck tails 0, in 491 of 6000 hands   1394s
+  C chunk 700010: share 0.50054; re-solved 456, deck tails 0, in 434 of 6000 hands   1365s
+  C chunk 700009: share 0.50080; re-solved 482, deck tails 0, in 464 of 6000 hands   1370s
+  C chunk 700008: share 0.50004; re-solved 461, deck tails 0, in 442 of 6000 hands   1382s
+  C chunk 700011: share 0.49983; re-solved 478, deck tails 0, in 455 of 6000 hands   1376s
+  C chunk 700007: share 0.50130; re-solved 521, deck tails 0, in 502 of 6000 hands   1391s
+  C chunk 700012: share 0.49996; re-solved 490, deck tails 0, in 460 of 6000 hands   1374s
+  C chunk 700013: share 0.50018; re-solved 481, deck tails 0, in 457 of 6000 hands   1386s
+
+C ({'posterior': True, 'tail_deck': False, 'leaf_belief': True}): takes 0.50053 +/- 0.00013 at nil-nil over both deals (+4.00 sigma), +0.37 +/- 0.09 rating points
+  re-solved 6,807 window decisions and played 0 tail decisions on the deck belief, in 6,498 of 84,000 hands (7.7%); 0.52s a hand it acted on
+
+46.7 min

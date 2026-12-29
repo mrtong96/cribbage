@@ -20,6 +20,7 @@ import pytest
 from version_6.src.bot.serving import Mixture, pone_side
 from version_6.src.bot.solved import DECK, REACH, TAIL, Solved
 from version_6.src.model import alternate, belief, discard, fitted, solver
+from version_6.src.model.window import PLIES
 from version_6.src.jit.cards import rank_of
 from version_6.src.ladder import pairs
 from version_6.src.rules import deck
@@ -369,17 +370,17 @@ def test_two_bots_over_one_enumeration_share_the_layout(model):
     assert (one.name, two.name) == ('ev-test', 'other'), 'the artifact names it unless told'
 
 
-def test_the_line_is_the_keep_s_prior_times_the_head_s_chance_of_each_own_lay(model, bot):
+def test_own_reach_is_the_keep_s_prior_times_the_head_s_chance_of_each_own_lay(model, bot):
     """
-    `Solved.line`: the model's own reach for the holding -- the head's weight there. It starts at
-    the keep's prior, takes the head's chance of each lay the seat made inside the window, never
-    rises, and stands still past the window, where the tail's lays add no factor.
+    `Solved.own`: the model's own reach for the holding. It starts at the keep's prior, takes the
+    head's chance of each lay the seat made inside the window, never rises, and stands still past
+    the window, where the tail's lays add no factor.
     """
     from version_6.src.jit import indexing
     trail = []
     for at, state in played(CRAMPED, bot, many=8, seed=21):
         mine = slot_of(state.seat)
-        reach = bot.line(state)
+        reach = bot.own(state)
         if not any(slot == mine for slot, _, _ in state.public):
             prior = np.asarray(model.tables[mine].keeps, dtype=np.float64)
             want = prior[indexing.index_of(CRAMPED, indexing.PEGGING, state.kept)] / prior.sum()
@@ -391,3 +392,48 @@ def test_the_line_is_the_keep_s_prior_times_the_head_s_chance_of_each_own_lay(mo
         reaches = [reach for reach, _ in mine]
         assert all(b <= a + 1e-15 for a, b in zip(reaches, reaches[1:])), 'it never rises'
         assert len({reach for reach, tail in mine if tail}) <= 1, 'past the window it stands still'
+
+
+def test_the_line_is_both_seats_reach_and_only_falls(model, bot):
+    """
+    `Solved.line`: own reach times the chance the opponent, playing this model, made the lays it
+    made inside the window -- the opponent's factor is one before it has laid anything, and the
+    product never rises through a hand, for either seat, and stands still past the window.
+    """
+    trail = []
+    for at, state in played(CRAMPED, bot, many=8, seed=21):
+        mine = slot_of(state.seat)
+        theirs = sum(bot._mass(state, PLIES if len(state.public) >= PLIES else None).values())
+        assert bot.line(state) == pytest.approx(bot.own(state) * theirs)
+        if not any(slot != mine for slot, _, _ in state.public):
+            assert theirs == pytest.approx(1.0), 'before the opponent lays, its factor is one'
+        trail.append((tuple(state.kept), mine, bot.line(state),
+                      len(state.held) + state.opponent_cards <= TAIL))
+    for keep in {(kept, mine) for kept, mine, _, _ in trail}:
+        mine = [(reach, tail) for kept, seat, reach, tail in trail if (kept, seat) == keep]
+        reaches = [reach for reach, _ in mine]
+        assert all(b <= a * (1 + 1e-9) + 1e-18 for a, b in zip(reaches, reaches[1:])), \
+            'it never rises'
+        assert len({round(reach, 15) for reach, tail in mine if tail}) <= 1, \
+            'past the window it stands still'
+
+
+def test_the_floors_a_record_shows_are_the_ones_the_rules_proved(bot):
+    """
+    `solved._floor_through`, which `line` reads past the window: the gos a record's lays show are
+    exactly the floors `jit/play` raised. A go is shown by the lay after it, so the floors before
+    lay `k` are what the first `k + 1` lays prove.
+    """
+    from version_6.src.bot.solved import _floor_through
+    hands, checked = [], 0
+    for at, state in played(CRAMPED, bot, many=40, seed=5):
+        if at == 0:
+            hands.append([])
+        hands[-1].append(state)
+    for states in hands:
+        for now, after in zip(states, states[1:]):
+            for slot in (0, 1):
+                got = _floor_through(CRAMPED, after.public, slot, len(after.public))
+                assert got == now.floors[slot], (after.public, slot)
+                checked += got > 0
+    assert checked > 0, 'some go was proved and read back'

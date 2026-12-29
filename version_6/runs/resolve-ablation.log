@@ -1,0 +1,26 @@
+A and B against Solved on the lattice: 16 chunks x 3,000 hands a seating each, on 7 workers
+  B chunk 700000: share 0.49668; re-solved 0, deck tails 1225, in 1197 of 6000 hands   1337s
+  B chunk 700001: share 0.49676; re-solved 0, deck tails 1119, in 1093 of 6000 hands   1338s
+  B chunk 700002: share 0.49665; re-solved 0, deck tails 1187, in 1165 of 6000 hands   1340s
+  A chunk 700003: share 0.50085; re-solved 480, deck tails 0, in 462 of 6000 hands   1481s
+  A chunk 700001: share 0.50030; re-solved 463, deck tails 0, in 448 of 6000 hands   1487s
+  A chunk 700002: share 0.49970; re-solved 513, deck tails 0, in 486 of 6000 hands   1494s
+  A chunk 700000: share 0.50054; re-solved 523, deck tails 0, in 494 of 6000 hands   1496s
+  B chunk 700003: share 0.49708; re-solved 0, deck tails 1125, in 1100 of 6000 hands   1234s
+  B chunk 700004: share 0.49669; re-solved 0, deck tails 1169, in 1141 of 6000 hands   1235s
+  B chunk 700005: share 0.49717; re-solved 0, deck tails 1123, in 1099 of 6000 hands   1233s
+  B chunk 700006: share 0.49763; re-solved 0, deck tails 1158, in 1136 of 6000 hands   1233s
+  A chunk 700004: share 0.50103; re-solved 513, deck tails 0, in 491 of 6000 hands   1392s
+  A chunk 700005: share 0.50032; re-solved 449, deck tails 0, in 426 of 6000 hands   1372s
+  A chunk 700006: share 0.50040; re-solved 498, deck tails 0, in 477 of 6000 hands   1381s
+  B chunk 700007: share 0.49769; re-solved 0, deck tails 1213, in 1185 of 6000 hands   1237s
+  B chunk 700008: share 0.49618; re-solved 0, deck tails 1148, in 1114 of 6000 hands   1234s
+  A chunk 700007: share 0.50080; re-solved 524, deck tails 0, in 502 of 6000 hands   1393s
+  B chunk 700009: share 0.49531; re-solved 0, deck tails 1143, in 1113 of 6000 hands   1236s
+  A chunk 700008: share 0.50060; re-solved 464, deck tails 0, in 442 of 6000 hands   1386s
+  A chunk 700009: share 0.50072; re-solved 482, deck tails 0, in 464 of 6000 hands   1377s
+  A chunk 700010: share 0.50086; re-solved 459, deck tails 0, in 434 of 6000 hands   1369s
+  B chunk 700010: share 0.49670; re-solved 0, deck tails 1171, in 1152 of 6000 hands   1236s
+  B chunk 700011: share 0.49769; re-solved 0, deck tails 1172, in 1150 of 6000 hands   1236s
+/Users/mtong/miniconda3/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

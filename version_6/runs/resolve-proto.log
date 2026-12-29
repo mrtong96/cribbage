@@ -1,0 +1,46 @@
+loaded   12s
+2 laid, line 4.3e-08: 3094 nodes, 4,640,383 cells, 2825 leaves; leaves 8.25s, 35.1 ms/iter; gap blueprint 1.022 -> 0.054/0.028/0.084/0.046; own hand gains -0.07341240439891861   36s
+4 laid, line 2.7e-10: 14 nodes, 23,660 cells, 13 leaves; leaves 0.04s, 0.1 ms/iter; gap blueprint 0.281 -> 0.011/0.006/0.019/0.010; own hand gains 0.11229302934771757   36s
+3 laid, line 3.8e-07: 263 nodes, 339,017 cells, 241 leaves; leaves 0.70s, 2.6 ms/iter; gap blueprint 0.476 -> 0.030/0.015/0.042/0.026; own hand gains -0.3034608065990585   38s
+2 laid, line 2.4e-06: 4480 nodes, 3,872,246 cells, 4015 leaves; leaves 9.04s, 43.5 ms/iter; gap blueprint 0.953 -> 0.045/0.023/0.081/0.045; own hand gains -0.03470713106327539   65s
+4 laid, line 4.4e-09: 14 nodes, 17,316 cells, 13 leaves; leaves 0.03s, 0.1 ms/iter; gap blueprint 0.027 -> 0.012/0.006/0.022/0.011; own hand gains -0.00025719366748067074   65s
+2 laid, line 2.9e-04: 3796 nodes, 4,650,026 cells, 3397 leaves; leaves 8.93s, 40.6 ms/iter; gap blueprint 0.451 -> 0.053/0.027/0.078/0.043; own hand gains -0.02703843294331343   91s
+4 laid, line 1.1e-05: 34 nodes, 21,168 cells, 31 leaves; leaves 0.09s, 0.3 ms/iter; gap blueprint 0.002 -> 0.011/0.006/0.003/0.001; own hand gains 0.0009055279083448331   91s
+3 laid, line 2.0e-05: 433 nodes, 238,273 cells, 385 leaves; leaves 0.85s, 3.9 ms/iter; gap blueprint 0.163 -> 0.012/0.006/0.029/0.020; own hand gains -0.0004902658867114162   94s
+3 laid, line 6.2e-06: 613 nodes, 264,825 cells, 547 leaves; leaves 1.23s, 5.0 ms/iter; gap blueprint 0.187 -> 0.012/0.006/0.037/0.020; own hand gains -0.5839565983203276   97s
+2 laid, line 3.2e-06: 3796 nodes, 4,650,026 cells, 3397 leaves; leaves 8.93s, 40.5 ms/iter; gap blueprint 1.416 -> 0.059/0.030/0.084/0.046; own hand gains 0.14775357254418325   123s
+4 laid, line 3.1e-08: 14 nodes, 3,600 cells, 13 leaves; leaves 0.03s, 0.1 ms/iter; gap blueprint 0.120 -> 0.002/0.001/0.146/0.076; own hand gains 0.030693258148875233   123s
+2 laid, line 1.7e-04: 3796 nodes, 4,650,026 cells, 3397 leaves; leaves 8.93s, 40.5 ms/iter; gap blueprint 0.863 -> 0.046/0.023/0.082/0.042; own hand gains -1.182242577984119   149s
+4 laid, line 1.1e-05: 14 nodes, 23,660 cells, 13 leaves; leaves 0.03s, 0.1 ms/iter; gap blueprint 0.054 -> 0.001/0.000/0.121/0.061; own hand gains -0.06423978493746851   149s
+2 laid, line 4.0e-05: 5218 nodes, 4,093,586 cells, 4645 leaves; leaves 11.05s, 50.3 ms/iter; gap blueprint 0.397 -> 0.041/0.021/0.086/0.049; own hand gains -0.29365593114403143   181s
+2 laid, line 1.9e-05: 4480 nodes, 3,872,246 cells, 4015 leaves; leaves 9.04s, 43.9 ms/iter; gap blueprint 1.003 -> 0.044/0.022/0.065/0.034; own hand gains -0.32981626073825865   208s
+4 laid, line 6.3e-06: 14 nodes, 23,660 cells, 13 leaves; leaves 0.03s, 0.1 ms/iter; gap blueprint 0.361 -> 0.005/0.002/0.062/0.032; own hand gains 0.40383260678665944   208s
+2 laid, line 2.7e-05: 5112 nodes, 4,333,110 cells, 4567 leaves; leaves 11.21s, 49.7 ms/iter; gap blueprint 0.740 -> 0.040/0.020/0.115/0.063; own hand gains -0.19426725588940963   240s
+4 laid, line 2.5e-06: 28 nodes, 21,483 cells, 25 leaves; leaves 0.06s, 0.3 ms/iter; gap blueprint 0.149 -> 0.004/0.002/0.043/0.037; own hand gains -0.0008601869496418502   240s
+2 laid, line 1.8e-05: 4678 nodes, 3,797,652 cells, 4175 leaves; leaves 9.42s, 45.9 ms/iter; gap blueprint 0.845 -> 0.037/0.019/0.092/0.051; own hand gains -0.25387750339931037   269s
+3 laid, line 1.5e-05: 183 nodes, 154,638 cells, 169 leaves; leaves 0.39s, 1.7 ms/iter; gap blueprint 0.508 -> 0.023/0.012/0.026/0.014; own hand gains -0.5871278600467196   271s
+3 laid, line 1.9e-05: 263 nodes, 339,017 cells, 241 leaves; leaves 0.70s, 2.6 ms/iter; gap blueprint 0.306 -> 0.023/0.012/0.024/0.013; own hand gains 1.2568683197966894   273s
+4 laid, line 3.3e-08: 24 nodes, 2,240 cells, 22 leaves; leaves 0.06s, 0.2 ms/iter; gap blueprint 0.001 -> 0.010/0.005/0.002/0.001; own hand gains 0.0   273s
+2 laid, line 4.3e-06: 3724 nodes, 4,699,610 cells, 3325 leaves; leaves 8.85s, 40.2 ms/iter; gap blueprint 1.065 -> 0.054/0.027/0.077/0.040; own hand gains -0.1820782428990665   298s
+4 laid, line 2.7e-08: 32 nodes, 21,045 cells, 29 leaves; leaves 0.08s, 0.3 ms/iter; gap blueprint 0.016 -> 0.020/0.010/0.005/0.002; own hand gains 0.004136497627468927   299s
+3 laid, line 2.3e-06: 303 nodes, 361,177 cells, 265 leaves; leaves 0.66s, 3.2 ms/iter; gap blueprint 0.302 -> 0.018/0.009/0.072/0.041; own hand gains -0.03258008755700281   301s
+2 laid, line 8.6e-05: 4678 nodes, 3,797,652 cells, 4175 leaves; leaves 9.42s, 45.7 ms/iter; gap blueprint 0.640 -> 0.025/0.013/0.125/0.065; own hand gains 0.2381963008688428   329s
+4 laid, line 3.1e-06: 14 nodes, 12,342 cells, 13 leaves; leaves 0.03s, 0.1 ms/iter; gap blueprint 0.308 -> 0.007/0.004/0.096/0.050; own hand gains 0.000708122775821135   329s
+4 laid, line 1.1e-06: 14 nodes, 16,900 cells, 13 leaves; leaves 0.03s, 0.2 ms/iter; gap blueprint 0.090 -> 0.004/0.002/0.001/0.000; own hand gains 0.14237970711297077   330s
+3 laid, line 1.2e-07: 305 nodes, 348,670 cells, 269 leaves; leaves 0.68s, 3.2 ms/iter; gap blueprint 0.390 -> 0.022/0.011/0.037/0.019; own hand gains -0.3146764702988767   332s
+2 laid, line 1.5e-04: 4480 nodes, 3,872,246 cells, 4015 leaves; leaves 9.00s, 43.8 ms/iter; gap blueprint 0.529 -> 0.058/0.029/0.068/0.037; own hand gains -0.09450446064854168   359s
+4 laid, line 1.1e-05: 14 nodes, 2,156 cells, 13 leaves; leaves 0.03s, 0.1 ms/iter; gap blueprint 0.401 -> 0.008/0.004/0.002/0.001; own hand gains 0.00021455144796167502   359s
+2 laid, line 1.7e-04: 5112 nodes, 4,333,110 cells, 4567 leaves; leaves 11.20s, 49.4 ms/iter; gap blueprint 0.521 -> 0.044/0.022/0.099/0.055; own hand gains -0.21084580463332614   391s
+4 laid, line 8.2e-06: 28 nodes, 21,483 cells, 25 leaves; leaves 0.07s, 0.3 ms/iter; gap blueprint 0.032 -> 0.004/0.002/0.058/0.036; own hand gains -0.00038593120384655677   391s
+3 laid, line 3.2e-05: 183 nodes, 348,985 cells, 169 leaves; leaves 0.46s, 2.0 ms/iter; gap blueprint 0.405 -> 0.046/0.023/0.035/0.020; own hand gains -0.18376831718362385   393s
+2 laid, line 5.0e-06: 5194 nodes, 4,211,522 cells, 4631 leaves; leaves 11.18s, 50.0 ms/iter; gap blueprint 0.592 -> 0.044/0.023/0.109/0.058; own hand gains -0.29580659087238365   425s
+3 laid, line 7.1e-07: 366 nodes, 19,690 cells, 329 leaves; leaves 0.71s, 2.6 ms/iter; gap blueprint 0.291 -> 0.014/0.007/0.003/0.002; own hand gains 0.0   426s
+3 laid, line 4.7e-05: 299 nodes, 333,005 cells, 269 leaves; leaves 0.73s, 3.0 ms/iter; gap blueprint 0.215 -> 0.017/0.009/0.028/0.020; own hand gains -0.3654691462167503   429s
+3 laid, line 6.1e-06: 305 nodes, 348,670 cells, 269 leaves; leaves 0.68s, 3.2 ms/iter; gap blueprint 0.346 -> 0.018/0.009/0.055/0.030; own hand gains -0.11962452891679365   431s
+2 laid, line 2.6e-05: 3610 nodes, 4,649,897 cells, 3241 leaves; leaves 8.77s, 38.9 ms/iter; gap blueprint 0.559 -> 0.052/0.027/0.079/0.042; own hand gains -0.28916244801027124   456s
+4 laid, line 1.5e-06: 14 nodes, 2,156 cells, 13 leaves; leaves 0.03s, 0.1 ms/iter; gap blueprint 0.014 -> 0.001/0.001/0.324/0.163; own hand gains 0.5004189960416403   456s
+
+by cards laid (medians):
+  2 laid, 15 positions: 4480 nodes, 4,333,110 cells; leaves 9.04s, 43.8 ms/iter; gap blueprint 0.740, re-solved 0.023 at 100, 0.046 at 400; own-hand gain -0.194
+  3 laid, 11 positions: 303 nodes, 339,017 cells; leaves 0.70s, 3.0 ms/iter; gap blueprint 0.306, re-solved 0.009 at 100, 0.020 at 400; own-hand gain -0.184
+  4 laid, 14 positions: 14 nodes, 19,180 cells; leaves 0.03s, 0.1 ms/iter; gap blueprint 0.072, re-solved 0.003 at 100, 0.021 at 400; own-hand gain +0.001

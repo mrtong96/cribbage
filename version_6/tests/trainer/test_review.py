@@ -219,23 +219,24 @@ def _lay(chosen, points, reach, error=0.0, reference=None):
                   Doubt.FALLBACK, reference=reference, reach=reach)
 
 
-def test_confidence_is_the_model_s_own_reach_in_three_tiers():
+def test_confidence_is_how_often_the_model_s_play_reaches_it_in_three_tiers():
     points = {1: 3.0, 2: 2.4}
     assert _lay(2, points, None).confidence == review.STANDARD, 'a discard, or no reach, is standard'
-    assert _lay(2, points, 1e-4).confidence == review.STANDARD
-    assert _lay(2, points, 9.9e-5).confidence == review.LOW_CONFIDENCE
-    assert _lay(2, points, 1e-5).confidence == review.LOW_CONFIDENCE
-    assert _lay(2, points, 9.9e-6).confidence == review.UNRELIABLE
+    assert _lay(2, points, 1e-6).confidence == review.STANDARD
+    assert _lay(2, points, 9.9e-7).confidence == review.LOW_CONFIDENCE
+    assert _lay(2, points, 1e-7).confidence == review.LOW_CONFIDENCE
+    assert _lay(2, points, 9.9e-8).confidence == review.UNRELIABLE
 
 
 def test_low_confidence_is_counted_and_said_and_unreliable_is_told_and_never_counted():
     from version_6.src.gui.phrasing import describe
     from version_6.src.rules.size import CRAMPED
     points = {1: 3.0, 2: 2.4}
-    low = _lay(2, points, 3e-5)
+    low = _lay(2, points, 3e-7)
     assert low.erred and low.severity == review.MISTAKE
-    assert 'low confidence: own reach 3e-05' in describe(low, CRAMPED)
-    lost = _lay(2, points, 6e-6)
+    assert 'low confidence: seldom reached' in describe(low, CRAMPED)
+    assert 'e-0' not in describe(low, CRAMPED), 'the tier is said, the number is not'
+    lost = _lay(2, points, 6e-8)
     assert not lost.erred and lost.severity == review.UNRELIABLE and lost.shown
     assert 'unreliable' in describe(lost, CRAMPED) and 'not counted' in describe(lost, CRAMPED)
     text = review.tally([low, lost])
@@ -248,9 +249,9 @@ def test_an_unreliable_review_measures_from_the_rollouts_best_not_the_untrained_
     four, queen = 13, 47
     priced = (Cost(four, math.nan, -0.74, 0.04), Cost(queen, math.nan, 0.0, 0.04))
     took_model = Review('lay', (82, 87), None, queen, review.ranked(priced, POINTS), POINTS,
-                        Doubt.FALLBACK, reference=queen, reach=6e-6)
+                        Doubt.FALLBACK, reference=queen, reach=6e-8)
     took_rollout = Review('lay', (82, 87), None, four, review.ranked(priced, POINTS), POINTS,
-                          Doubt.FALLBACK, reference=queen, reach=6e-6)
+                          Doubt.FALLBACK, reference=queen, reach=6e-8)
     assert took_model.severity == review.UNRELIABLE
     assert took_model.behind_rollouts() == pytest.approx(0.74)
     assert took_rollout.severity == review.BEST, 'agreeing with the rollouts is not a gap'

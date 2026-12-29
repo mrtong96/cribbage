@@ -92,8 +92,8 @@ class Advisor:
                 win = gate
         got = tuple(Cost(card, win[card][0] if win is not None else math.nan, points[card][0],
                          gate[card][1]) for card in points)
-        #: how well trained the answering head is along this hand: own reach only falls, and the
-        #: tail adds no factor, so a hand once unsettled stays so through its last lay
+        #: how well trained the answering head is along this hand: both seats' reach only falls,
+        #: and the tail adds no factor, so a hand once unsettled stays so through its last lay
         reach = rung.line(state)
         return Review('lay', board, state.seat, chosen, ranked(got, unit), unit,
                       Doubt.SAMPLED if standing.solved else Doubt.FALLBACK,

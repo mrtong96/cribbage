@@ -4720,6 +4720,81 @@ cribbage_io's discard table, one row per suit class (962,988 of them, `tools/exp
 with this bot to float32 rounding on every dealt hand. Training is untouched: the sweep still
 chooses on the dealt hand.
 
+**cribbage_io serves the head as data** (`tools/export_io.py head`). Only the 79,649 nodes where a
+seat acts are shipped -- a leaf answers nothing, so an edge into one is written as leaving -- with
+each node's support as one bit per holding class and each row's ranks, largest weight last and
+implied. The other weights are coded as `round(-ln w / 1.5e-4)` in 16 bits: logarithmic because the
+review's tiers read a reach's order of magnitude, and a relative error under 1e-4 down to the
+head's smallest weight (3.5e-4). 8.4 million weights pack to 3.7 MB, and the browser's replay of
+`window.locate` agrees with `Mounted.by_rank` on 3,900 lookups, off the main lines and across goes. Its
+rules engine is checked the same way: `export_io.py rules` plays 3,000 random hands through
+`rules.hand.Hand` as the driver does, and the TypeScript port matches every peg, go, show item and
+ending.
+The tail and the posterior follow (`export_io.py tail`): each seat's keep marginal and its
+six-to-keep table (30,000 nonzeros a seat, 216 kB) are all the opponent model needs beyond the
+head, and on 1,881 self-play decisions -- a quarter of lays random, a third near 121 -- the port
+matches `Solved.lays`, `_mass`, `own` and `line` to the head's weight code.
+The review is ported too (`export_io.py review`: 40 self-play lays priced over 1,000 worlds), and
+the port's costs agree within sampling (70 card costs at z = 0.01 +- 0.86). TypeScript prices a
+200-world lay in about 200 ms on one thread -- faster than this package's 0.94 s -- and scales
+linearly over workers, so the site needs no compiled core.
+**And the port plays as the model does** (`tools/duel_io.py`): the site's bot, run in Node over a
+pipe, against `Solved` on r16 over 2,000 paired games scores 0.5020 +/- 0.0037 (+0.54 sigma, 115-107
+in the 222 decisive pairs), and the port against itself exactly 0.5000.
+
+**Re-solving off the trained lines, prototyped** (`runs/resolve-proto.py`, `resolve-proto.json`).
+A CFR over a window node's subtree only -- the human's holding uniform over what the bot can see,
+the bot's the model's own posterior from the human's seat, leaves by the exact tail -- after a
+random card injected at ply one or two, 40 positions:
+
+| cards laid | subtree cells | leaves (s) | ms an iteration | blueprint's gap | re-solved, 100 iterations |
+|---|---|---|---|---|---|
+| 2 | 4.3 M | 9.0 | 44 | 0.740 | 0.023 |
+| 3 | 0.34 M | 0.70 | 3.0 | 0.306 | 0.009 |
+| 4 | 19 K | 0.03 | 0.1 | 0.072 | 0.003 |
+
+(gaps are the subgame's exploitability, both seats best-responding, in points, medians; times
+are this prototype's Python, not tuned). 100 iterations are enough; re-conditioning the leaves on
+the solved reach at 100 moved the subgame and the gap rose again by 400, so it is dropped. The
+blueprint's gap is read under the re-solve's ranges, which it was not trained for, so part of it is
+the ranges and not the training: the re-solve is gated on the tier for that reason. On the user's
+26 games no bot decision with fewer than three cards laid was off its trained lines (357 of 357
+standard); with three or more, 20 window decisions were low or unreliable, and 43 in the tail,
+where the fix is the deck belief rather than a solve.
+
+**Played against `Solved`, the belief decides the sign** (`runs/resolve-lattice.py`, the lattice
+over paired hands, 3,000 hands a seating a chunk; `resolve-lattice.log`, `resolve-ablation.log`).
+Gated on combined reach below 1e-6 with three or more cards laid, 100 iterations:
+
+| variant | chunks | acts in | share vs `Solved` | rating points |
+|---|---|---|---|---|
+| full: uniform range in the re-solve, deck tail | 14 | 19.7% | 0.49559 +/- 0.00028 | -3.07 +/- 0.20 |
+| A: re-solve on the posterior, no deck tail | 11 | 7.8% | 0.50056 +/- 0.00011 | +0.39 +/- 0.08 |
+| B: deck belief in the tail only | 12 | 19.0% | 0.49685 +/- 0.00020 | -2.19 +/- 0.14 |
+| C: A, ply-5 leaves on the blueprint's reach | 14 | 7.7% | 0.50053 +/- 0.00013 | +0.37 +/- 0.09 |
+
+(A and B stopped early by hand at 23 of 32 chunks; means of the chunk shares.) Low combined reach
+is mostly the bot's own rare holding, not the opponent leaving the model, so throwing away the
+posterior costs EV against an opponent who played the model: B loses outright, and the uniform range
+inside the re-solve costs about another 1.2 by subtraction. A is the design's intent -- an
+equilibrium opponent who happened onto an under-trained node -- and gains a little. Two gaps remain
+in A: its ply-5 leaves weigh the one-card guess flat (`value_leaves` with no reach) where the trainer
+and the bot's tail use the posterior, and its opponent range is conditioned on the bot's own cards,
+so it is unsafe subgame solving. The first gap is closed in C (`leaf_belief`): the blueprint is
+played forward from the re-solve's ranges and its reach weighs the one-card guess, at no cost (0.52 s
+a hand it acts on). C beats `Solved` at 4 sigma, but paired with A on the 11 deals both played it is
++0.08 +/- 0.08 rating points (8 of 11 ahead), so the flat leaf belief was costing little. Modelling
+the opponent as a blunderer, or testing against one, is out of scope: the solver assumes a
+near-optimal opponent.
+
+**C is ported to the site** (`cribbage_io/src/model/resolve.ts`), for the bot's play and for the
+review, which prices a qualifying lay off the re-solve's own values instead of playouts and labels
+it re-solved. It builds the subtree from the shipped head's nodes over full rank-multiset class
+spaces, skipping holdings no strategy brings to an ending. Against C on the same positions
+(`runs/resolve-parity.py`, 57 over 400 hands) every best-valued card agrees but two near-ties
+(gaps 0.000 and 0.007), with one value off by 0.11; in Node a re-solve takes a median 408 ms with
+three cards down and 24 ms with four, inside the 2 s budget.
+
 **Past 90 the EV model is shown and not counted** (`review.HORIZON`, `ENDGAME`). Where no board
 model answers, the review falls back to the EV model, which reads no board -- and a user's game
 showed what that costs near the end: dealer on 118 against a pone on 117 holding four to count
@@ -4785,6 +4860,30 @@ with your card" for the 4. **The tier rides the rest of the hand**: the reach on
 lays add no factor, and the last three lays are priced from beliefs and a continuation the window's
 lays set up, so a hand once unsettled stays unsettled through its last lay. Discards carry none and
 count as before, being priced exactly.
+
+**Superseded: the tier now reads both seats' reach** (`Solved.line` is `own` times the opponent's
+factor, the summed `_mass` of `reach`'s posterior; `review.CONFIDENT, UNTRAINED = 1e-6, 1e-7`). Own
+reach alone left a hole: after the opponent's blunder every decision still read standard, though
+the position is one the model's own play seldom reaches. The product is how often play reaches the
+decision -- exactly node-gaps' weight -- and it separates the trained from the untrained more
+cleanly than own reach did:
+
+| combined reach | decisions | play | mean gap | 90% | over 0.25 |
+|---|---|---|---|---|---|
+| above 1e-6 (standard) | 9.6% | 97.4% | 0.014 | 0.026 | 0.7% |
+| 1e-7 to 1e-6 (low confidence) | 10.3% | 2.2% | 0.057 | 0.132 | 5.9% |
+| below 1e-7 (unreliable) | 80.1% | 0.37% | 0.445 | 1.211 | 47.6% |
+| *own reach above 1e-4, the old standard* | 20.1% | 96.1% | 0.022 | 0.042 | 1.6% |
+
+Below 1e-8 the mean gap is 0.45-0.53. **Past the window the number is read as the window left
+it**: the opponent's later lays still rule keeps out, but that is the deal being revealed rather
+than the model's play, so the opponent's factor counts only the first five lays and the gos they
+showed (`_floor_through`, which reads a go off the record and agrees with `jit/play`'s floors). The
+user decides only by tier; the GUI says the tier and never the number. On the user's profile (26
+games, 617 decisions with a choice) the split barely moves -- 76.7% / 8.3% / 15.1% against own
+reach's 76.3% / 8.6% / 15.1% -- but 68 decisions (11%) change tier, both ways: 24 low to standard,
+20 standard to low, 12 unreliable to low, 10 low to unreliable, 2 standard to unreliable. In the
+model's own self-play (300 hands) 89.0% of decisions are standard, 9.2% low and 1.8% unreliable.
 
 **A reviewed lay shows what the model believed the bot held** (`rollout.posterior`,
 `Advisor.posterior`, `phrasing.show_posterior`; the window's review and the terminal's worst-five

@@ -45,7 +45,7 @@ BEST, INACCURACY, MISTAKE, BLUNDER = 'best', 'inaccuracy', 'mistake', 'blunder'
 GAP = 'model gap'
 #: a decision the EV model priced past `HORIZON`: told, never charged
 ENDGAME = 'endgame'
-#: a window decision at a holding the head is untrained for (`UNTRAINED`): told, never charged
+#: a decision the model's own play almost never reaches (`UNTRAINED`): told, never charged
 UNRELIABLE = 'unreliable'
 BLUNDER_AT = {POINTS: 1.0, WIN: 0.05}
 
@@ -57,11 +57,12 @@ BLUNDER_AT = {POINTS: 1.0, WIN: 0.05}
 #: race. The user's line, from where play starts to bend toward the board
 HORIZON = 90
 
-#: **how far the head can be trusted at a window decision**, by the model's own reach for the
-#: holding there (`Solved.line`): the average strategy's weight, and so its training. Measured over
-#: the whole window (`runs/node-gaps.py`): above `CONFIDENT` the mean local gap is about 0.02, from
-#: `UNTRAINED` to `CONFIDENT` 0.07, below `UNTRAINED` about half a point
-CONFIDENT, UNTRAINED = 1e-4, 1e-5
+#: **how far the head can be trusted at a decision**, by how often the model's own play reaches it
+#: (`Solved.line`: both seats' reach, this seat's holding and the opponent's lays). Measured over
+#: the whole window (`runs/node-gaps.py`): above `CONFIDENT` the mean local gap is 0.014 and that
+#: tier is 97.4% of play, from `UNTRAINED` to `CONFIDENT` 0.057, below `UNTRAINED` 0.45. Own reach
+#: alone, with cut-offs of 1e-4 and 1e-5, separated less cleanly (0.022 over 96.1% of play)
+CONFIDENT, UNTRAINED = 1e-6, 1e-7
 STANDARD, LOW_CONFIDENCE = 'standard', 'low confidence'
 
 #: worst first, for ranking and for tallies
@@ -144,8 +145,8 @@ class Review:
     #: `(cost, error, worlds)` where a lay first read cheaper than `reference` and was priced
     #: again over fresh worlds; the chosen card's `Cost` already carries the recheck's numbers
     recheck: tuple = None
-    #: the answering model's own reach for the chooser's holding (`Solved.line`), at every lay:
-    #: past the window it is where the window left it, since the tail's exact search still
+    #: how often the answering model's own play reaches this decision (`Solved.line`), at every
+    #: lay: past the window it is where the window left it, since the tail's exact search still
     #: reads the beliefs and continuation the window's lays set up. `None` at a discard
     reach: float = None
 
@@ -391,8 +392,8 @@ def tally(reviews, hands: int = None) -> str:
                               late, Review.given_up))
         untrained = [one for one in mine if one.severity == UNRELIABLE]
         if untrained:
-            lines.append(part(f'unreliable: the model\'s own reach under {UNTRAINED:.0e}, behind '
-                              'the rollouts\' best (not counted)', untrained,
+            lines.append(part('unreliable: off the model\'s trained lines, behind the rollouts\' '
+                              'best (not counted)', untrained,
                               Review.behind_rollouts))
         low = [one for one in errors if one.confidence == LOW_CONFIDENCE]
         if low:

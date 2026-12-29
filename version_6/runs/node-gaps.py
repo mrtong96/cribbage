@@ -14,6 +14,9 @@ re-solved against the profile's reach, settled again.
 Weighted two ways, because they answer different questions: by how often play reaches the decision
 (the mover's own reach times the opponent's), which is what a game meets; and unweighted over every
 decision play can reach at all, which is what a learner wandering off the line meets.
+
+That product is also what the review's confidence tiers read (`Solved.line`), and the tables by it
+are where `review.CONFIDENT` and `UNTRAINED` come from.
 """
 import os
 
@@ -110,6 +113,26 @@ def main():
             print(f'  own reach ({lo:.0e}, {hi:.0e}]: {pick.mean():6.1%} of decisions, '
                   f'{share:7.3%} of play; mean gap {gap[pick].mean():.4f}, '
                   f'90% {np.quantile(gap[pick], 0.9):.4f}, '
+                  f'over 0.25 {(gap[pick] > 0.25).mean():.1%}')
+
+    print('\nby how often play reaches it (own reach x the opponent\'s, `Solved.line`):')
+    edges = [0.0, 1e-10, 1e-9, 1e-8, 1e-7, 3e-7, 1e-6, 3e-6, 1e-5, 3e-5, 1e-4, 1e-3, 1.0]
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        pick = (weight > lo) & (weight <= hi)
+        if pick.any():
+            share = weight[pick].sum() / weight.sum()
+            print(f'  reached ({lo:.0e}, {hi:.0e}]: {pick.mean():6.1%} of decisions, '
+                  f'{share:7.3%} of play; mean gap {gap[pick].mean():.4f}, '
+                  f'90% {np.quantile(gap[pick], 0.9):.4f}, '
+                  f'over 0.25 {(gap[pick] > 0.25).mean():.1%}')
+
+    print('\nthe review\'s tiers (`review.CONFIDENT`, `UNTRAINED`), against own reach\'s old ones:')
+    for name, by, high, low in (('combined', weight, 1e-6, 1e-7), ('own reach', own, 1e-4, 1e-5)):
+        for tier, pick in (('standard', by >= high), ('low confidence', (by >= low) & (by < high)),
+                           ('unreliable', by < low)):
+            share = weight[pick].sum() / weight.sum()
+            print(f'  {name:<10}{tier:<16}{pick.mean():6.1%} of decisions, {share:7.3%} of play; '
+                  f'mean gap {gap[pick].mean():.4f}, 90% {np.quantile(gap[pick], 0.9):.4f}, '
                   f'over 0.25 {(gap[pick] > 0.25).mean():.1%}')
 
     print('\nby depth (cards already laid):')

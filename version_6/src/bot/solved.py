@@ -44,7 +44,7 @@ import numpy as np
 from version_6.src.bot.serving import SHARP, Bot, Mixture, pone_side
 from version_6.src.jit import indexing
 from version_6.src.jit.cards import rank_of
-from version_6.src.model import belief, decision, discard, fitted, ply6, removal
+from version_6.src.model import belief, decision, discard, fitted, ply6, removal, window
 from version_6.src.rules.seats import slot_of
 
 #: how many cards may remain for the ply-6 model to answer. Past three the opponent has choices of
@@ -182,22 +182,44 @@ class Solved(Bot):
         **And it falls back to the deck** where nothing survives, which is an opponent playing in
         a way the model gives no weight to. A human can, and the tail should still answer.
         """
+        mass = self._mass(state)
+        if not mass:
+            return belief.deck(state, state.opponent_cards)
+        seen = tuple(state.kept) + tuple(state.thrown) + (state.starter,)
+        return belief.of_ranks(state, mass, ('reach', tuple(state.public), state.seat,
+                                             state.opponent_floor, seen))
+
+    def _mass(self, state, upto: int = None) -> dict:
+        """
+        `reach`'s posterior before it is normalised: `{rest of a keep: prior x the head's chance
+        of every lay the opponent made}`. Its sum is the chance the opponent, playing this model,
+        made the lays it made -- which is the opponent's half of `line`.
+
+        `upto` reads the hand as it stood after its first `upto` lays: only those lays, and only
+        the gos they showed (`_floor_through`) -- not a go after the last of them, which the state's
+        own floors already hold. What the opponent laid later is put back among the cards this
+        seat cannot see.
+        """
         size, suits = state.size, state.size.suits
         theirs = 1 - slot_of(state.seat)
         seen = tuple(state.kept) + tuple(state.thrown) + (state.starter,)
         prior = self._prior(seen, theirs)
-        lays = [(at, rank, onto) for at, (slot, rank, onto) in enumerate(state.public)
+        floor = (state.opponent_floor if upto is None
+                 else _floor_through(size, state.public, theirs, upto))
+        upto = len(state.public) if upto is None else upto
+        lays = [(at, rank, onto) for at, (slot, rank, onto) in enumerate(state.public[:upto])
                 if slot == theirs]
-        floor = state.opponent_floor
+        later = [card for (slot, _, _), card in zip(state.public[upto:], state.gone[upto:])
+                 if slot == theirs]
         #: every keep at once, as rank counts: what is left once the laid ranks come out must be
         #: whole, the right size, clear of the floor, and dealable from what this seat cannot see
         rest = removal.counts(size, size.kept) - np.bincount(
             [rank for _, rank, _ in lays], minlength=size.ranks)
-        left = np.bincount([int(rank_of(card, suits)) for card in state.unseen()],
+        left = np.bincount([int(rank_of(card, suits)) for card in state.unseen() + tuple(later)],
                            minlength=size.ranks)
         low = np.array([size.value(rank) <= floor for rank in range(size.ranks)])
         alive = ((prior > 0.0) & (rest >= 0).all(axis=1)
-                 & (rest.sum(axis=1) == state.opponent_cards)
+                 & (rest.sum(axis=1) == size.kept - len(lays))
                  & (rest[:, low] == 0).all(axis=1) & (rest <= left).all(axis=1))
         ranks = np.arange(size.ranks)
         mass = {}
@@ -206,24 +228,40 @@ class Solved(Bot):
             weight = float(prior[at]) * self._chance(state.public, lays, held, theirs)
             if weight > 0.0:
                 mass[held] = mass.get(held, 0.0) + weight
-        if not mass:
-            return belief.deck(state, state.opponent_cards)
-        return belief.of_ranks(state, mass,
-                                ('reach', tuple(state.public), state.seat, floor, tuple(seen)))
+        return mass
 
     def line(self, state) -> float:
         """
-        **How likely this model was to be holding what this seat holds, here**: its own reach for
-        the holding, which is what the head's average strategy is weighted by and so how well
-        trained the head is at this decision (DESIGN.md §4.6b, `runs/node-gaps.py`).
+        **How often the model's own play reaches this decision**: the chance that two seats both
+        playing this model arrive here with this seat holding what it holds -- this seat's own
+        reach (`own`) times the opponent's (`_mass`, summed over every keep it could hold). It is
+        the decision's share of the model's play, so it is how well trained the head is here: the
+        head is one CFR solve, and a decision its own play seldom reaches is one the solve seldom
+        practised (DESIGN.md §4.6b, `runs/node-gaps.py`).
 
-        The keep's prior -- how often this seat's tables arrive at the play holding that rank
-        class -- times the head's probability of each lay this seat has made in the hand, from what
-        it held then. A lay past the window was the tail's and adds no factor, so past the window
-        this is where the window left it -- and a review carries that tier to the hand's last lay,
-        since the tail's exact search reads the beliefs the window's lays set up. Measured
-        over the whole window, a holding below 1e-5 is untrained (mean local gap about half a
-        point) and one above 1e-4 within a few hundredths.
+        **Both seats, because either can leave the trained lines**, and the audit separates by the
+        product more cleanly than by own reach: above 1e-6 the mean local gap is 0.014 over 97.4%
+        of play, where own reach's best tier (above 1e-4) is 0.022 over 96.1%; below 1e-8 it is
+        about half a point.
+
+        It only falls through a hand: every lay inside the window multiplies in the chance the
+        head gave it, and past the window it is read as the window left it -- the opponent's later
+        lays would still rule keeps out, but that is the deal being revealed, not the model's play,
+        and the tail is an exact search that no training sets. So a review carries the window's
+        tier to the hand's last lay. The opponent's factor is over what this
+        seat can see, so it is the same number whether or not the opponent's cards are known.
+        """
+        own = self.own(state)
+        if not own > 0.0:
+            return 0.0
+        upto = window.PLIES if len(state.public) >= window.PLIES else None
+        return own * sum(self._mass(state, upto).values())
+
+    def own(self, state) -> float:
+        """
+        This seat's own reach for its holding: the keep's prior -- how often this seat's tables
+        arrive at the play holding that rank class -- times the head's probability of each lay
+        this seat has made in the hand, from what it held then. `line`'s first factor.
         """
         size = self.got.size
         mine = slot_of(state.seat)
@@ -343,3 +381,32 @@ class Boarded(Bot):
     def lays(self, state) -> dict:
         """The same dispatch as `throws`, so one hand cannot be priced by two models."""
         return self.at(state).lays(state)
+
+
+def _floor_through(size, public, slot: int, upto: int) -> int:
+    """
+    The largest card value `slot` was proven not to hold by the gos the first `upto` lays showed.
+
+    Read off the record as `jit/play._close_if_over` makes a go: after a lay reaching `c` short of
+    the limit, the next lay going onto `c` by the same seat means the other passed, and one going
+    onto zero means the series reset because neither could answer -- every seat still holding cards
+    declined at `c`. A go after the `upto`-th lay is not shown until a later lay, so it is not read.
+    """
+    floor, laid = 0, [0, 0]
+    for at in range(upto - 1):
+        seat, rank, onto = public[at]
+        laid[seat] += 1
+        reached = onto + size.value(rank)
+        if reached >= size.limit:
+            continue
+        nxt, _, nxt_onto = public[at + 1]
+        if nxt_onto == reached and nxt == seat:
+            declined = (1 - seat,)
+        elif nxt_onto == 0:
+            declined = (1 - seat, seat)
+        else:
+            continue
+        room = size.limit - reached
+        if slot in declined and laid[slot] < size.kept and room < size.biggest:
+            floor = max(floor, room)
+    return floor

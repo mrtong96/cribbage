@@ -1,0 +1,20 @@
+# 2026-12-27 21:31:29 pid 91200: /Users/mtong/miniconda3/bin/python version_6/runs/resolve-proto.py 30
+# floor 3.0 GiB available, swap limit none over 6.02 GiB at start
+elapsed_s  procs  tree_gib  largest_gib  avail_gib  swap_gib
+        0      1      0.01         0.01      16.39      6.02
+       30      1      3.22         3.22      12.80      6.02
+       60      1      3.24         3.24      13.86      6.02
+       90      1      3.25         3.25      13.83      6.02
+      120      1      3.26         3.26      13.88      6.02
+      150      1      3.26         3.26      13.91      6.02
+      180      1      3.27         3.27      13.80      6.02
+      210      1      3.28         3.28      13.71      6.02
+      240      1      3.28         3.28      13.50      6.02
+      270      1      3.28         3.28      12.92      6.02
+      300      1      3.29         3.29      12.98      6.02
+      330      1      3.30         3.30      13.08      6.02
+      360      1      3.30         3.30      12.99      6.02
+      390      1      3.30         3.30      12.82      6.02
+      420      1      3.30         3.30      13.03      6.02
+      450      1      3.30         3.30      12.91      6.02
+# exit 0 after 480s; peak tree 3.30 GiB, largest single process 3.30 GiB

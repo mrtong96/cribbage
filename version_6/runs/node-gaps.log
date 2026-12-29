@@ -1,6 +1,6 @@
-settled, self-consistent   357s
-one learning pass into scratch arrays   358s
-2,565,856 reachable decisions with a choice (holding x position)   359s
+settled, self-consistent   385s
+one learning pass into scratch arrays   385s
+2,565,856 reachable decisions with a choice (holding x position)   387s
 
 local gap, points a hand against the head's own mixture:
                                       by how often reached  every decision alike
@@ -25,10 +25,32 @@ by the mover's own reach (how likely the model was to be holding this here):
   own reach (1e-04, 1e-03]:  16.1% of decisions, 39.830% of play; mean gap 0.0219, 90% 0.0422, over 0.25 1.6%
   own reach (1e-03, 1e+00]:   4.0% of decisions, 56.202% of play; mean gap 0.0198, 90% 0.0407, over 0.25 1.3%
 
+by how often play reaches it (own reach x the opponent's, `Solved.line`):
+  reached (0e+00, 1e-10]:  19.7% of decisions,  0.000% of play; mean gap 0.5039, 90% 1.2976, over 0.25 54.0%
+  reached (1e-10, 1e-09]:  21.0% of decisions,  0.005% of play; mean gap 0.5305, 90% 1.3774, over 0.25 54.5%
+  reached (1e-09, 1e-08]:  23.7% of decisions,  0.051% of play; mean gap 0.4456, 90% 1.2016, over 0.25 48.2%
+  reached (1e-08, 1e-07]:  15.7% of decisions,  0.311% of play; mean gap 0.2579, 90% 0.7885, over 0.25 29.5%
+  reached (1e-07, 3e-07]:   5.1% of decisions,  0.523% of play; mean gap 0.0804, 90% 0.2142, over 0.25 8.8%
+  reached (3e-07, 1e-06]:   5.2% of decisions,  1.696% of play; mean gap 0.0347, 90% 0.0724, over 0.25 3.0%
+  reached (1e-06, 3e-06]:   4.1% of decisions,  4.112% of play; mean gap 0.0189, 90% 0.0374, over 0.25 1.2%
+  reached (3e-06, 1e-05]:   3.1% of decisions,  9.793% of play; mean gap 0.0125, 90% 0.0240, over 0.25 0.5%
+  reached (1e-05, 3e-05]:   1.5% of decisions, 14.621% of play; mean gap 0.0098, 90% 0.0183, over 0.25 0.3%
+  reached (3e-05, 1e-04]:   0.7% of decisions, 20.619% of play; mean gap 0.0084, 90% 0.0162, over 0.25 0.1%
+  reached (1e-04, 1e-03]:   0.3% of decisions, 34.202% of play; mean gap 0.0080, 90% 0.0142, over 0.25 0.0%
+  reached (1e-03, 1e+00]:   0.0% of decisions, 14.065% of play; mean gap 0.0087, 90% 0.0140, over 0.25 0.0%
+
+the review's tiers (`review.CONFIDENT`, `UNTRAINED`), against own reach's old ones:
+  combined  standard          9.6% of decisions, 97.413% of play; mean gap 0.0143, 90% 0.0261, over 0.25 0.7%
+  combined  low confidence   10.3% of decisions,  2.219% of play; mean gap 0.0574, 90% 0.1320, over 0.25 5.9%
+  combined  unreliable       80.1% of decisions,  0.368% of play; mean gap 0.4453, 90% 1.2109, over 0.25 47.6%
+  own reach standard         20.1% of decisions, 96.050% of play; mean gap 0.0215, 90% 0.0419, over 0.25 1.6%
+  own reach low confidence   13.0% of decisions,  3.618% of play; mean gap 0.0661, 90% 0.1631, over 0.25 6.7%
+  own reach unreliable       66.9% of decisions,  0.332% of play; mean gap 0.5248, 90% 1.3238, over 0.25 56.2%
+
 by depth (cards already laid):
   0 laid:   0.1% of decisions, 22.19% of play; reach-weighted mean 0.0087, unweighted mean 0.0087
   1 laid:   0.8% of decisions, 22.19% of play; reach-weighted mean 0.0096, unweighted mean 0.0133
   2 laid:   2.5% of decisions, 22.06% of play; reach-weighted mean 0.0106, unweighted mean 0.2656
   3 laid:  28.4% of decisions, 18.74% of play; reach-weighted mean 0.0105, unweighted mean 0.4349
   4 laid:  68.2% of decisions, 14.82% of play; reach-weighted mean 0.0165, unweighted mean 0.3424
-rows -> runs/node-gaps.npz   361s
+rows -> runs/node-gaps.npz   390s
