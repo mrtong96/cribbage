@@ -1,0 +1,7 @@
+standard: shells 2 to 2 at most, while a seat takes 0.005, as many round(s) a board and at least 3 of 2000 steps, opening from 'standard-removal-r16' after 16 round(s), surface 384,000 hands
+  window built, one deck, 386s
+
+shell 2: 3 board(s) at total 238
+  118,120 round 1: value +0.1326, moved 0.8421, settled 0.8421, epsilon 0.00097 / 0.00025, 12069.7s -> version_6/runs/boards-removal/standard-removal-b118-120-r01.npz
+    duel 5,600 pairs on 10 worker(s), field covers 4 board(s), 12.0 min
+  118,120 r01 vs ev   pone +0.0471 +/- 0.0031   dealer -0.0130 +/- 0.0030   2,377 decisive of 11,200   epsilon 0.00097 / 0.00025  <-

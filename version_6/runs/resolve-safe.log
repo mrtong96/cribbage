@@ -1,0 +1,39 @@
+S and S2 against Solved on the lattice: 14 chunks x 3,000 hands a seating each, on 10 workers
+  S chunk 700003: share 0.50033; re-solved 462, deck tails 0, in 462 of 6000 hands   1541s
+  S2 chunk 700003: share 0.50005; re-solved 462, deck tails 0, in 462 of 6000 hands   1542s
+  S chunk 700001: share 0.50065; re-solved 448, deck tails 0, in 448 of 6000 hands   1550s
+  S2 chunk 700001: share 0.50065; re-solved 448, deck tails 0, in 448 of 6000 hands   1552s
+  S2 chunk 700002: share 0.49990; re-solved 486, deck tails 0, in 486 of 6000 hands   1555s
+  S chunk 700002: share 0.49978; re-solved 486, deck tails 0, in 486 of 6000 hands   1557s
+  S chunk 700004: share 0.50100; re-solved 491, deck tails 0, in 491 of 6000 hands   1564s
+  S chunk 700000: share 0.49964; re-solved 494, deck tails 0, in 494 of 6000 hands   1565s
+  S2 chunk 700004: share 0.50091; re-solved 491, deck tails 0, in 491 of 6000 hands   1565s
+  S2 chunk 700000: share 0.49964; re-solved 494, deck tails 0, in 494 of 6000 hands   1565s
+  S chunk 700005: share 0.49993; re-solved 426, deck tails 0, in 426 of 6000 hands   1531s
+  S2 chunk 700005: share 0.49992; re-solved 426, deck tails 0, in 426 of 6000 hands   1532s
+  S chunk 700006: share 0.49996; re-solved 477, deck tails 0, in 477 of 6000 hands   1543s
+  S2 chunk 700009: share 0.50065; re-solved 464, deck tails 0, in 464 of 6000 hands   1531s
+  S2 chunk 700006: share 0.49964; re-solved 477, deck tails 0, in 477 of 6000 hands   1546s
+  S chunk 700009: share 0.50037; re-solved 464, deck tails 0, in 464 of 6000 hands   1538s
+  S chunk 700007: share 0.50079; re-solved 502, deck tails 0, in 502 of 6000 hands   1558s
+  S2 chunk 700007: share 0.50087; re-solved 502, deck tails 0, in 502 of 6000 hands   1557s
+  S2 chunk 700008: share 0.49993; re-solved 442, deck tails 0, in 442 of 6000 hands   1550s
+  S chunk 700008: share 0.49981; re-solved 442, deck tails 0, in 442 of 6000 hands   1554s
+  S chunk 700010: share 0.50062; re-solved 434, deck tails 0, in 434 of 6000 hands   1442s
+  S2 chunk 700010: share 0.50056; re-solved 434, deck tails 0, in 434 of 6000 hands   1442s
+  S chunk 700011: share 0.49974; re-solved 455, deck tails 0, in 455 of 6000 hands   1455s
+  S chunk 700012: share 0.49991; re-solved 460, deck tails 0, in 460 of 6000 hands   1452s
+  S2 chunk 700011: share 0.49968; re-solved 455, deck tails 0, in 455 of 6000 hands   1457s
+  S2 chunk 700012: share 0.49992; re-solved 460, deck tails 0, in 460 of 6000 hands   1455s
+  S chunk 700013: share 0.49997; re-solved 457, deck tails 0, in 457 of 6000 hands   1459s
+  S2 chunk 700013: share 0.49982; re-solved 457, deck tails 0, in 457 of 6000 hands   1459s
+
+S (the whole re-solve): takes 0.50018 +/- 0.00012 at nil-nil over both deals (+1.51 sigma), +0.12 +/- 0.08 rating points
+  re-solved 6,498 window decisions and played 0 tail decisions on the deck belief, in 6,498 of 84,000 hands (7.7%); 0.71s a hand it acted on
+  certificate over 6,498 safe re-solves, the opponent holding best off against each: head +0.0000 median; solved plan median +0.0029, 99th +0.0666, max +0.2371; head mixed in at 22.9% of them, mean chance 0.104; weighted mean excess median -0.0052
+
+S2 ({'mix': 0.2}): takes 0.50015 +/- 0.00013 at nil-nil over both deals (+1.22 sigma), +0.11 +/- 0.09 rating points
+  re-solved 6,498 window decisions and played 0 tail decisions on the deck belief, in 6,498 of 84,000 hands (7.7%); 0.71s a hand it acted on
+  certificate over 6,498 safe re-solves, the opponent holding best off against each: head +0.0000 median; solved plan median +0.0058, 99th +0.0986, max +0.5274; head mixed in at 36.0% of them, mean chance 0.177; weighted mean excess median -0.0045
+
+76.6 min

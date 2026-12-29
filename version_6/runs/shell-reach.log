@@ -1,1 +1,11 @@
 EV model standard-removal-r16, tail prior reach; 5,600 pairs a board on 10 workers, 17s to load
+  120,120 r05 vs ev   pone +0.0769 +/- 0.0037   dealer +0.0719 +/- 0.0035   3,488 decisive of 11,200   12.9 min
+      pone: deck tail read +0.0767; posterior minus deck +0.0002 +/- 0.0003
+      dealer: deck tail read +0.0722; posterior minus deck -0.0004 +/- 0.0004
+  119,120 r05 vs ev   pone +0.0796 +/- 0.0038   dealer +0.0416 +/- 0.0033   3,356 decisive of 11,200   11.4 min
+      pone: deck tail read +0.0781; posterior minus deck +0.0015 +/- 0.0007
+      dealer: deck tail read +0.0435; posterior minus deck -0.0019 +/- 0.0007
+  120,119 r05 vs ev   pone +0.0522 +/- 0.0037   dealer +0.0801 +/- 0.0036   3,546 decisive of 11,200   10.8 min
+      pone: deck tail read +0.0523; posterior minus deck -0.0001 +/- 0.0006
+      dealer: deck tail read +0.0790; posterior minus deck +0.0011 +/- 0.0007
+done in 35.4 min

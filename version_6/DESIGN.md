@@ -4606,6 +4606,15 @@ cheapest gain left only if the play has none bigger, so the compute went to two 
 the play: what the tail's deck prior costs, and what the head's blindness to the starter costs.
 No shell-2 file was written; rerunning `runs/walk-removal.sh` resumes there with the floor.
 
+**Shells 0 and 1 read again on the posterior tail, and nothing moves** (`runs/shell-reach.py`,
+`shell-reach.log`). Every walk reading predates `REACH`, so both chairs had played the deck prior
+at five gone. Each settled board's round five, read against the EV model exactly as the walk read
+it -- same field, 5,600 pairs, duel seed 0 -- and set against the old reading pair for pair: the
+largest shift is 0.0019 (119-120's dealer, -2.7 sigma) and the three boards together are still
+**+0.418 +/- 0.009 Elo** in a whole game, to the third place. Near the target a hand is mostly
+decided before five cards are gone, so the tail's prior hardly reaches these boards; the edge
+stands as measured. Shell 2 trains with every duel on the posterior (`runs/walk-shell2.sh`).
+
 **`runs/cut-tail-value.py` priced both, on 10,000 self-play hands of removal r16 at nil-nil.**
 Every lay with two ranks to choose from was priced by paired rollouts (`trainer/rollout.py`, 200
 worlds), scored twice: against worlds from the posterior (the "belief" lines) and against the
@@ -4786,6 +4795,27 @@ a hand it acts on). C beats `Solved` at 4 sigma, but paired with A on the 11 dea
 +0.08 +/- 0.08 rating points (8 of 11 ahead), so the flat leaf belief was costing little. Modelling
 the opponent as a blunderer, or testing against one, is out of scope: the solver assumes a
 near-optimal opponent.
+
+**C is exploitable, so the served re-solve is the safe one** (`Resolving`, `safe=True`, now the
+default and what `bot/field.open_field` serves). Measured against each opponent holding's best
+response to the head at the node -- its bound -- C's best-off holding gained a median 0.18 points,
+0.77 at the 90th percentile and 3.4 at worst, on 24 re-solved positions: beating `Solved`, it was
+more exploitable than the head it replaced. The safe form is Burch et al.'s gadget: both seats on
+public ranges, the opponent's half blended with every holding the node admits (`SAFE_MIX` 0.5;
+0.05 left a fifth of solves over their bound after 400 passes), each holding free to take its
+bound at the root, CFR+ for 200 passes. The bound is then certified: where the worst holding still
+beats it by over 0.01, the head's plan is played with probability `1 - 0.01 / worst`, which caps
+every holding at 0.01 since a best response to a mixture of plans earns at most the mixture. One
+solve a hand, followed to the window's end. On C's own 14 seeds (`runs/resolve-safe.log`):
+
+| variant | share vs `Solved` | rating points | head mixed in | worst excess, median / 99th |
+|---|---|---|---|---|
+| S, `SAFE_MIX` 0.5 | 0.50018 +/- 0.00012 | +0.12 +/- 0.08 | 22.9%, mean 0.10 | 0.003 / 0.067 |
+| S2, 0.2 | 0.50015 +/- 0.00013 | +0.11 +/- 0.09 | 36.0%, mean 0.18 | 0.006 / 0.099 |
+
+Paired with C deal for deal, S gives back 0.24 +/- 0.07 rating points: C's extra was exploiting an
+opponent that plays the model, which `Solved` always does. S keeps a small gain over the head with
+no holding of the opponent more than 0.01 better off; 0.71 s a hand it acts on, 7.7% of hands.
 
 **C is ported to the site** (`cribbage_io/src/model/resolve.ts`), for the bot's play and for the
 review, which prices a qualifying lay off the re-solve's own values instead of playouts and labels
