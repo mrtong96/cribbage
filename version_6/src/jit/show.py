@@ -173,6 +173,30 @@ def against_every_starter(cards, n, rules, scratch_counts, scratch_ranks, is_cri
 
 
 @njit(cache=True)
+def ranked_crib(five, rules, counts, ranks):
+    """
+    Fifteens, pairs and runs of a crib holding `five[0]` and `five[1]`, for every rank of the
+    other two cards and the cut, as `[(ra * R + rb) * R + rc]`: the part of `score` that reads
+    ranks only, so `crib_over_throws` adds the suit rules and is exactly `score`.
+    """
+    suits = rules[awards.SUITS]
+    top = rules[awards.RANKS]
+    out = np.zeros(top * top * top, dtype=np.int64)
+    ranks[0] = rank_of(five[0], suits)
+    ranks[1] = rank_of(five[1], suits)
+    for ra in range(top):
+        for rb in range(top):
+            for rc in range(top):
+                ranks[2] = ra
+                ranks[3] = rb
+                ranks[4] = rc
+                tally(ranks, 5, counts)
+                out[(ra * top + rb) * top + rc] = (fifteens(ranks, 5, rules) + pairs(counts, rules)
+                                                   + runs(counts, rules))
+    return out
+
+
+@njit(cache=True)
 def crib_over_throws(pool, held, pair, kept, rules, counts, ranks, five, odds, out):
     """
     The crib's whole distribution over every throw the opponent could have made, in one call.
@@ -190,6 +214,12 @@ def crib_over_throws(pool, held, pair, kept, rules, counts, ranks, five, odds, o
     n = pool.shape[0]
     for at in range(out.shape[0]):
         out[at] = 0.0
+    #: fifteens, pairs and runs read ranks alone, and the hero's two are fixed for the call, so
+    #: they are tabulated once over the other three ranks rather than counted for every throw
+    #: and cut -- 13^3 counts in place of ~48,000. The suit rules (flush, nobs) stay per card
+    base = ranked_crib(five, rules, counts, ranks)
+    suits = rules[awards.SUITS]
+    top = rules[awards.RANKS]
     for i in range(n):
         a = pool[i]
         for j in range(i + 1, n):
@@ -225,4 +255,7 @@ def crib_over_throws(pool, held, pair, kept, rules, counts, ranks, five, odds, o
             for k in range(n):
                 if odds[k] <= 0.0:
                     continue
-                out[score(five, 4, pool[k], rules, counts, ranks, True)] += odds[k] * scale
+                cut = pool[k]
+                got = (base[(rank_of(a, suits) * top + rank_of(b, suits)) * top + rank_of(cut, suits)]
+                       + flush(five, 4, cut, rules, True) + nobs(five, 4, cut, rules))
+                out[got] += odds[k] * scale

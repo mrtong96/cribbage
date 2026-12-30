@@ -20,6 +20,7 @@ one number, and only `regrets` reads the sign.
 """
 import numpy as np
 
+from version_6.src.jit.threads import capped
 from version_6.src.jit import line as packing
 from version_6.src.jit import cfr, indexing, sweep
 from version_6.src.model import boundary, head, removal, window
@@ -692,12 +693,14 @@ class Compiled:
         f = self.flat
         if self.belief is not None:
             self.tabulate.resolve(self.belief, self.leafv, scale=self.scale)
-        cfr.match(f.order, f.leafy, f.turn, f.wid, f.acts_n, f.reg_at, f.steps,
-                  self.regret, self.sigma)
+        with capped():
+            cfr.match(f.order, f.leafy, f.turn, f.wid, f.acts_n, f.reg_at, f.steps,
+                      self.regret, self.sigma)
         cfr.forward(*self._structure(), self.reach, self.prior[PONE], self.prior[DEALER],
                     f.root, self.buf_m, self.buf_t)
-        cfr.backward(*self._structure(), f.leaf_at, self.leafv, self.reach, self.value,
-                     self.regret, self.sums, self.buf_m, self.buf_t, self.each, True)
+        with capped():
+            cfr.backward(*self._structure(), f.leaf_at, self.leafv, self.reach, self.value,
+                         self.regret, self.sums, self.buf_m, self.buf_t, self.each, True)
         self.played += 1
         self._observe()
         return self.root_value()
@@ -720,7 +723,7 @@ class Compiled:
         if self.belief is None:
             self.belief = self.reach.copy()
         else:
-            self.belief += (self.reach - self.belief) / self.played
+            cfr.observe(self.belief, self.reach, float(self.played))
 
     def root_value(self, seat: int = PONE) -> float:
         """Weighted by the seat's own reach, which a counterfactual value leaves out."""
@@ -762,8 +765,9 @@ class Compiled:
             running += int(f.wid[index, 0]) * int(f.wid[index, 1])
         cells = np.zeros(running, dtype=dtype)
         if sigma is None:
-            cfr.match(f.order, f.leafy, f.turn, f.wid, f.acts_n, f.reg_at, f.steps,
-                      self.sums, self.sigma)
+            with capped():
+                cfr.match(f.order, f.leafy, f.turn, f.wid, f.acts_n, f.reg_at, f.steps,
+                          self.sums, self.sigma)
             sigma = self.sigma
         widest = int(f.wid.max())
         cfr.pair_values(f.order, f.leafy, f.turn, f.off, f.wid, f.acts_n, f.reg_at, f.steps,
@@ -819,8 +823,9 @@ class Compiled:
         f = self.flat
         want = tab.needs if needs is None else needs
         if sigma is None:
-            cfr.match(f.order, f.leafy, f.turn, f.wid, f.acts_n, f.reg_at, f.steps,
-                      self.sums, self.sigma)
+            with capped():
+                cfr.match(f.order, f.leafy, f.turn, f.wid, f.acts_n, f.reg_at, f.steps,
+                          self.sums, self.sigma)
             sigma = self.sigma
 
         #: into its own reach rather than the solve's. A caller asking for a spread partway
@@ -870,12 +875,14 @@ class Compiled:
     def _settle(self, source) -> float:
         """Put `source`'s strategy into `sigma`, run both passes without learning, return the value."""
         f = self.flat
-        cfr.match(f.order, f.leafy, f.turn, f.wid, f.acts_n, f.reg_at, f.steps,
-                  source, self.sigma)
+        with capped():
+            cfr.match(f.order, f.leafy, f.turn, f.wid, f.acts_n, f.reg_at, f.steps,
+                      source, self.sigma)
         cfr.forward(*self._structure(), self.reach, self.prior[PONE], self.prior[DEALER],
                     f.root, self.buf_m, self.buf_t)
-        cfr.backward(*self._structure(), f.leaf_at, self.leafv, self.reach, self.value,
-                     self.regret, self.sums, self.buf_m, self.buf_t, self.each, False)
+        with capped():
+            cfr.backward(*self._structure(), f.leaf_at, self.leafv, self.reach, self.value,
+                         self.regret, self.sums, self.buf_m, self.buf_t, self.each, False)
         return self.root_value()
 
     def value_with(self, sigma) -> float:
@@ -889,8 +896,9 @@ class Compiled:
         self.sigma[:] = sigma
         cfr.forward(*self._structure(), self.reach, self.prior[PONE], self.prior[DEALER],
                     f.root, self.buf_m, self.buf_t)
-        cfr.backward(*self._structure(), f.leaf_at, self.leafv, self.reach, self.value,
-                     self.regret, self.sums, self.buf_m, self.buf_t, self.each, False)
+        with capped():
+            cfr.backward(*self._structure(), f.leaf_at, self.leafv, self.reach, self.value,
+                         self.regret, self.sums, self.buf_m, self.buf_t, self.each, False)
         return self.root_value()
 
     def exploitability(self) -> tuple:

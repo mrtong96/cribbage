@@ -23,7 +23,7 @@ and it is also what makes this checkable: `tests/jit/test_five.py` drives `model
 same weights and demands the same matrix, which it could not do if the kernel invented either.
 """
 import numpy as np
-from numba import njit
+from numba import njit, prange
 
 from version_6.src.jit import awards as tariff
 from version_6.src.jit import indexing
@@ -666,9 +666,11 @@ def resolve_sweep(first, stop, holds, unit, turn, told, series_all, state_all, s
                   bel_at, bel_n, bel_i, bel_off, reach, base_at,
                   store21, swap21, base12, show12, flag12, store30, show30, alts,
                   ranks1, ranks2, rules, utility, report, leafv,
-                  out21, out12, work, scores, w_one, series, state, kw, k_at):
+                  out21, out12, work, scores, w_one, series, state, kw, k_at, weight, scale):
     """
-    Every leaf resolved and scattered into the flat leaf array, in one call.
+    Every leaf resolved and scattered into the flat leaf array, in one call. Where `weight` is not
+    empty each value is written times `weight * scale` (the one-deck weight), which is the product
+    `scale_into` took in a second pass, in the same order.
 
     **The loop is the optimization, not the arithmetic inside it.** Measured leaf by leaf from
     Python the resolve costs 51 us, of which 3.6 us is this kernel and the rest is the interpreter
@@ -681,6 +683,7 @@ def resolve_sweep(first, stop, holds, unit, turn, told, series_all, state_all, s
     indexes only what §4.4a leaves admissible.
     """
     small = w_one.shape[0]
+    scaled = weight.shape[0] > 0
     for leaf in range(first, stop):
         for i in range(series.shape[0]):
             series[i] = series_all[leaf, i]
@@ -721,7 +724,34 @@ def resolve_sweep(first, stop, holds, unit, turn, told, series_all, state_all, s
                     got = out21[pr, cc] if here == 0 else out21[cc, pr]
                 else:
                     got = out12[pr, cc] if here == 0 else out12[cc, pr]
-                leafv[out + r * wide + c] = got
+                at = out + r * wide + c
+                leafv[at] = got * (weight[at] * scale) if scaled else got
+
+
+@njit(cache=True, parallel=True)
+def resolve_sweep_parallel(chunks, stop, holds, unit, turn, told, series_all, state_all, slot_all,
+                           rows_at, rows_n, rows_i, cols_at, cols_n, cols_i,
+                           bel_at, bel_n, bel_i, bel_off, reach, base_at,
+                           store21, swap21, base12, show12, flag12, store30, show30, alts,
+                           ranks1, ranks2, rules, utility, report, leafv,
+                           out21, out12, work, scores, w_one, series, state, kw, k_at, weight,
+                           scale):
+    """
+    `resolve_sweep` over `[0, stop)` split into `chunks` runs across threads, **bit for bit the
+    same**: a leaf reads the belief and the tables and writes only its own slice of `leafv`, so the
+    leaves are independent once each run has its own copy of the scratch -- `out21` to `state`, the
+    only arrays the kernels write. More chunks than threads, since leaves differ in cost.
+    """
+    for t in prange(chunks):
+        lo = (stop * t) // chunks
+        hi = (stop * (t + 1)) // chunks
+        resolve_sweep(lo, hi, holds, unit, turn, told, series_all, state_all, slot_all,
+                      rows_at, rows_n, rows_i, cols_at, cols_n, cols_i,
+                      bel_at, bel_n, bel_i, bel_off, reach, base_at,
+                      store21, swap21, base12, show12, flag12, store30, show30, alts,
+                      ranks1, ranks2, rules, utility, report, leafv,
+                      out21.copy(), out12.copy(), work.copy(), scores.copy(), w_one.copy(),
+                      series.copy(), state.copy(), kw, k_at, weight, scale)
 
 
 @njit(cache=True)

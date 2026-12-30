@@ -159,3 +159,71 @@ def test_a_value_in_the_matrix_is_a_score_the_play_can_reach(cramped):
     got = fast.pair_values(dtype=np.float64)
     assert np.isfinite(got).all()
     assert np.abs(got).max() < 60, f'a pair is worth {np.abs(got).max()}'
+
+
+def test_the_parallel_resolve_is_the_serial_one_bit_for_bit():
+    """
+    `Tabulated.resolve` splits its leaves across threads (`sweep.resolve_sweep_parallel`). A leaf
+    writes only its own slice and each run has its own scratch, so the answer may not move at all.
+    """
+    import numba
+
+    layout = solver.Layout(CRAMPED, 5)
+    flat = solver.Flat(layout)
+    tab = boundary.Tabulated(layout)
+    fast = solver.Compiled(flat, {}, dtype=np.float64, tabulate=tab)
+    for _ in range(6):
+        fast.iterate()
+    threads = numba.get_num_threads()
+    assert threads > 1, 'the parallel path needs more than one thread to be the one tested'
+    wide = fast.leafv.copy()
+    tab.resolve(fast.belief, wide)
+    numba.set_num_threads(1)
+    try:
+        narrow = fast.leafv.copy()
+        tab.resolve(fast.belief, narrow)
+    finally:
+        numba.set_num_threads(threads)
+    assert np.array_equal(wide, narrow)
+
+
+def test_the_one_deck_weight_applied_in_the_resolve_is_the_second_pass():
+    """
+    A one-deck resolve writes each leaf times its weight as it goes; it used to write the leaf and
+    then `scale_into` the whole array. Same product, same order, so the same bits.
+    """
+    from version_6.src.jit import sweep
+    from version_6.src.model import alternate
+
+    flat, tab = alternate.window_of(CRAMPED, 5, removal=True)
+    fast = solver.Compiled(flat, {}, dtype=np.float64, tabulate=tab)
+    for _ in range(4):
+        fast.iterate()
+    assert tab.removal and fast.scale is not None
+    once = fast.leafv.copy()
+    tab.resolve(fast.belief, once, scale=fast.scale)
+    twice = fast.leafv.copy()
+    one, two, rules, _, keyed = tab.room
+    tab._resolve(sweep.resolve_sweep, 0, fast.belief, twice, None, keyed, one, two, rules,
+                 np.zeros(0), 0.0)
+    sweep.scale_into(twice, tab.pair, float(fast.scale))
+    assert np.array_equal(once, twice)
+
+
+def test_the_parallel_leaf_values_are_the_serial_ones():
+    """`cfr.leaf_values` runs the leaves across threads; one thread must give the same bits."""
+    import numba
+
+    from version_6.src.jit import cfr
+
+    flat, fast = solved(CRAMPED, steps=8)
+    f = fast.flat
+    wide, narrow = np.zeros_like(fast.value), np.zeros_like(fast.value)
+    cfr.leaf_values(f.order, f.leafy, f.off, f.wid, f.leaf_at, fast.leafv, fast.reach, wide)
+    threads = numba.get_num_threads()
+    numba.set_num_threads(1)
+    try:
+        cfr.leaf_values(f.order, f.leafy, f.off, f.wid, f.leaf_at, fast.leafv, fast.reach, narrow)
+    finally:
+        numba.set_num_threads(threads)
+    assert np.array_equal(wide, narrow)

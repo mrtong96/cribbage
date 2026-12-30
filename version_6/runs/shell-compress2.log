@@ -1,0 +1,80 @@
+5,591,949 acting rows, five models loaded in 28s
+
+A. sparse diffs at TV > 0.01: MiB (upper) and share of play moved (lower)
+                ev  120-120  119-120  120-119  118-120
+       ev       --   34.533   35.907   35.099   36.643
+  120-120    0.674       --   12.255   11.185   16.921
+  119-120    0.671    0.275       --   16.181   17.023
+  120-119    0.662    0.269    0.328       --   20.878
+  118-120    0.676    0.372    0.370    0.419       --
+   every board from r16: 142.2 MiB; r16 -> 120-120 -> the rest: 74.9 MiB; cheapest tree: 74.9 MiB via ev->120-120, 120-120->120-119, 120-120->119-120, 120-120->118-120
+
+A. sparse diffs at TV > 0.05: MiB (upper) and share of play moved (lower)
+                ev  120-120  119-120  120-119  118-120
+       ev       --   33.085   34.248   33.357   34.842
+  120-120    0.633       --   10.698    9.466   15.694
+  119-120    0.635    0.242       --   14.727   15.497
+  120-119    0.619    0.240    0.301       --   19.670
+  118-120    0.639    0.348    0.346    0.399       --
+   every board from r16: 135.5 MiB; r16 -> 120-120 -> the rest: 68.9 MiB; cheapest tree: 68.7 MiB via ev->120-120, 120-120->120-119, 120-120->119-120, 119-120->118-120
+
+B. distinct mixtures a row needs across the five models, within TV 0.01
+   1: 0.725 of rows, 0.263 of play
+   2: 0.166 of rows, 0.349 of play
+   3: 0.062 of rows, 0.182 of play
+   4: 0.030 of rows, 0.117 of play
+   5: 0.017 of rows, 0.088 of play
+   a dictionary (r16 held; the other mixtures once, a 4-board index): 65.3 MiB for all four boards
+   which models share a mixture, by share of play (digits: r16, then 120-120, 119-120, 120-119, 118-120; equal digits share one):
+     01111  0.267
+     01234  0.088
+     01112  0.069
+     01213  0.035
+     01121  0.034
+     00001  0.024
+     01123  0.019
+     01110  0.016
+   mean distinct mixtures a row, weighted by play, as boards are added: 1 board(s) 1.67 (1.23 by row); 2 board(s) 1.92 (1.30 by row); 3 board(s) 2.14 (1.36 by row); 4 board(s) 2.42 (1.45 by row)
+
+B. distinct mixtures a row needs across the five models, within TV 0.05
+   1: 0.731 of rows, 0.281 of play
+   2: 0.178 of rows, 0.379 of play
+   3: 0.061 of rows, 0.193 of play
+   4: 0.023 of rows, 0.102 of play
+   5: 0.006 of rows, 0.046 of play
+   a dictionary (r16 held; the other mixtures once, a 4-board index): 58.3 MiB for all four boards
+   which models share a mixture, by share of play (digits: r16, then 120-120, 119-120, 120-119, 118-120; equal digits share one):
+     01111  0.265
+     01112  0.064
+     01234  0.046
+     00001  0.032
+     01121  0.032
+     01213  0.028
+     01110  0.021
+     01123  0.020
+   mean distinct mixtures a row, weighted by play, as boards are added: 1 board(s) 1.63 (1.22 by row); 2 board(s) 1.84 (1.28 by row); 3 board(s) 2.01 (1.32 by row); 4 board(s) 2.25 (1.40 by row)
+   ev: 4000 discards chosen, 69s
+   120-120: 4000 discards chosen, 142s
+   119-120: 4000 discards chosen, 214s
+   120-119: 4000 discards chosen, 286s
+   118-120: 4000 discards chosen, 357s
+
+C. pone discards on 2000 hands: share kept differently, each pair of models
+                ev  120-120  119-120  120-119  118-120
+       ev       --    0.891    0.901    0.891    0.896
+  120-120    0.891       --    0.449    0.449    0.648
+  119-120    0.901    0.449       --    0.516    0.628
+  120-119    0.891    0.449    0.516       --    0.664
+  118-120    0.896    0.648    0.628    0.664       --
+   distinct keeps a hand needs across all five: 1: 0.030, 2: 0.256, 3: 0.403, 4: 0.255, 5: 0.057; across the four boards alone: 1: 0.196, 2: 0.426, 3: 0.301, 4: 0.076
+
+C. dealer discards on 2000 hands: share kept differently, each pair of models
+                ev  120-120  119-120  120-119  118-120
+       ev       --    0.951    0.942    0.921    0.909
+  120-120    0.951       --    0.392    0.500    0.627
+  119-120    0.942    0.392       --    0.519    0.618
+  120-119    0.921    0.500    0.519       --    0.689
+  118-120    0.909    0.627    0.618    0.689       --
+   distinct keeps a hand needs across all five: 1: 0.007, 2: 0.230, 3: 0.514, 4: 0.217, 5: 0.031; across the four boards alone: 1: 0.159, 2: 0.524, 3: 0.272, 4: 0.045
+
+done in 6.6 min

@@ -237,7 +237,7 @@ class Joint:
             s.store21, s.swap21, s.base12, s.base12 if report is None else s.show12, s.flag12,
             s.store30, s.store30 if report is None else s.show30, s.alts,
             one, two, rules, keyed, keyed if report is None else report,
-            leafv, *s.scratch, self.kw, self.k_at)
+            leafv, *s.scratch, self.kw, self.k_at, np.zeros(0), 0.0)
         if self.weight is not None:
             leafv[:self.weight.size] *= self.weight
 

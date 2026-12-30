@@ -1,0 +1,5 @@
+672,421 leaves, leafv 322,110,613 values (2.40 GiB), axis (2, 45787129)
+backward: old 0.493s, new 0.458s
+observe: numpy 0.100s, kernel 0.019s
+resolve at 8 threads 0.308s, of which the serial scaling pass 0.053s
+one-card leaves: 79,338 of 672,421; their tensors needing the swapped resolve: 96.8% of 11,061

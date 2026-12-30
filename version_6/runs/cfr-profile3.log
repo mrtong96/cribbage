@@ -1,0 +1,5 @@
+window and solve built in 368s; 672,421 leaves, 14 threads, layer ?
+warm, threading layer workqueue
+ 1 thread(s): step 3.072s = resolve 2.265, match 0.119, forward 0.122, backward 0.546, observe 0.020
+ 8 thread(s): step 0.804s = resolve 0.268, match 0.101, forward 0.110, backward 0.306, observe 0.019
+done in 6.5 min

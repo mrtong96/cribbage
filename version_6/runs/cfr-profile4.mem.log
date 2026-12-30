@@ -1,0 +1,17 @@
+# 2026-12-29 21:05:20 pid 19338: /Users/mtong/miniconda3/bin/python version_6/runs/cfr-profile.py 8
+# floor 3.0 GiB available, swap limit none over 9.77 GiB at start
+elapsed_s  procs  tree_gib  largest_gib  avail_gib  swap_gib
+        0      1      0.01         0.01      19.81      9.77
+       30      1      4.78         4.78      16.98      9.77
+       60      1      4.96         4.96      17.04      9.77
+       90      1      4.96         4.96      16.99      9.77
+      120      1      4.96         4.96      16.84      9.77
+      150      1      4.96         4.96      16.90      9.77
+      180      1      5.00         5.00      16.92      9.77
+      210      1      5.18         5.18      14.45      9.08
+      240      1      5.37         5.37      14.37      9.08
+      270      1      5.55         5.55      14.14      9.07
+      300      1      5.73         5.73      13.83      9.07
+      330      1      6.45         6.45      13.66      9.04
+      360      1      6.61         6.61      13.38      9.04
+# exit 0 after 390s; peak tree 6.61 GiB, largest single process 6.61 GiB

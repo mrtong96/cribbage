@@ -4606,6 +4606,135 @@ cheapest gain left only if the play has none bigger, so the compute went to two 
 the play: what the tail's deck prior costs, and what the head's blindness to the starter costs.
 No shell-2 file was written; rerunning `runs/walk-removal.sh` resumes there with the floor.
 
+**What the board models change, as a first look at storing many** (`runs/shell-compress.py`, the
+four settled boards against r16, every figure weighted by r16's own self-play reach):
+
+* **They change most of play, and by a lot.** Mean TV from r16's mixture 0.34-0.37 a decision;
+  the mode moves at 37-40% of play; 63% of play sits in rows moved by over 0.05 and 56-58% by over
+  0.2. By count it is a quarter of the 4.8 M reached rows (26-28%), and the moves are bimodal -- a
+  row either keeps r16's mixture or leaves it by more than 0.2.
+* **The boards move together, but not as one.** Cosines between their deltas 0.61-0.79, lowest
+  for 118-120; a shared basis of one direction holds 78% of the energy, two 89%, three 95%.
+* **A sparse delta is about 35 MiB a board** at 16 bits (index plus actions, every row past 0.005;
+  error 0.0003 TV a decision), against 98 MiB for a whole sigma: 2.8x, and the threshold barely
+  matters because the moves are bimodal.
+* **The values are not the EV model's points rescaled.** A board's `pairs` (its `W`) fitted as
+  `a + b * points` over r16's play explains 4-8% of their variance: near the target the value is
+  who crosses first, which a mean cannot carry. They have to be stored per board, or rebuilt from
+  something board-free -- `spread`, the boards each pair's play leaves, read through `W`.
+
+**The boards against each other** (`runs/shell-compress2.py`, same weighting; MiB at 16 bits,
+rows past TV 0.01):
+
+* **A diff through 120-120 halves the storage.** Every board from r16 is 142 MiB for the four;
+  r16 -> 120-120 (35 MiB) and 120-120 -> each other board (11-17 MiB) is 75, and the minimum
+  spanning tree over all five models is exactly that tree. A board is a third as far from 120-120
+  as from r16 -- 27-42% of play moved against 66-68% -- and 118-120 is the furthest (17 MiB).
+* **A dictionary a row is a little smaller again: 65 MiB.** Each row's five mixtures clustered
+  within 0.01: 72% of rows (26% of play) need one, 17% two, 11% three or more. The commonest
+  sharing is "every board one mixture, r16 another" at 27% of play -- a canonical end-game
+  mixture is real there, and the rest is board by board. **It has not saturated**: distinct
+  mixtures a row, by play, go 1.67, 1.92, 2.14, 2.42 as boards are added.
+* **The discard differs almost everywhere.** On 2,000 sampled hands a seat each board keeps
+  other cards than r16 on 89-95% of them; boards differ from each other on 39-69%, 120-120 nearest
+  the shell-one boards. Across the four boards a hand needs 2-3 distinct keeps; exact-keep
+  disagreement counts near ties as differences, so these are upper figures.
+
+**No cheap default carries a board's discard** (`runs/shell-discard-default.py`, 800 hands a seat,
+each default scored on the board's own valuation; regret in win probability). A board's discard is
+its `W` over four distributions -- the show and crib (exact), the opponent's tables and the play's
+spread (trained) -- so the defaults keep `W` and swap the trained parts:
+
+| default | same keep | mean regret | hands needing an override (regret > 1e-4) |
+|---|---|---|---|
+| r16's discard (points) | 6-12% | 0.05-0.15 | 87-93% |
+| `count`: `W`, no pegging, r16's tables | 18-34% | 0.02-0.11 | 66-82% |
+| a neighbouring board's spread and tables | 30-69% | 0.003-0.06 | 32-73% |
+
+**The pegging is what makes a board's discard its own.** A counting race with nothing trained
+loses 2-11% of a game a hand there; borrowing a neighbour's spread cuts that to 0.3-4%, and
+keeping the target's own opponent tables beside the borrowed spread changes almost nothing (within
+a few points either way), so the tables carry little and the spread carries the board. The
+overrides barely move between floors of 1e-6 and 1e-3: the misses are real choices, not ties. A
+dictionary of exceptions over any of these defaults would store a third to most of the hands.
+
+**A learned model of the discard reaches 2x; no written rule does** (`runs/discard-model-data.py`,
+`runs/discard-model-fit.py`). Five boards, 5,000 hands a seat each, 50 board-free features a split
+(the EV tables' numbers, the cards kept and thrown, the seats' needs); a scorer picks the best of
+the 15. A board's discards are a table over 962,988 six-card hands (3.91 bits a hand); a model is
+priced as its bytes spread over the five tables plus its exceptions (regret over 1e-4), counted on
+hands it was not fitted to, which stand for the 99.5% of each table the sample is not:
+
+| model | bytes | unseen: same keep | exceptions | bits a hand | against the table |
+|---|---|---|---|---|---|
+| best EV pegging (rule) | 0 | 31% | 68% | 3.51 | 1.11x |
+| trees 300 x 63 | 330 KiB | 59% | 39% | 2.71 | 1.44x |
+| trees 1000 x 255 | 4.4 MiB | 70% | 22% | 5.40 | 0.72x |
+| net 64 x 32 | 11 KiB | 57% | 37% | 2.35 | 1.67x |
+| **net 256 x 128** | **90 KiB** | **65%** | **27%** | **1.92** | **2.04x** |
+| net 1024 x 512 | 1.1 MiB | 70% | 21% | 2.48 | 1.58x |
+
+A network is far cheaper than trees for the same fit, and the best is a 90 KiB one at 2.04x; a
+miss there costs 0.7% of a game. Fitted on 0.5% of the table, so the unseen rate is the honest
+figure and should fall with more data: a model fitted to whole tables, and to more boards to
+spread over, is where this has room.
+
+**Parked, not pursued** (2026-12-30): 2x at pilot scale is not enough to carry a model's
+complexity. The per-position dictionary is the format to judge first, re-measured as shells 3
+and 4 arrive (`runs/shell-compress2.py`); the pilot's scripts stay for a later look.
+
+**A board round was 60% one core, and a deal was 55% interpreter** (2026-12-29). A walk round is
+about 3.3 h: the discard sweep, 1.2 h on ten workers, and the 2,000-step solve, about 2 h on one
+core -- `alternate`'s workers reach the sweep only, which was right at 240 steps and is not at
+2,000. Three changes, each **bit for bit** what it replaced (tests in `tests/jit/test_fold.py`,
+`tests/model/test_pairs.py`), so no trained model or sweep count moves:
+
+* **the boundary resolve across threads** (`sweep.resolve_sweep_parallel`), most of a solve step:
+  672,421 independent leaves, each run with its own scratch. `workqueue` is the threading layer and
+  forked duel workers run it safely;
+* **the board fold and the opponent's show compiled** (`jit/fold.py`): 28% and 27% of a deal, two
+  Python loops over the opponent's classes. The one `ndarray.sum` is numpy's pairwise order written
+  out, which is what keeps it exact;
+* **the crib's rank-only score tabulated per split** (`show.ranked_crib`): fifteens, pairs and runs
+  read ranks alone and the hero's two are fixed, so 13^3 counts replace ~48,000 a split; flush and
+  nobs stay per card.
+
+A board-model deal fell from about 315 ms to 70 ms (on a machine already running two walks), so a
+round's sweep should fall from 1.2 h to about 0.3 h.
+
+**The step, profiled at `STANDARD`** (`runs/cfr-profile.py`, the walk's one-deck window at
+119-119, an idle machine; seconds a step):
+
+| threads | step | resolve | match | forward | backward | observe |
+|---|---|---|---|---|---|---|
+| 1 | 3.055 | 2.139 | 0.104 | 0.113 | 0.575 | 0.124 |
+| 2 | 1.845 | 0.965 | 0.101 | 0.106 | 0.569 | 0.103 |
+| 4 | 1.447 | 0.540 | 0.101 | 0.105 | 0.579 | 0.120 |
+| 8 | 1.210 | 0.307 | 0.103 | 0.111 | 0.577 | 0.113 |
+| 14 | 1.157 | 0.242 | 0.103 | 0.113 | 0.587 | 0.112 |
+
+The resolve scales 8.8x on fourteen threads and the step 2.6x. **Every parallel kernel is capped
+at eight** (`jit/threads.capped`), so a training run leaves the machine room for other work.
+
+**Then a code pass over the step** (`runs/cfr-profile2.log`, each bit for bit the code it replaced,
+checked over 30 solve steps against the previous `cfr.py` and in `tests/model/test_pairs.py`):
+
+| change | before | after |
+|---|---|---|
+| the belief update compiled in place (`cfr.observe`) | 0.100 | 0.019 |
+| leaf values in one row-major pass, across threads (`cfr.leaf_values`) | 0.493 | 0.311 |
+| the one-deck weight written with each leaf, not a second serial pass | 0.053 | 0 |
+| regret matching across threads, a node's rows being its own | 0.101 | 0.014 |
+| `resolve_12` skipping an unneeded swapped resolve | -- | not done: 96.8% need it |
+
+**A step at eight threads is 0.729 s** -- resolve 0.273, match 0.014, forward 0.112, backward
+0.311, observe 0.019 -- against 3.06 s serial before any of this: 2,000 steps in 0.41 h, not 1.7 h.
+What is left serial is the tree itself: `forward` and the non-leaf half of `backward` walk the
+window parent to child, about 0.4 s a step, and threading them means splitting the walk by depth.
+
+Boards of one total never reach each other, so
+`tools/board.py --boards` splits a shell across processes sharing `--into`; shell 2 runs that way.
+
 **Shells 0 and 1 read again on the posterior tail, and nothing moves** (`runs/shell-reach.py`,
 `shell-reach.log`). Every walk reading predates `REACH`, so both chairs had played the deck prior
 at five gone. Each settled board's round five, read against the EV model exactly as the walk read

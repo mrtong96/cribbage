@@ -1,0 +1,16 @@
+5 boards (118-120, 119-119, 119-120, 120-119, 120-120), 5000 hands a seat; 962,988 distinct six-card hands, so the five boards' tables are 4.48 MiB at 3.91 bits a hand; exceptions at regret > 0.0001
+fitted: hands the model was fitted to (what a compressor stores); unseen: the rest, which stand for the other 99.5% of each table
+
+baseline, no model:
+       `peg`: best EV pegging        0 KiB  fitted 0.321 same, 0.674 override | unseen 0.311 same, 0.0311 regret, 0.684 override | 3.51 bits a hand, 1.11x the table
+           `ev`: the EV model        0 KiB  fitted 0.091 same, 0.902 override | unseen 0.088 same, 0.1085 regret, 0.906 override | 3.90 bits a hand, 1.00x the table
+trees (boosted rounds x leaves):
+                     100 x 31       54 KiB  fitted 0.527 same, 0.462 override | unseen 0.480 same, 0.0194 regret, 0.509 override | 2.98 bits a hand, 1.31x the table
+                     300 x 63      330 KiB  fitted 0.702 same, 0.280 override | unseen 0.585 same, 0.0124 regret, 0.385 override | 2.71 bits a hand, 1.44x the table
+                   1000 x 255     4474 KiB  fitted 0.989 same, 0.008 override | unseen 0.697 same, 0.0051 regret, 0.220 override | 5.40 bits a hand, 0.72x the table
+net (hidden widths):
+                      64 x 32       11 KiB  fitted 0.603 same, 0.315 override | unseen 0.566 same, 0.0106 regret, 0.365 override | 2.35 bits a hand, 1.67x the table
+                    256 x 128       90 KiB  fitted 0.730 same, 0.172 override | unseen 0.649 same, 0.0073 regret, 0.265 override | 1.92 bits a hand, 2.04x the table
+                   1024 x 512     1128 KiB  fitted 0.827 same, 0.063 override | unseen 0.703 same, 0.0043 regret, 0.206 override | 2.48 bits a hand, 1.58x the table
+
+done in 11.6 min

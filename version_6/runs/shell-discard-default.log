@@ -1,0 +1,62 @@
+W ranges +0.000 to +1.000 (the units regret is in); 800 hands a seat, 3.6 min
+
+120-120: each default against the board's own discard
+                  default   seat same keep mean regret  override>1e-06  override>0.0001  override>0.001
+                       ev   pone     0.106    0.147100          0.891          0.891          0.886
+                       ev dealer     0.059    0.119839          0.934          0.934          0.927
+                    count   pone     0.251    0.093553          0.749          0.748          0.736
+                    count dealer     0.290    0.028974          0.710          0.709          0.689
+                  119-120   pone     0.526    0.017696          0.474          0.472          0.463
+                  119-120 dealer     0.677    0.003800          0.323          0.318          0.289
+       119-120+own tables   pone     0.520    0.015795          0.480          0.477          0.469
+       119-120+own tables dealer     0.688    0.003405          0.312          0.307          0.280
+                  120-119   pone     0.540    0.017344          0.460          0.460          0.445
+                  120-119 dealer     0.534    0.006475          0.466          0.464          0.435
+                  118-120   pone     0.371    0.031730          0.629          0.629          0.614
+                  118-120 dealer     0.419    0.025855          0.581          0.579          0.555
+
+119-120: each default against the board's own discard
+                  default   seat same keep mean regret  override>1e-06  override>0.0001  override>0.001
+                       ev   pone     0.113    0.141814          0.881          0.881          0.880
+                       ev dealer     0.069    0.077856          0.924          0.924          0.919
+                    count   pone     0.249    0.100427          0.751          0.751          0.743
+                    count dealer     0.286    0.024998          0.714          0.714          0.698
+                  120-120   pone     0.527    0.024980          0.458          0.455          0.432
+                  120-120 dealer     0.626    0.003425          0.357          0.354          0.326
+       120-120+own tables   pone     0.506    0.024586          0.482          0.480          0.459
+       120-120+own tables dealer     0.595    0.003776          0.385          0.381          0.344
+                  120-119   pone     0.470    0.033616          0.519          0.517          0.501
+                  120-119 dealer     0.475    0.007220          0.511          0.506          0.470
+                  118-120   pone     0.406    0.028955          0.594          0.593          0.576
+                  118-120 dealer     0.305    0.027835          0.695          0.693          0.662
+
+120-119: each default against the board's own discard
+                  default   seat same keep mean regret  override>1e-06  override>0.0001  override>0.001
+                       ev   pone     0.111    0.143978          0.885          0.884          0.875
+                       ev dealer     0.061    0.120742          0.929          0.929          0.924
+                    count   pone     0.279    0.107599          0.721          0.720          0.714
+                    count dealer     0.335    0.023953          0.665          0.662          0.652
+                  120-120   pone     0.331    0.038959          0.667          0.661          0.645
+                  120-120 dealer     0.490    0.008098          0.501          0.497          0.482
+       120-120+own tables   pone     0.369    0.036068          0.630          0.625          0.610
+       120-120+own tables dealer     0.501    0.007347          0.487          0.484          0.466
+                  119-120   pone     0.374    0.037850          0.623          0.619          0.595
+                  119-120 dealer     0.497    0.009076          0.492          0.491          0.468
+                  118-120   pone     0.266    0.059419          0.731          0.728          0.713
+                  118-120 dealer     0.351    0.035945          0.636          0.636          0.621
+
+118-120: each default against the board's own discard
+                  default   seat same keep mean regret  override>1e-06  override>0.0001  override>0.001
+                       ev   pone     0.121    0.047277          0.874          0.874          0.873
+                       ev dealer     0.086    0.078592          0.910          0.907          0.897
+                    count   pone     0.182    0.043558          0.818          0.816          0.811
+                    count dealer     0.223    0.026840          0.777          0.775          0.746
+                  120-120   pone     0.346    0.019202          0.650          0.650          0.632
+                  120-120 dealer     0.347    0.013769          0.637          0.630          0.595
+       120-120+own tables   pone     0.323    0.021292          0.676          0.675          0.665
+       120-120+own tables dealer     0.331    0.015294          0.655          0.652          0.621
+                  119-120   pone     0.370    0.018841          0.626          0.624          0.605
+                  119-120 dealer     0.333    0.016817          0.656          0.652          0.610
+                  120-119   pone     0.346    0.021799          0.651          0.651          0.639
+                  120-119 dealer     0.300    0.015798          0.689          0.685          0.642
+

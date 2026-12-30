@@ -73,7 +73,7 @@ def main() -> None:
               f'(one game in {1 / band:,.0f})')
 
     #: a board's last 'vs ev' line is its settled round's, and `readings` keeps the last
-    settled = {b: v for b, v in readings(LOG).items() if sum(b) >= 239}
+    settled = readings(LOG)
     print(f'\n{"board":>10} {"reach":>9} {"1 in":>6} {"pone":>8} {"dealer":>8} '
           f'{"win/game":>10} {"Elo":>7}')
     gain = var = 0.0

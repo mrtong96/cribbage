@@ -46,7 +46,7 @@ from scipy import sparse
 
 from version_6.src.jit import line as packing
 from version_6.src.jit import awards as tariff
-from version_6.src.jit import indexing, show
+from version_6.src.jit import fold, indexing, show
 from version_6.src.rules.cards import deck_of
 from version_6.src.rules.seats import DEALER, PONE
 from version_6.src.rules.size import Size
@@ -603,12 +603,24 @@ def opponent_spread(size: Size, hero, tables: PolicyTables, belief) -> np.ndarra
     policy the gap is 0.004, 0.076 and 0.40 respectively -- so `CRAMPED` is the wrong size to
     judge this term at, and a test there should pin the structure rather than the number.
     """
-    thrown = size.thrown
     blocked = np.zeros(size.deck, dtype=bool)
     blocked[list(hero)] = True
     out = np.zeros(CRIB_SLOTS)
     #: the belief is over `PEGGING` classes and the show reads `NOBS` ones, so the two contract
     #: here once rather than inside the loop -- §6.3's ladder is what makes that a matrix product
+    weight = np.asarray(belief) @ tables.cond
+    #: the loop below, compiled and bit for bit the same (`jit/fold.py`)
+    fold.opponent_bins(weight, tables.rows, tables.tossed, blocked, size.thrown, out)
+    total = out.sum()
+    return out / total if total > 0 else out
+
+
+def _opponent_spread_loop(size: Size, hero, tables: PolicyTables, belief) -> np.ndarray:
+    """`opponent_spread` as the interpreter ran it, kept as the compiled kernel's reference."""
+    thrown = size.thrown
+    blocked = np.zeros(size.deck, dtype=bool)
+    blocked[list(hero)] = True
+    out = np.zeros(CRIB_SLOTS)
     weight = np.asarray(belief) @ tables.cond
     for nob in np.flatnonzero(weight):
         row = tables.rows[nob]
@@ -724,6 +736,16 @@ def boards_for(spread, seat: int, at: int, folded) -> tuple:
     board is the pone's points and the dealer's, in that order, whichever chair the hero is in --
     §5.3's seats are seats and not sides.
     """
+    start, board, mass = spread
+    acc = np.zeros(packing.BOARD * packing.BOARD)
+    keys = np.zeros(acc.shape[0], dtype=np.int64)
+    many = fold.board_fold(start, board, mass, np.ascontiguousarray(folded, dtype=np.float64),
+                           at, seat == PONE, folded.shape[0], acc, keys)
+    return tuple((int(key), float(acc[key])) for key in keys[:many])
+
+
+def _boards_for_loop(spread, seat: int, at: int, folded) -> tuple:
+    """`boards_for` as the interpreter ran it, kept as the compiled kernel's reference."""
     start, board, mass = spread
     cols = folded.shape[0]
     got: dict = {}

@@ -17,7 +17,7 @@ reach, so coming back they add -- and must be masked exactly as going down, whic
 version got wrong first and `MINI` could not have caught, having no go at all.
 """
 import numpy as np
-from numba import njit
+from numba import njit, prange
 
 #: what a `goflag` entry means on the acting seat's rows. The opponent's rows carry whether it can
 #: answer instead, and `_across` is told which of the two it is testing
@@ -31,15 +31,18 @@ STRANDED = True
 TINY = 1e-12
 
 
-@njit(cache=True)
+@njit(cache=True, parallel=True)
 def match(order, leafy, turn, wid, acts_n, reg_at, steps, regret, sigma):
     """
     Regret matching into `sigma`, a row per `(node, acting class)`.
 
     A class with nothing positive yet spreads over its legal actions; a class with no legal action
     at all gets zeros, because it is stuck rather than choosing.
+
+    **Across threads**: a node reads its own regrets and writes its own rows of `sigma`, so the
+    nodes are independent and the answer is bit for bit the serial one.
     """
-    for k in range(order.shape[0]):
+    for k in prange(order.shape[0]):
         index = order[k]
         cols = acts_n[index]
         if leafy[index] or cols == 0:
@@ -179,6 +182,37 @@ def forward(order, leafy, turn, off, wid, acts_n, reg_at, steps, sigma,
                     buf_t, reach, False)
 
 
+@njit(cache=True, parallel=True)
+def leaf_values(order, leafy, off, wid, leaf_at, leafv, reach, value):
+    """
+    Every leaf's value to both seats, **across threads**: a leaf reads only the reach and its own
+    matrix and writes only its own rows of `value`, so the leaves are independent of each other and
+    of the walk that follows, which reads them. Most of `backward` at `STANDARD` is this.
+
+    **One row-major pass for both seats.** The dealer's sums used to walk each matrix by column, a
+    stride of `wide_d`; here each still adds its terms in the same order -- pone rows ascending,
+    from zero -- so the values are bit for bit what they were.
+    """
+    for k in prange(order.shape[0]):
+        index = order[k]
+        if not leafy[index]:
+            continue
+        pone, dealer = off[index, 0], off[index, 1]
+        wide_p, wide_d = wid[index, 0], wid[index, 1]
+        base = leaf_at[index]
+        for d in range(wide_d):
+            value[1, dealer + d] = 0.0
+        for p in range(wide_p):
+            total = 0.0
+            row = base + p * wide_d
+            mass = reach[0, pone + p]
+            for d in range(wide_d):
+                got = leafv[row + d]
+                total += reach[1, dealer + d] * got
+                value[1, dealer + d] += mass * got
+            value[0, pone + p] = total
+
+
 @njit(cache=True)
 def backward(order, leafy, turn, off, wid, acts_n, reg_at, steps, sigma,
              kid_at, kid_n, kid_to, kid_slot, kid_carry,
@@ -198,24 +232,11 @@ def backward(order, leafy, turn, off, wid, acts_n, reg_at, steps, sigma,
     for i in range(value.shape[1]):
         value[0, i] = 0.0
         value[1, i] = 0.0
+    leaf_values(order, leafy, off, wid, leaf_at, leafv, reach, value)
 
     for k in range(order.shape[0] - 1, -1, -1):
         index = order[k]
         if leafy[index]:
-            pone, dealer = off[index, 0], off[index, 1]
-            wide_p, wide_d = wid[index, 0], wid[index, 1]
-            base = leaf_at[index]
-            for p in range(wide_p):
-                total = 0.0
-                row = base + p * wide_d
-                for d in range(wide_d):
-                    total += reach[1, dealer + d] * leafv[row + d]
-                value[0, pone + p] = total
-            for d in range(wide_d):
-                total = 0.0
-                for p in range(wide_p):
-                    total += reach[0, pone + p] * leafv[base + p * wide_d + d]
-                value[1, dealer + d] = total
             continue
 
         mine = turn[index]
@@ -555,3 +576,14 @@ def gather_spread(first, stop, rows_at, rows_n, rows_deal, cols_at, cols_n, cols
                 mass_out[n] = mine * theirs
                 n += 1
     return n
+
+
+@njit(cache=True)
+def observe(belief, reach, played):
+    """
+    `belief += (reach - belief) / played` in place, element by element in the same arithmetic --
+    numpy's form built two arrays the size of the axis every pass to say this.
+    """
+    for seat in range(belief.shape[0]):
+        for i in range(belief.shape[1]):
+            belief[seat, i] += (reach[seat, i] - belief[seat, i]) / played

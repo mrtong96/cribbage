@@ -1,0 +1,39 @@
+layout, flat and the EV model's reach in 19s: 5,591,949 acting rows over 51,158,655 strategy entries
+
+1. strategy against the EV model, weighted by its own play (rows reached: see below)
+    board  mean TV argmax moved  TV>0.005   TV>0.01   TV>0.02   TV>0.05    TV>0.1    TV>0.2   (share of play)
+          rows the EV model reaches: 4,789,465 of 5,591,949 (85.6%); total play weight 5.398
+ 120-120    0.3608       0.3954    0.7388    0.6735    0.6558    0.6330    0.6128    0.5781
+ 119-120    0.3573       0.3924    0.7333    0.6707    0.6558    0.6349    0.6138    0.5769
+ 120-119    0.3405       0.3715    0.7308    0.6621    0.6424    0.6187    0.5950    0.5560
+ 118-120    0.3695       0.3953    0.7355    0.6758    0.6606    0.6393    0.6185    0.5835
+
+   rows moved, by count among reached rows / among all rows:
+   120-120: >0.005 0.265/0.233, >0.01 0.261/0.230, >0.02 0.258/0.227, >0.05 0.250/0.220, >0.1 0.239/0.211, >0.2 0.219/0.193
+   119-120: >0.005 0.271/0.242, >0.01 0.267/0.239, >0.02 0.263/0.235, >0.05 0.254/0.228, >0.1 0.243/0.218, >0.2 0.223/0.200
+   120-119: >0.005 0.269/0.237, >0.01 0.265/0.234, >0.02 0.261/0.230, >0.05 0.251/0.222, >0.1 0.239/0.212, >0.2 0.218/0.193
+   118-120: >0.005 0.276/0.248, >0.01 0.272/0.244, >0.02 0.268/0.240, >0.05 0.259/0.232, >0.1 0.247/0.221, >0.2 0.225/0.202
+
+2. the boards' deltas from the EV model, weighted by play: cosines
+           120-120  119-120  120-119  118-120
+  120-120    1.000    0.793    0.790    0.663
+  119-120    0.793    1.000    0.722    0.684
+  120-119    0.790    0.722    1.000    0.605
+  118-120    0.663    0.684    0.605    1.000
+   energy a shared basis of k directions holds: k=1 0.782, k=2 0.890, k=3 0.954, k=4 1.000
+
+3. sparse delta from the EV model, per board: a row is kept where its TV passes the threshold (index 4 B + 2 B an action), else read from the EV model; a full board sigma at 16 bits is 98 MiB
+    board               TV>0.005                TV>0.01                TV>0.02                TV>0.05                 TV>0.1                 TV>0.2
+ 120-120     34.9 MiB, err 0.0003    34.5 MiB, err 0.0007    34.1 MiB, err 0.0010    33.1 MiB, err 0.0017    31.7 MiB, err 0.0033    29.1 MiB, err 0.0084
+ 119-120     36.4 MiB, err 0.0003    35.9 MiB, err 0.0007    35.4 MiB, err 0.0009    34.2 MiB, err 0.0016    32.8 MiB, err 0.0032    30.1 MiB, err 0.0086
+ 120-119     35.6 MiB, err 0.0003    35.1 MiB, err 0.0008    34.5 MiB, err 0.0010    33.4 MiB, err 0.0018    31.8 MiB, err 0.0036    29.1 MiB, err 0.0095
+ 118-120     37.2 MiB, err 0.0003    36.6 MiB, err 0.0007    36.1 MiB, err 0.0009    34.8 MiB, err 0.0016    33.2 MiB, err 0.0031    30.3 MiB, err 0.0083
+   (err: the play-weighted TV the dropped rows still carry -- what a reader of the compressed board gets wrong, on average, a decision)
+
+4. decision values: each board's `pairs` (its W) as a + b x the EV model's points, fitted by play weight over pairs of keeps
+   120-120: W = +0.4143 + 0.04256 x points; residual rms 0.42730 against a spread of 0.44032 (R^2 0.0583); max |residual| 1.3796
+   119-120: W = +0.3252 + 0.03214 x points; residual rms 0.38509 against a spread of 0.39337 (R^2 0.0416); max |residual| 1.2759
+   120-119: W = +0.4567 + 0.04801 x points; residual rms 0.42001 against a spread of 0.43679 (R^2 0.0753); max |residual| 1.4456
+   118-120: W = +0.1490 + 0.02464 x points; residual rms 0.27556 against a spread of 0.28235 (R^2 0.0475); max |residual| 1.2328
+
+done in 0.5 min

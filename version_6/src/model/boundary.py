@@ -28,11 +28,15 @@ from version_6.src.jit import awards as tariff
 from version_6.src.jit import indexing
 from version_6.src.jit import play as kernel
 from version_6.src.jit import sweep, tail
+from version_6.src.jit.threads import capped
 from version_6.src.model import head, window
 from version_6.src.model import removal as removal_of
 from version_6.src.rules.seats import DEALER, PONE
 from version_6.src.rules.size import Size
 from version_6.src.store import artifact
+
+#: chunks a thread in a parallel resolve: leaves differ in cost, so more runs than threads
+RESOLVE_CHUNKS = 8
 
 GENERATOR = 'model.boundary'
 
@@ -573,8 +577,21 @@ class Tabulated:
         one, two, rules, table, keyed = self.room
         if report is not None and report.shape != keyed.shape:
             raise ValueError(f'a report keyed {report.shape} against lines keyed {keyed.shape}')
-        sweep.resolve_sweep(
-            0, self.count, self.holds, self.unit, self.turn, self.told,
+        #: **across threads where there are any** (`sweep.resolve_sweep_parallel`, bit for bit the
+        #: serial loop): the resolve is most of a solve step, and the solve runs on one core while
+        #: the sweep's workers sit idle
+        #: the one-deck weight is applied as each leaf is written rather than in a second pass over
+        #: the whole array, the same product in the same order (`resolve_sweep`'s `weight`)
+        weight = self.pair if self.removal and scale is not None else np.zeros(0)
+        with capped() as threads:
+            run, first = ((sweep.resolve_sweep_parallel, RESOLVE_CHUNKS * threads)
+                          if threads > 1 else (sweep.resolve_sweep, 0))
+            self._resolve(run, first, reach, leafv, report, keyed, one, two, rules, weight,
+                          0.0 if scale is None else float(scale))
+
+    def _resolve(self, run, first, reach, leafv, report, keyed, one, two, rules, weight, scale):
+        run(
+            first, self.count, self.holds, self.unit, self.turn, self.told,
             self.series, self.state, self.slots,
             self.rows_at, self.rows_n, self.rows_i,
             self.cols_at, self.cols_n, self.cols_i,
@@ -583,9 +600,7 @@ class Tabulated:
             self.base12, self.base12 if report is None else self.show12, self.flag12,
             self.store30, self.store30 if report is None else self.show30, self.alts,
             one, two, rules, keyed, keyed if report is None else report,
-            leafv, *self.scratch, self.kw, self.k_at)
-        if self.removal and scale is not None:
-            sweep.scale_into(leafv, self.pair, float(scale))
+            leafv, *self.scratch, self.kw, self.k_at, weight, scale)
 
 
 def units_of(size: Size, plies: int = window.PLIES):

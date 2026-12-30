@@ -382,6 +382,10 @@ def main() -> None:
     ask.add_argument('--pairs', type=int, default=PAIRS,
                      help='duel pairs a reading, or 0 to train only')
     ask.add_argument('--duel-seed', dest='duel_seed', type=int, default=0)
+    ask.add_argument('--boards', default='',
+                     help='train only these boards of each shell walked, as `120-118,119-119`: '
+                          'boards of one total never reach each other, so a shell can be split '
+                          'across processes that share --into')
     ask.add_argument('--redo', action='store_true',
                      help='train and read boards already written, rather than read them back')
     got = ask.parse_args()
@@ -423,8 +427,11 @@ def main() -> None:
     for deep in range(got.start):
         for board in shell(size, deep):
             walk.finals[board] = walk.model(board, settled_round(walk, board))
+    only = {tuple(int(v) for v in one.split('-')) for one in got.boards.split(',') if one}
     for deep in range(got.start, last):
-        boards = shell(size, deep)
+        boards = [board for board in shell(size, deep) if not only or board in only]
+        if not boards:
+            continue
         print(f'\nshell {deep}: {len(boards)} board(s) at total {sum(boards[0])}', flush=True)
         mark = time.perf_counter()
         readings = {board: walk.settle(board) for board in boards}
